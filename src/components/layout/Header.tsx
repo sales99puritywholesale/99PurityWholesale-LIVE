@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, useRouter, usePathname } from '@/i18n/routing';
-import { Menu, X, Search, Globe, ChevronDown, Check, Command, FlaskConical, ShieldCheck, Newspaper, Info, Phone, LayoutGrid, ArrowRight, LogIn } from 'lucide-react';
+import { Menu, X, Search, Globe, ChevronDown, Check, Command, FlaskConical, ShieldCheck, Newspaper, Info, Phone, LayoutGrid, ArrowRight, LogIn, FileText } from 'lucide-react';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import CartIcon from '@/components/cart/CartIcon';
 import { useNestedSmoothScroll } from '@/hooks/useNestedSmoothScroll';
@@ -183,6 +183,14 @@ export default function Header() {
               className="text-[10px] font-bold text-black/70 hover:text-black transition-colors relative group py-1 uppercase tracking-[0.12em] whitespace-nowrap"
             >
               {t('nav.contact')}
+              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-black transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+
+            <Link
+              href="/wholesale-application"
+              className="text-[10px] font-bold text-[#0B6F7B] hover:text-black transition-colors relative group py-1 uppercase tracking-[0.12em] whitespace-nowrap"
+            >
+              {t('nav.apply')}
               <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
           </nav>
@@ -378,7 +386,8 @@ export default function Header() {
                 { href: '/services', label: t('nav.services'), icon: LayoutGrid, desc: 'Wholesale Solutions' },
                 { href: '/blog', label: t('nav.blog'), icon: Newspaper, desc: 'Research Updates & Insights' },
                 { href: '/about', label: t('nav.about'), icon: Info, desc: 'Our Laboratory Mission' },
-                { href: '/contact', label: t('nav.contact'), icon: Phone, desc: 'Talk to our team' }
+                { href: '/contact', label: t('nav.contact'), icon: Phone, desc: 'Talk to our team' },
+                { href: '/wholesale-application', label: t('nav.apply'), icon: FileText, desc: 'Open a wholesale account' }
               ].map((link) => (
                 <Link 
                   key={link.href}
