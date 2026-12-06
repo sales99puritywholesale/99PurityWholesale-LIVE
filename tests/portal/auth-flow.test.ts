@@ -104,7 +104,7 @@ describe('admin authorization boundary (P1: nobody)', () => {
     expect(await thrown(() => requireAdminAccess())).toBe('NOT_FOUND');
   });
   it('requireAdminAccess sends an anonymous request to sign-in first', async () => {
-    expect(await thrown(() => requireAdminAccess())).toBe(`REDIRECT:/login?next=${encodeURIComponent('/admin')}`);
+    expect(await thrown(() => requireAdminAccess())).toBe(`REDIRECT:/login?next=${encodeURIComponent('/hq-x7k4')}`);
   });
 });
 
@@ -121,12 +121,12 @@ describe('signInAction', () => {
   });
   it('second factor routing: a verified authenticator means the challenge; an active staff member with none is sent to setup; customers and disabled staff are not', async () => {
     h.aal.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal2' }, error: null });
-    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/admin' })))).toBe(`REDIRECT:/login/mfa?next=${encodeURIComponent('/admin')}`);
+    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/hq-x7k4' })))).toBe(`REDIRECT:/login/mfa?next=${encodeURIComponent('/hq-x7k4')}`);
     h.aal.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal1' }, error: null });
     h.rpc.mockResolvedValue({ data: { staff_status: 'active', roles: ['admin'], session_ok: false, step_up_ok: false }, error: null });
-    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/admin' })))).toBe(`REDIRECT:/login/mfa/setup?next=${encodeURIComponent('/admin')}`);
+    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/hq-x7k4' })))).toBe(`REDIRECT:/login/mfa/setup?next=${encodeURIComponent('/hq-x7k4')}`);
     h.rpc.mockResolvedValue({ data: { staff_status: 'disabled', roles: [], session_ok: false, step_up_ok: false }, error: null });
-    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/admin' })))).toBe('REDIRECT:/admin');
+    expect(await thrown(() => signInAction(form({ email: 'a@b.co', password: 'pw', next: '/hq-x7k4' })))).toBe('REDIRECT:/hq-x7k4');
   });
   it('a failing MFA or staff lookup never blocks a customer sign-in and never invents a flow', async () => {
     h.aal.mockResolvedValue({ data: null, error: { message: 'boom' } });

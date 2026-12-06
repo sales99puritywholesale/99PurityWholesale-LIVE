@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Boxes, Coins, Crown, Headset, KeyRound, MoreHorizontal, Search, ShieldCheck, ShieldOff, UserCog, type LucideIcon } from 'lucide-react';
-import { grantRoleAction, openEnrolmentWindowAction, revokeRoleAction, setStaffStatusAction } from '@/app/(portal)/admin/staff-actions';
+import { grantRoleAction, openEnrolmentWindowAction, revokeRoleAction, setStaffStatusAction } from '@/app/(portal)/hq-x7k4/staff-actions';
 import { cn } from '@/lib/portal/utils';
 import { Avatar } from './ui/avatar';
 import { Badge } from './ui/badge';

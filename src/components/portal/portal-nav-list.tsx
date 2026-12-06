@@ -7,7 +7,7 @@ import { portalCopy } from '@/lib/portal/copy';
 import { navIcon } from './nav-icons';
 import { cn } from '@/lib/portal/utils';
 
-type Props = { items: readonly PortalNavItem[]; areaRoot: '/client' | '/admin'; onNavigate?: () => void };
+type Props = { items: readonly PortalNavItem[]; areaRoot: '/client' | '/hq-x7k4'; onNavigate?: () => void };
 
 /**
  * Sidebar navigation: an icon and a label per item. The active item is filled with the accent colour and also carries aria-current, so it is never colour alone.

@@ -14,7 +14,7 @@ export function PortalMobileNav({ items, area }: Props) {
   const pathname = usePathname();
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
-  const root = area === 'client' ? '/client' : '/admin';
+  const root = area === 'client' ? '/client' : '/hq-x7k4';
 
   useEffect(() => setOpen(false), [pathname]);
 

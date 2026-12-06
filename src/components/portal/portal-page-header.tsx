@@ -6,7 +6,7 @@ type Props = { title: string; description?: string; area: 'client' | 'admin'; cr
 
 /** Breadcrumb + page heading. One per page; the heading is the page's <h1>. */
 export function PortalPageHeader({ title, description, area, crumbs = [] }: Props) {
-  const root = area === 'client' ? '/client' : '/admin';
+  const root = area === 'client' ? '/client' : '/hq-x7k4';
   const trail: Crumb[] = [{ label: portalCopy.brand.area[area], href: root }, ...crumbs, { label: title }];
   return (
     <div className="mb-8">

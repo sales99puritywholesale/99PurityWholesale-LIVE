@@ -17,7 +17,7 @@ const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 const optStr = (f: FormData, k: string) => (str(f, k) === '' ? undefined : str(f, k));
 const numOrUndef = (f: FormData, k: string) => (str(f, k) === '' ? undefined : Number(str(f, k)));
 const orgOf = (f: FormData) => str(f, 'organizationId').slice(0, 36);
-const bad = (org: string) => redirect(back(PATH, { org }, { ok: false, code: 'invalid_response' }));
+const bad = (org: string) => redirect(back(PATH, { org }, { ok: false, code: 'check_details' }));
 const done = (org: string, r: { ok: true } | { ok: false; code: string }) => redirect(back(PATH, { org }, r.ok ? { ok: true } : r));
 
 export async function saveSkuAction(f: FormData): Promise<void> {

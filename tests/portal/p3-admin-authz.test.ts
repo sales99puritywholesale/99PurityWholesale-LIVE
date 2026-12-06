@@ -93,7 +93,7 @@ describe('admin server actions: the staff context and capability are checked BEF
         it(`${label}: ${shouldRun ? 'reaches the RPC' : 'is refused and no RPC is called'}`, async () => {
           h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
           h.ctx = sc.ctx;
-          const actions = await import('@/app/(portal)/admin/commerce-actions');
+          const actions = await import('@/app/(portal)/hq-x7k4/commerce-actions');
           const fn = (actions as unknown as Record<string, (f: FormData) => Promise<void>>)[a.name] as (f: FormData) => Promise<void>;
           let thrown = '';
           try {
@@ -103,7 +103,7 @@ describe('admin server actions: the staff context and capability are checked BEF
           }
           if (shouldRun) {
             expect(h.rpc[a.rpc]).toHaveBeenCalledTimes(1);
-            expect(thrown.startsWith('REDIRECT:/admin')).toBe(true); // success path redirects back to the admin page
+            expect(thrown.startsWith('REDIRECT:/hq-x7k4')).toBe(true); // success path redirects back to the admin page
           } else {
             expect(h.rpc[a.rpc]).not.toHaveBeenCalled();
             expect(thrown).toMatch(sc.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
@@ -113,14 +113,14 @@ describe('admin server actions: the staff context and capability are checked BEF
     });
   }
   it('every exported action of the admin actions file is covered by this matrix', () => {
-    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'commerce-actions.ts'), 'utf8');
+    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'commerce-actions.ts'), 'utf8');
     const exported = [...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort();
     expect(exported).toEqual(ACTIONS.map((a) => a.name).sort());
   });
 });
 
 describe('admin pages and layout: static coverage (no page relies on middleware or on hidden links)', () => {
-  const adminDir = join(process.cwd(), 'src', 'app', '(portal)', 'admin');
+  const adminDir = join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4');
   const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
   const pages = walk(adminDir).filter((f) => /page\.tsx$/.test(f));
   it('finds the expected set of admin pages', () => {
@@ -148,7 +148,7 @@ describe('admin pages and layout: static coverage (no page relies on middleware 
   it('the layout reads the staff context from the database and denies without a verified staff session; navigation is filtered by capability', () => {
     const l = readFileSync(join(adminDir, 'layout.tsx'), 'utf8');
     expect(l).toMatch(/evaluateAdminAccess\(ctx\)\.allowed/);
-    expect(l).toMatch(/return <PortalAccessDenied \/>/);
+    expect(l).toMatch(/return <PortalAccessDenied( finishSetup=\{[^}]*\})? \/>/);
     expect(l).toMatch(/filterAdminNav\(ctx, ADMIN_NAV\)/);
   });
   it('API routes: the public OG image generator plus the portal-owned integration routes (P6), and nothing else', () => {

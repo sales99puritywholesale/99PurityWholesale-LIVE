@@ -6,7 +6,7 @@ describe('safeRedirectPath', () => {
     expect(safeRedirectPath('/client')).toBe('/client');
     expect(safeRedirectPath('/client/orders')).toBe('/client/orders');
     expect(safeRedirectPath('/client/orders?status=shipped')).toBe('/client/orders?status=shipped');
-    expect(safeRedirectPath('/admin/settings')).toBe('/admin/settings');
+    expect(safeRedirectPath('/hq-x7k4/settings')).toBe('/hq-x7k4/settings');
   });
 
   it.each([

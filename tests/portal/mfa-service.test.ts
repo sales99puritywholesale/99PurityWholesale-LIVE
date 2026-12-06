@@ -113,13 +113,13 @@ describe('where a user goes after the password step', () => {
     expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal1' }).api, staffStatus: 'none', next: '/client/shop' })).toBe('/client/shop');
   });
   it('a verified factor means the challenge; an ACTIVE staff member with no factor goes to setup; a disabled staff member does not', async () => {
-    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal2' }).api, staffStatus: 'active', next: '/admin' })).toBe('/login/mfa?next=%2Fadmin');
-    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal1' }).api, staffStatus: 'active', next: '/admin' })).toBe('/login/mfa/setup?next=%2Fadmin');
-    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal1' }).api, staffStatus: 'disabled', next: '/admin' })).toBe('/admin');
-    expect(await loginDestination({ api: fake({ current: 'aal2', next: 'aal2' }).api, staffStatus: 'active', next: '/admin' })).toBe('/admin');
+    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal2' }).api, staffStatus: 'active', next: '/hq-x7k4' })).toBe('/login/mfa?next=%2Fhq-x7k4');
+    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal1' }).api, staffStatus: 'active', next: '/hq-x7k4' })).toBe('/login/mfa/setup?next=%2Fhq-x7k4');
+    expect(await loginDestination({ api: fake({ current: 'aal1', next: 'aal1' }).api, staffStatus: 'disabled', next: '/hq-x7k4' })).toBe('/hq-x7k4');
+    expect(await loginDestination({ api: fake({ current: 'aal2', next: 'aal2' }).api, staffStatus: 'active', next: '/hq-x7k4' })).toBe('/hq-x7k4');
   });
   it('an unknown assurance state never sends a user into a flow (fail to the requested page; the page still enforces access)', async () => {
-    expect(await loginDestination({ api: fake({ aalError: { code: 'x' } }).api, staffStatus: 'active', next: '/admin' })).toBe('/admin');
+    expect(await loginDestination({ api: fake({ aalError: { code: 'x' } }).api, staffStatus: 'active', next: '/hq-x7k4' })).toBe('/hq-x7k4');
   });
 });
 
@@ -142,7 +142,7 @@ describe('route policy for the MFA pages', () => {
     for (const pathname of ['/login/mfa', '/login/mfa/setup']) {
       expect(isPortalMfaPath(pathname)).toBe(true);
       expect(decideRoute({ ...base, pathname, authenticated: true })).toEqual({ type: 'allow' });
-      expect(decideRoute({ ...base, pathname, authenticated: false, search: '?next=%2Fadmin' })).toEqual({ type: 'login', next: `${pathname}?next=%2Fadmin` });
+      expect(decideRoute({ ...base, pathname, authenticated: false, search: '?next=%2Fhq-x7k4' })).toEqual({ type: 'login', next: `${pathname}?next=%2Fhq-x7k4` });
       expect(decideRoute({ ...base, pathname, portalEnabled: false, authenticated: true })).toEqual({ type: 'not-found' });
     }
   });

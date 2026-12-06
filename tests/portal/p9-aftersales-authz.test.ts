@@ -81,20 +81,20 @@ const fd = (o: Record<string, string | File>) => {
 };
 const pdf = () => new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31])], 'coa.pdf', { type: 'application/pdf' });
 const ACTIONS: Row[] = [
-  { name: 'publishCertificateAction', allowed: WAREHOUSE, form: () => fd({ organizationId: ORG, title: 'COA lot A1', lotId: ID, file: pdf() }), rpc: 'adminCertificatePublish', path: /^REDIRECT:\/admin\/inventory\/certificates\?/ },
-  { name: 'withdrawCertificateAction', allowed: WAREHOUSE, form: () => fd({ id: ID, reason: 'wrong lot', org: ORG }), rpc: 'adminCertificateWithdraw', path: /^REDIRECT:\/admin\/inventory\/certificates\?/ },
-  { name: 'savePlanAction', allowed: MONEY, form: () => fd({ code: 'standard_5', name: 'Standard', ratePercent: '5', holdDays: '14' }), rpc: 'adminPlanSave', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'setPlanActiveAction', allowed: MONEY, form: () => fd({ planId: ID, active: 'false' }), rpc: 'adminPlanSetActive', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'enrollReferrerAction', allowed: MONEY, form: () => fd({ organizationId: ORG, planId: ID }), rpc: 'adminReferralEnroll', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'linkReferralAction', allowed: MONEY, form: () => fd({ referredOrgId: ORG, code: 'ab12cd34' }), rpc: 'adminReferralLink', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'endReferralAction', allowed: MONEY, form: () => fd({ id: ID, reason: 'left' }), rpc: 'adminReferralEnd', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'accrueCommissionsAction', allowed: MONEY, form: () => fd({}), rpc: 'adminCommissionsAccrue', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'payoutAction', allowed: MONEY, form: () => fd({ organizationId: ORG, amount: '100.00', method: 'wire', paidOn: '2026-11-10', idempotencyKey: KEY }), rpc: 'adminCommissionPayout', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'adjustCommissionAction', allowed: MONEY, form: () => fd({ organizationId: ORG, amount: '-25.00', reason: 'billing error', idempotencyKey: KEY }), rpc: 'adminCommissionAdjust', path: /^REDIRECT:\/admin\/commissions\?/ },
-  { name: 'scanNotificationsAction', allowed: MONEY, form: () => fd({}), rpc: 'adminNotificationsScan', path: /^REDIRECT:\/admin\/notifications\?/ },
-  { name: 'saveTemplateAction', allowed: ADMIN_ONLY, form: () => fd({ key: 'order_shipped', subject: 'Shipped {{order_number}}', body: 'Tracking {{tracking_number}}' }), rpc: 'adminTemplateSave', path: /^REDIRECT:\/admin\/notifications\?/ },
+  { name: 'publishCertificateAction', allowed: WAREHOUSE, form: () => fd({ organizationId: ORG, title: 'COA lot A1', lotId: ID, file: pdf() }), rpc: 'adminCertificatePublish', path: /^REDIRECT:\/hq-x7k4\/inventory\/certificates\?/ },
+  { name: 'withdrawCertificateAction', allowed: WAREHOUSE, form: () => fd({ id: ID, reason: 'wrong lot', org: ORG }), rpc: 'adminCertificateWithdraw', path: /^REDIRECT:\/hq-x7k4\/inventory\/certificates\?/ },
+  { name: 'savePlanAction', allowed: MONEY, form: () => fd({ code: 'standard_5', name: 'Standard', ratePercent: '5', holdDays: '14' }), rpc: 'adminPlanSave', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'setPlanActiveAction', allowed: MONEY, form: () => fd({ planId: ID, active: 'false' }), rpc: 'adminPlanSetActive', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'enrollReferrerAction', allowed: MONEY, form: () => fd({ organizationId: ORG, planId: ID }), rpc: 'adminReferralEnroll', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'linkReferralAction', allowed: MONEY, form: () => fd({ referredOrgId: ORG, code: 'ab12cd34' }), rpc: 'adminReferralLink', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'endReferralAction', allowed: MONEY, form: () => fd({ id: ID, reason: 'left' }), rpc: 'adminReferralEnd', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'accrueCommissionsAction', allowed: MONEY, form: () => fd({}), rpc: 'adminCommissionsAccrue', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'payoutAction', allowed: MONEY, form: () => fd({ organizationId: ORG, amount: '100.00', method: 'wire', paidOn: '2026-11-10', idempotencyKey: KEY }), rpc: 'adminCommissionPayout', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'adjustCommissionAction', allowed: MONEY, form: () => fd({ organizationId: ORG, amount: '-25.00', reason: 'billing error', idempotencyKey: KEY }), rpc: 'adminCommissionAdjust', path: /^REDIRECT:\/hq-x7k4\/commissions\?/ },
+  { name: 'scanNotificationsAction', allowed: MONEY, form: () => fd({}), rpc: 'adminNotificationsScan', path: /^REDIRECT:\/hq-x7k4\/notifications\?/ },
+  { name: 'saveTemplateAction', allowed: ADMIN_ONLY, form: () => fd({ key: 'order_shipped', subject: 'Shipped {{order_number}}', body: 'Tracking {{tracking_number}}' }), rpc: 'adminTemplateSave', path: /^REDIRECT:\/hq-x7k4\/notifications\?/ },
 ];
-const load = async () => (await import('@/app/(portal)/admin/aftersales-actions')) as unknown as Record<string, (f: FormData) => Promise<void>>;
+const load = async () => (await import('@/app/(portal)/hq-x7k4/aftersales-actions')) as unknown as Record<string, (f: FormData) => Promise<void>>;
 const as = (label: string) => {
   const sc = SCENARIOS[label]!;
   h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
@@ -131,20 +131,20 @@ describe('P9 staff actions: the staff context and capability are checked BEFORE 
     });
   }
   it('every exported staff action is covered by this matrix or by a dedicated test below', () => {
-    const names = [...readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'aftersales-actions.ts'), 'utf8').matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]);
+    const names = [...readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'aftersales-actions.ts'), 'utf8').matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]);
     expect(names.sort()).toEqual([...ACTIONS.map((a) => a.name), 'dispatchOutboxAction', 'downloadAdminCertificateAction'].sort());
   });
   it('sending queued messages is admin only, and says so when no e-mail provider is connected', async () => {
     for (const label of Object.keys(SCENARIOS)) {
       as(label);
       const thrown = await run((await load()).dispatchOutboxAction as never, fd({}));
-      if (label === 'admin') expect(thrown).toMatch(/^REDIRECT:\/admin\/notifications\?e=no_provider$/);
+      if (label === 'admin') expect(thrown).toMatch(/^REDIRECT:\/hq-x7k4\/notifications\?e=no_provider$/);
       else expect(thrown).toMatch(SCENARIOS[label]!.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
     }
     expect(h.rpc.adminOutboxDispatch).toHaveBeenCalledTimes(1);
     as('admin');
     h.rpc.adminOutboxDispatch.mockResolvedValueOnce({ ok: true, data: { claimed: 1, sent: 1, unsent: 0, recordFailures: 0, noProvider: false } });
-    expect(await run((await load()).dispatchOutboxAction as never, fd({}))).toMatch(/^REDIRECT:\/admin\/notifications\?ok=1$/);
+    expect(await run((await load()).dispatchOutboxAction as never, fd({}))).toMatch(/^REDIRECT:\/hq-x7k4\/notifications\?ok=1$/);
   });
   it('opening a certificate is allowed for staff who may read documents, and only for a registered certificate', async () => {
     const act = (await load()).downloadAdminCertificateAction!;
@@ -260,10 +260,10 @@ describe('P9 pages and routes', () => {
   const src = (...p: string[]) => readFileSync(join(process.cwd(), 'src', ...p), 'utf8');
   it('every admin page checks the staff capability first, and the nav shows each page only to the roles that may open it', () => {
     const pages: [string, string][] = [
-      ['app/(portal)/admin/inventory/certificates/page.tsx', "requireStaffCapability('/admin/inventory/certificates', 'inventory.adjust')"],
-      ['app/(portal)/admin/commissions/page.tsx', "requireStaffCapability('/admin/commissions', 'org.billing.read')"],
-      ['app/(portal)/admin/notifications/page.tsx', "requireStaffCapability('/admin/notifications', 'flags.read')"],
-      ['app/(portal)/admin/reports/page.tsx', "requireStaffCapability('/admin/reports', 'org.read')"],
+      ['app/(portal)/hq-x7k4/inventory/certificates/page.tsx', "requireStaffCapability('/hq-x7k4/inventory/certificates', 'inventory.adjust')"],
+      ['app/(portal)/hq-x7k4/commissions/page.tsx', "requireStaffCapability('/hq-x7k4/commissions', 'org.billing.read')"],
+      ['app/(portal)/hq-x7k4/notifications/page.tsx', "requireStaffCapability('/hq-x7k4/notifications', 'flags.read')"],
+      ['app/(portal)/hq-x7k4/reports/page.tsx', "requireStaffCapability('/hq-x7k4/reports', 'org.read')"],
     ];
     for (const [file, gate] of pages) expect(src(...file.split('/')), file).toContain(gate);
   });
@@ -275,7 +275,7 @@ describe('P9 pages and routes', () => {
     }
   });
   it('the reports page builds the CSV with the formula-safe function and offers no download route', () => {
-    const s = src('app', '(portal)', 'admin', 'reports', 'page.tsx');
+    const s = src('app', '(portal)', 'hq-x7k4', 'reports', 'page.tsx');
     expect(s).toContain('toCsv(chosen.columns, result.data.rows)');
     expect(src('components', 'portal', 'csv-download.tsx')).toMatch(/new Blob\(/);
   });

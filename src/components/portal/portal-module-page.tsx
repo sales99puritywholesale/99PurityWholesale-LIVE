@@ -30,7 +30,7 @@ export async function ClientModulePage({ moduleKey, href }: { moduleKey: ClientM
  * staff, aal2, approved authenticator), the same condition as the admin layout, because layouts do not protect child pages. Anything else answers "not found" (fail closed).
  */
 export async function AdminModulePage({ moduleKey }: { moduleKey: AdminModuleKey }) {
-  await requireUser('/admin');
+  await requireUser('/hq-x7k4');
   if (!evaluateAdminAccess(await getStaffAccessContext()).allowed) notFound();
   const m = portalCopy.admin.modules[moduleKey];
   return (

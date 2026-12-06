@@ -85,7 +85,7 @@ describe('P4 staff actions: the staff context and capability are checked BEFORE 
         it(`${label}: ${shouldRun ? 'reaches the RPC' : 'is refused and no RPC is called'}`, async () => {
           h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
           h.ctx = sc.ctx;
-          const actions = await import('@/app/(portal)/admin/billing-actions');
+          const actions = await import('@/app/(portal)/hq-x7k4/billing-actions');
           const fn = (actions as unknown as Record<string, (f: FormData) => Promise<void>>)[a.name] as (f: FormData) => Promise<void>;
           let thrown = '';
           try {
@@ -95,7 +95,7 @@ describe('P4 staff actions: the staff context and capability are checked BEFORE 
           }
           if (shouldRun) {
             expect(h.rpc[a.rpc]).toHaveBeenCalledTimes(1);
-            expect(thrown).toMatch(/^REDIRECT:\/admin\/invoices.*[?&]ok=1/);
+            expect(thrown).toMatch(/^REDIRECT:\/hq-x7k4\/invoices.*[?&]ok=1/);
           } else {
             expect(h.rpc[a.rpc]).not.toHaveBeenCalled();
             expect(thrown).toMatch(sc.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
@@ -105,13 +105,13 @@ describe('P4 staff actions: the staff context and capability are checked BEFORE 
     });
   }
   it('every exported staff action is covered by this matrix', () => {
-    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'billing-actions.ts'), 'utf8');
+    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'billing-actions.ts'), 'utf8');
     expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual(ACTIONS.map((a) => a.name).sort());
   });
   it('invalid input never reaches the RPC (no amount, bad date, missing reason, unknown outcome)', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['finance']);
-    const a = await import('@/app/(portal)/admin/billing-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/billing-actions');
     const bad: [(f: FormData) => Promise<void>, Record<string, string>][] = [
       [a.confirmPaymentAction, { paymentId: ID, amount: '', receivedOn: '2026-11-10' }],
       [a.confirmPaymentAction, { paymentId: ID, amount: '0', receivedOn: '2026-11-10' }],
@@ -130,17 +130,17 @@ describe('P4 staff actions: the staff context and capability are checked BEFORE 
   it('the confirmed amount is converted to exact integer cents', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['finance']);
-    const a = await import('@/app/(portal)/admin/billing-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/billing-actions');
     await expect(a.confirmPaymentAction(fd({ paymentId: ID, amount: '$1,234.50', receivedOn: '2026-11-10', bankReference: 'WIRE-77' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.adminPaymentConfirm).toHaveBeenCalledWith(ID, 123450, '2026-11-10', 'WIRE-77', undefined);
   });
   it('the return path can only be the queue or an invoice page', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['finance']);
-    const a = await import('@/app/(portal)/admin/billing-actions');
-    await expect(a.voidInvoiceAction(fd({ invoiceId: '../../etc/passwd', reason: 'x', from: 'invoice' }))).rejects.toThrow(/^REDIRECT:\/admin\/invoices\/payments\?/);
-    await expect(a.rejectPaymentAction(fd({ paymentId: ID, outcome: 'duplicate', note: 'x', from: 'https://evil.test' }))).rejects.toThrow(/^REDIRECT:\/admin\/invoices\/payments\?/);
-    await expect(a.rejectPaymentAction(fd({ paymentId: ID, outcome: 'duplicate', note: 'x', from: 'invoice', invoiceId: ID2 }))).rejects.toThrow(new RegExp(`^REDIRECT:/admin/invoices/${ID2}\\?`));
+    const a = await import('@/app/(portal)/hq-x7k4/billing-actions');
+    await expect(a.voidInvoiceAction(fd({ invoiceId: '../../etc/passwd', reason: 'x', from: 'invoice' }))).rejects.toThrow(/^REDIRECT:\/hq-x7k4\/invoices\/payments\?/);
+    await expect(a.rejectPaymentAction(fd({ paymentId: ID, outcome: 'duplicate', note: 'x', from: 'https://evil.test' }))).rejects.toThrow(/^REDIRECT:\/hq-x7k4\/invoices\/payments\?/);
+    await expect(a.rejectPaymentAction(fd({ paymentId: ID, outcome: 'duplicate', note: 'x', from: 'invoice', invoiceId: ID2 }))).rejects.toThrow(new RegExp(`^REDIRECT:/hq-x7k4/invoices/${ID2}\\?`));
   });
 });
 

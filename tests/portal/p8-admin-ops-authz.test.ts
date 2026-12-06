@@ -69,26 +69,26 @@ const MONEY = ['finance', 'admin'];
 
 type Row = { name: string; file: 'ops' | 'staff'; allowed: string[]; form: Record<string, string>; rpc: keyof typeof h.rpc; path: RegExp };
 const ACTIONS: Row[] = [
-  { name: 'setOrgStatusAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, status: 'suspended', reason: 'unpaid' }, rpc: 'adminOrgSetStatus', path: /^REDIRECT:\/admin\/organizations\/[0-9a-f-]{36}\?/ },
-  { name: 'setOrgTermsAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, terms: 'net30' }, rpc: 'adminOrgSetTerms', path: /^REDIRECT:\/admin\/organizations\// },
-  { name: 'memberSetAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, userId: ID, action: 'remove' }, rpc: 'adminMemberSet', path: /^REDIRECT:\/admin\/organizations\// },
-  { name: 'memberAddAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, email: 'new@example.com', role: 'member' }, rpc: 'adminOrgMemberAdd', path: /^REDIRECT:\/admin\/organizations\// },
-  { name: 'createApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { company: 'Acme', contactName: 'A B', contactEmail: 'a@acme.com' }, rpc: 'adminApplicationCreate', path: /^REDIRECT:\/admin\/applications\?/ },
-  { name: 'reviewApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { id: ID, decision: 'reject', note: 'not a fit' }, rpc: 'adminApplicationReview', path: /^REDIRECT:\/admin\/(applications|organizations)/ },
-  { name: 'saveSettingAction', file: 'ops', allowed: ADMIN_ONLY, form: { key: 'payment_instructions', value: 'Zelle pay@example.com' }, rpc: 'adminSettingSet', path: /^REDIRECT:\/admin\/settings\?/ },
-  { name: 'saveFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', name: 'Per order', amount: '5.00', unit: 'per_order', effectiveFrom: '2026-11-11' }, rpc: 'adminFeeSave', path: /^REDIRECT:\/admin\/settings\?/ },
-  { name: 'retireFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', effectiveTo: '2026-12-31' }, rpc: 'adminFeeRetire', path: /^REDIRECT:\/admin\/settings\?/ },
-  { name: 'addStaffAction', file: 'staff', allowed: ADMIN_ONLY, form: { email: 'new@example.com', role: 'support' }, rpc: 'staffAddMember', path: /^REDIRECT:\/admin\/staff\?/ },
-  { name: 'grantRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffGrantRole', path: /^REDIRECT:\/admin\/staff\?/ },
-  { name: 'revokeRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffRevokeRole', path: /^REDIRECT:\/admin\/staff\?/ },
-  { name: 'setStaffStatusAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, status: 'disabled' }, rpc: 'staffSetStatus', path: /^REDIRECT:\/admin\/staff\?/ },
+  { name: 'setOrgStatusAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, status: 'suspended', reason: 'unpaid' }, rpc: 'adminOrgSetStatus', path: /^REDIRECT:\/hq-x7k4\/organizations\/[0-9a-f-]{36}\?/ },
+  { name: 'setOrgTermsAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, terms: 'net30' }, rpc: 'adminOrgSetTerms', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
+  { name: 'memberSetAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, userId: ID, action: 'remove' }, rpc: 'adminMemberSet', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
+  { name: 'memberAddAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, email: 'new@example.com', role: 'member' }, rpc: 'adminOrgMemberAdd', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
+  { name: 'createApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { company: 'Acme', contactName: 'A B', contactEmail: 'a@acme.com' }, rpc: 'adminApplicationCreate', path: /^REDIRECT:\/hq-x7k4\/applications\?/ },
+  { name: 'reviewApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { id: ID, decision: 'reject', note: 'not a fit' }, rpc: 'adminApplicationReview', path: /^REDIRECT:\/hq-x7k4\/(applications|organizations)/ },
+  { name: 'saveSettingAction', file: 'ops', allowed: ADMIN_ONLY, form: { key: 'payment_instructions', value: 'Zelle pay@example.com' }, rpc: 'adminSettingSet', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
+  { name: 'saveFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', name: 'Per order', amount: '5.00', unit: 'per_order', effectiveFrom: '2026-11-11' }, rpc: 'adminFeeSave', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
+  { name: 'retireFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', effectiveTo: '2026-12-31' }, rpc: 'adminFeeRetire', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
+  { name: 'addStaffAction', file: 'staff', allowed: ADMIN_ONLY, form: { email: 'new@example.com', role: 'support' }, rpc: 'staffAddMember', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'grantRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffGrantRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'revokeRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffRevokeRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'setStaffStatusAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, status: 'disabled' }, rpc: 'staffSetStatus', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
 ];
 const fd = (o: Record<string, string>) => {
   const f = new FormData();
   for (const [k, v] of Object.entries(o)) f.append(k, v);
   return f;
 };
-const load = async (file: 'ops' | 'staff') => (file === 'ops' ? import('@/app/(portal)/admin/ops-actions') : import('@/app/(portal)/admin/staff-actions')) as Promise<Record<string, (f: FormData) => Promise<void>>>;
+const load = async (file: 'ops' | 'staff') => (file === 'ops' ? import('@/app/(portal)/hq-x7k4/ops-actions') : import('@/app/(portal)/hq-x7k4/staff-actions')) as Promise<Record<string, (f: FormData) => Promise<void>>>;
 
 beforeEach(() => {
   for (const f of Object.values(h.rpc)) f.mockClear();
@@ -118,7 +118,7 @@ describe('P8 staff actions: the staff context and capability are checked BEFORE 
     });
   }
   it('every exported action of both files is covered by this matrix', () => {
-    const names = (f: string) => [...readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', f), 'utf8').matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]);
+    const names = (f: string) => [...readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', f), 'utf8').matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]);
     expect([...names('ops-actions.ts'), ...names('staff-actions.ts')].sort()).toEqual([...ACTIONS.map((a) => a.name), 'openEnrolmentWindowAction'].sort());
   });
   it('invalid input never reaches an RPC', async () => {
@@ -154,12 +154,12 @@ describe('P8 staff actions: the staff context and capability are checked BEFORE 
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
     const o = await load('ops');
-    await expect(o.reviewApplicationAction!(fd({ id: ID, decision: 'approve', orgCode: 'acme-labs', note: 'ok' }))).rejects.toThrow(new RegExp(`^REDIRECT:/admin/organizations/${ID}\\?ok=1$`));
+    await expect(o.reviewApplicationAction!(fd({ id: ID, decision: 'approve', orgCode: 'acme-labs', note: 'ok' }))).rejects.toThrow(new RegExp(`^REDIRECT:/hq-x7k4/organizations/${ID}\\?ok=1$`));
     expect(h.rpc.adminApplicationReview).toHaveBeenCalledWith(ID, 'approve', 'ok', 'ACME-LABS');
     h.rpc.adminApplicationReview.mockResolvedValueOnce({ ok: true, data: { organization_id: ID, owner_added: false } });
     await expect(o.reviewApplicationAction!(fd({ id: ID, decision: 'approve', orgCode: 'ACME-2' }))).rejects.toThrow(/note=owner_pending/);
     h.rpc.adminApplicationReview.mockResolvedValueOnce({ ok: false, code: 'code_taken' } as never);
-    await expect(o.reviewApplicationAction!(fd({ id: ID, decision: 'approve', orgCode: 'ACME-3' }))).rejects.toThrow(/\/admin\/applications\?e=code_taken/);
+    await expect(o.reviewApplicationAction!(fd({ id: ID, decision: 'approve', orgCode: 'ACME-3' }))).rejects.toThrow(/\/hq-x7k4\/applications\?e=code_taken/);
   });
   it('adding staff applies the lookup rules first: unknown, unconfirmed, already staff and organization members are refused without an RPC to add', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
@@ -208,7 +208,7 @@ describe('P8 customer action: profile', () => {
 });
 
 describe('P8 staff actions: opening an authenticator setup window', () => {
-  const open = async () => (await import('@/app/(portal)/admin/staff-actions')).openEnrolmentWindowAction as unknown as (prev: unknown, f: FormData) => Promise<{ status: string; secret?: string; message?: string; note?: string }>;
+  const open = async () => (await import('@/app/(portal)/hq-x7k4/staff-actions')).openEnrolmentWindowAction as unknown as (prev: unknown, f: FormData) => Promise<{ status: string; secret?: string; message?: string; note?: string }>;
   it('is admin only: every other caller is refused before any RPC call', async () => {
     const fn = await open();
     for (const [label, sc] of Object.entries(SCENARIOS)) {

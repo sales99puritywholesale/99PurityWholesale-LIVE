@@ -64,12 +64,12 @@ const WAREHOUSE_ROLES = ['operations', 'admin']; // inventory.adjust and fulfill
 const SETUP_ROLES = ['admin']; // org.manage
 
 const ACTIONS: { name: string; allowed: string[]; form: Record<string, string | string[]>; rpc: keyof typeof h.rpc; path: RegExp }[] = [
-  { name: 'saveWarehouseAction', allowed: SETUP_ROLES, form: { code: 'tx1', name: 'Texas 1' }, rpc: 'adminWarehouseSave', path: /^REDIRECT:\/admin\/inventory\?/ },
-  { name: 'saveLocationAction', allowed: SETUP_ROLES, form: { warehouseId: ID, code: 'a-01', kind: 'storage' }, rpc: 'adminLocationSave', path: /^REDIRECT:\/admin\/inventory\?/ },
-  { name: 'receiveAction', allowed: WAREHOUSE_ROLES, form: { receiptId: ID, lineId: [ID], units: ['5'], lot: ['LOT-1'], expires: [''], location: [ORG] }, rpc: 'adminReceiptReceive', path: /^REDIRECT:\/admin\/inventory\/receipts\// },
-  { name: 'adjustAction', allowed: WAREHOUSE_ROLES, form: { skuMappingId: ID, lotId: ID, locationId: ORG, delta: '-2', reason: 'damaged', idempotencyKey: KEY }, rpc: 'adminStockAdjust', path: /^REDIRECT:\/admin\/inventory\?/ },
-  { name: 'transitionAction', allowed: WAREHOUSE_ROLES, form: { orderId: ID, to: 'queued' }, rpc: 'adminFoTransition', path: /^REDIRECT:\/admin\/fulfillment\/orders\// },
-  { name: 'resolveExceptionAction', allowed: WAREHOUSE_ROLES, form: { orderId: ID, id: ORG, resolution: 'restocked' }, rpc: 'adminExceptionResolve', path: /^REDIRECT:\/admin\/fulfillment\/orders\// },
+  { name: 'saveWarehouseAction', allowed: SETUP_ROLES, form: { code: 'tx1', name: 'Texas 1' }, rpc: 'adminWarehouseSave', path: /^REDIRECT:\/hq-x7k4\/inventory\?/ },
+  { name: 'saveLocationAction', allowed: SETUP_ROLES, form: { warehouseId: ID, code: 'a-01', kind: 'storage' }, rpc: 'adminLocationSave', path: /^REDIRECT:\/hq-x7k4\/inventory\?/ },
+  { name: 'receiveAction', allowed: WAREHOUSE_ROLES, form: { receiptId: ID, lineId: [ID], units: ['5'], lot: ['LOT-1'], expires: [''], location: [ORG] }, rpc: 'adminReceiptReceive', path: /^REDIRECT:\/hq-x7k4\/inventory\/receipts\// },
+  { name: 'adjustAction', allowed: WAREHOUSE_ROLES, form: { skuMappingId: ID, lotId: ID, locationId: ORG, delta: '-2', reason: 'damaged', idempotencyKey: KEY }, rpc: 'adminStockAdjust', path: /^REDIRECT:\/hq-x7k4\/inventory\?/ },
+  { name: 'transitionAction', allowed: WAREHOUSE_ROLES, form: { orderId: ID, to: 'queued' }, rpc: 'adminFoTransition', path: /^REDIRECT:\/hq-x7k4\/fulfillment\/orders\// },
+  { name: 'resolveExceptionAction', allowed: WAREHOUSE_ROLES, form: { orderId: ID, id: ORG, resolution: 'restocked' }, rpc: 'adminExceptionResolve', path: /^REDIRECT:\/hq-x7k4\/fulfillment\/orders\// },
 ];
 const fd = (o: Record<string, string | string[]>) => {
   const f = new FormData();
@@ -89,7 +89,7 @@ describe('P7 staff actions: the staff context and capability are checked BEFORE 
         it(`${label}: ${shouldRun ? 'reaches the RPC' : 'is refused and no RPC is called'}`, async () => {
           h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
           h.ctx = sc.ctx;
-          const actions = await import('@/app/(portal)/admin/inventory-actions');
+          const actions = await import('@/app/(portal)/hq-x7k4/inventory-actions');
           const fn = (actions as unknown as Record<string, (f: FormData) => Promise<void>>)[a.name] as (f: FormData) => Promise<void>;
           let thrown = '';
           try { await fn(fd(a.form)); } catch (e) { thrown = (e as Error).message; }
@@ -106,13 +106,13 @@ describe('P7 staff actions: the staff context and capability are checked BEFORE 
     });
   }
   it('every exported staff action is covered by this matrix', () => {
-    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'inventory-actions.ts'), 'utf8');
+    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'inventory-actions.ts'), 'utf8');
     expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual(ACTIONS.map((a) => a.name).sort());
   });
   it('invalid input never reaches an RPC (bad codes, zero or fractional corrections, missing reasons, shipping without tracking, cancelling without a reason, back to pending)', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
-    const a = await import('@/app/(portal)/admin/inventory-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/inventory-actions');
     const bad: [(f: FormData) => Promise<void>, Record<string, string | string[]>][] = [
       [a.saveWarehouseAction, { code: 'x', name: 'n' }], [a.saveWarehouseAction, { code: 'TX1', name: '' }], [a.saveLocationAction, { warehouseId: ID, code: 'a b', kind: 'storage' }], [a.saveLocationAction, { warehouseId: ID, code: 'A1', kind: 'vault' }],
       [a.adjustAction, { skuMappingId: ID, lotId: ID, locationId: ORG, delta: '0', reason: 'x', idempotencyKey: KEY }], [a.adjustAction, { skuMappingId: ID, lotId: ID, locationId: ORG, delta: '1.5', reason: 'x', idempotencyKey: KEY }],
@@ -127,7 +127,7 @@ describe('P7 staff actions: the staff context and capability are checked BEFORE 
   it('sends exact validated values: shipping details, a lot with an expiry, an adjustment', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['operations']);
-    const a = await import('@/app/(portal)/admin/inventory-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/inventory-actions');
     await expect(a.transitionAction(fd({ orderId: ID, to: 'shipped', carrier: 'UPS', service: 'Ground', trackingNumber: '1Z999', status: 'delivered' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.adminFoTransition).toHaveBeenCalledWith(ID, 'shipped', { carrier: 'UPS', service: 'Ground', tracking_number: '1Z999' });
     await expect(a.receiveAction(fd({ receiptId: ID, lineId: [ID, ORG], units: ['24', '0'], lot: ['LOT-9', ''], expires: ['2027-01-31', ''], location: [KEY, ''] }))).rejects.toThrow(/ok=1/);
@@ -138,7 +138,7 @@ describe('P7 staff actions: the staff context and capability are checked BEFORE 
   it('database refusals are shown as codes (below_reserved, insufficient_stock, sandbox_order)', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
-    const a = await import('@/app/(portal)/admin/inventory-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/inventory-actions');
     h.rpc.adminStockAdjust.mockResolvedValueOnce({ ok: false, code: 'below_reserved' } as never);
     await expect(a.adjustAction(fd({ skuMappingId: ID, lotId: ID, locationId: ORG, delta: '-3', reason: 'x', idempotencyKey: KEY }))).rejects.toThrow(/e=below_reserved/);
     h.rpc.adminFoTransition.mockResolvedValueOnce({ ok: false, code: 'insufficient_stock' } as never);

@@ -43,7 +43,7 @@ export async function requireUser(nextPath: string): Promise<PortalUser> {
 }
 
 /**
- * AUTHORIZATION BOUNDARY (P1): there are no organization or staff tables yet, so NO user is authorized for /admin.
+ * AUTHORIZATION BOUNDARY (P1): there are no organization or staff tables yet, so NO user is authorized for /hq-x7k4.
  * This function must stay a hard "deny" until P2 implements staff roles, capability checks and MFA enforcement in the
  * database. It deliberately does not look at user_metadata, app_metadata, email domains or any other shortcut.
  */
@@ -55,7 +55,7 @@ export function authorizeAdmin(_user: PortalUser): AdminDecision {
 
 /** For admin pages: requires a signed-in user and then denies (404 body; the middleware already answers 403). */
 export async function requireAdminAccess(): Promise<PortalUser> {
-  const user = await requireUser('/admin');
+  const user = await requireUser('/hq-x7k4');
   const decision = authorizeAdmin(user);
   if (!decision.allowed) notFound();
   return user;

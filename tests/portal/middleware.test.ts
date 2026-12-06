@@ -53,7 +53,7 @@ describe('middleware: public site', () => {
 describe('middleware: feature flag and configuration fail closed', () => {
   it.each(['', 'false', 'TRUE', '1', 'yes'])('answers 404 for every portal path when PORTAL_ENABLED=%o', async (value) => {
     vi.stubEnv('PORTAL_ENABLED', value);
-    for (const path of ['/client', '/client/orders', '/admin', '/login', '/auth/callback']) {
+    for (const path of ['/client', '/client/orders', '/hq-x7k4', '/login', '/auth/callback']) {
       const res = await run(path);
       expect(res.status, path).toBe(404);
       expect(res.headers.get('cache-control')).toContain('no-store');
@@ -83,8 +83,8 @@ describe('middleware: authentication redirects', () => {
     expect(loc.searchParams.get('next')).toBe('/client/orders?status=shipped');
     expect(loc.origin).toBe('https://portal.test');
   });
-  it('redirects /admin visitors without a session to sign-in too', async () => {
-    const res = await run('/admin/settings');
+  it('redirects /hq-x7k4 visitors without a session to sign-in too', async () => {
+    const res = await run('/hq-x7k4/settings');
     expect(res.status).toBe(307);
     expect(new URL(res.headers.get('location') ?? '').pathname).toBe('/login');
   });
@@ -112,7 +112,7 @@ describe('middleware: authentication redirects', () => {
 describe('middleware: admin needs a session at the edge (P3); the server decides staff access', () => {
   it('lets a signed-in user through to the server on admin paths (the layout and every page check the database)', async () => {
     signedIn();
-    for (const path of ['/admin', '/admin/orders', '/admin/settings']) {
+    for (const path of ['/hq-x7k4', '/hq-x7k4/orders', '/hq-x7k4/settings']) {
       const res = await run(path);
       expect(res.status, path).not.toBe(403);
       expect(res.status, path).not.toBe(404);
@@ -144,7 +144,7 @@ describe('middleware: portal response hardening', () => {
     expect(redirect.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
     expect(redirect.headers.get('cache-control')).toContain('no-store');
     signedIn();
-    const forbidden = await run('/admin');
+    const forbidden = await run('/hq-x7k4');
     expect(forbidden.headers.get('cache-control')).toContain('no-store');
     expect(forbidden.headers.get('x-robots-tag')).toContain('noindex');
   });

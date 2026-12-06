@@ -23,7 +23,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 export default async function MfaSetupPage({ searchParams }: { searchParams: SearchParams }) {
   assertPortalEnabled();
   if (isDemoMode()) redirect(PORTAL_LOGIN);
-  const next = safeRedirectPath(first(searchParams.next) ?? '/admin');
+  const next = safeRedirectPath(first(searchParams.next) ?? '/hq-x7k4');
   const rawWindow = first(searchParams.window) ?? '';
   const windowId = UUID_PATTERN.test(rawWindow) ? rawWindow : '';
   await requireUser('/login/mfa/setup');

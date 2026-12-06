@@ -78,12 +78,12 @@ describe('P6 staff actions: capability checked before any RPC', () => {
     it(`revoke any key (org.manage), ${label}: ${label === 'admin' ? 'reaches the RPC' : 'is refused'}`, async () => {
       h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
       h.ctx = sc.ctx;
-      const a = await import('@/app/(portal)/admin/integrations-actions');
+      const a = await import('@/app/(portal)/hq-x7k4/integrations-actions');
       let thrown = '';
       try { await a.adminRevokeKeyAction(fd({ id: ID })); } catch (e) { thrown = (e as Error).message; }
       if (label === 'admin') {
         expect(h.rpc.adminApiKeyRevoke).toHaveBeenCalledWith(ID);
-        expect(thrown).toMatch(/^REDIRECT:\/admin\/integrations\?.*ok=1/);
+        expect(thrown).toMatch(/^REDIRECT:\/hq-x7k4\/integrations\?.*ok=1/);
       } else {
         expect(h.rpc.adminApiKeyRevoke).not.toHaveBeenCalled();
         expect(thrown).toMatch(sc.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
@@ -92,7 +92,7 @@ describe('P6 staff actions: capability checked before any RPC', () => {
     it(`create the worker credential (flags.write), ${label}: ${label === 'admin' ? 'reaches the RPC' : 'is refused'}`, async () => {
       h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
       h.ctx = sc.ctx;
-      const a = await import('@/app/(portal)/admin/integrations-actions');
+      const a = await import('@/app/(portal)/hq-x7k4/integrations-actions');
       let thrown = '';
       let out = null as { status: string; secret?: string } | null;
       try { out = (await a.createWorkerTokenAction(IDLE)) as { status: string; secret?: string }; } catch (e) { thrown = (e as Error).message; }
@@ -109,14 +109,14 @@ describe('P6 staff actions: capability checked before any RPC', () => {
   it('an invalid key id never reaches the RPC; the stored credential is never the plaintext', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
-    const a = await import('@/app/(portal)/admin/integrations-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/integrations-actions');
     await expect(a.adminRevokeKeyAction(fd({ id: 'nope' }))).rejects.toThrow(/e=invalid_response/);
     expect(h.rpc.adminApiKeyRevoke).not.toHaveBeenCalled();
     const out = (await a.createWorkerTokenAction(IDLE)) as { secret: string };
     expect(JSON.stringify(h.rpc.adminWorkerTokenCreate.mock.calls)).not.toContain(out.secret);
   });
   it('every exported staff action is covered', () => {
-    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'integrations-actions.ts'), 'utf8');
+    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'integrations-actions.ts'), 'utf8');
     expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual(['adminRevokeKeyAction', 'createWorkerTokenAction']);
   });
 });

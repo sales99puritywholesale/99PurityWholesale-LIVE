@@ -30,27 +30,27 @@ export const CLIENT_NAV: readonly (PortalNavItem & { key: 'overview' | ClientMod
  * In P1 every admin route is denied to everyone.
  */
 export const ADMIN_NAV: readonly (PortalNavItem & { key: AdminModuleKey })[] = [
-  { key: 'overview', label: a.overview.title, href: '/admin' },
-  { key: 'applications', label: a.applications.title, href: '/admin/applications' },
-  { key: 'organizations', label: a.organizations.title, href: '/admin/organizations' },
-  { key: 'customers', label: a.customers.title, href: '/admin/customers' },
-  { key: 'products', label: a.products.title, href: '/admin/products' },
-  { key: 'pricing', label: a.pricing.title, href: '/admin/pricing' },
-  { key: 'orders', label: a.orders.title, href: '/admin/orders' },
-  { key: 'invoices', label: a.invoices.title, href: '/admin/invoices' },
-  { key: 'fulfillment', label: a.fulfillment.title, href: '/admin/fulfillment' },
-  { key: 'inventory', label: a.inventory.title, href: '/admin/inventory' },
-  { key: 'integrations', label: a.integrations.title, href: '/admin/integrations' },
-  { key: 'commissions', label: a.commissions.title, href: '/admin/commissions' },
-  { key: 'notifications', label: a.notifications.title, href: '/admin/notifications' },
-  { key: 'reports', label: a.reports.title, href: '/admin/reports' },
-  { key: 'settings', label: a.settings.title, href: '/admin/settings' },
-  { key: 'staff', label: a.staff.title, href: '/admin/staff' },
-  { key: 'audit', label: a.audit.title, href: '/admin/audit' },
+  { key: 'overview', label: a.overview.title, href: '/hq-x7k4' },
+  { key: 'applications', label: a.applications.title, href: '/hq-x7k4/applications' },
+  { key: 'organizations', label: a.organizations.title, href: '/hq-x7k4/organizations' },
+  { key: 'customers', label: a.customers.title, href: '/hq-x7k4/customers' },
+  { key: 'products', label: a.products.title, href: '/hq-x7k4/products' },
+  { key: 'pricing', label: a.pricing.title, href: '/hq-x7k4/pricing' },
+  { key: 'orders', label: a.orders.title, href: '/hq-x7k4/orders' },
+  { key: 'invoices', label: a.invoices.title, href: '/hq-x7k4/invoices' },
+  { key: 'fulfillment', label: a.fulfillment.title, href: '/hq-x7k4/fulfillment' },
+  { key: 'inventory', label: a.inventory.title, href: '/hq-x7k4/inventory' },
+  { key: 'integrations', label: a.integrations.title, href: '/hq-x7k4/integrations' },
+  { key: 'commissions', label: a.commissions.title, href: '/hq-x7k4/commissions' },
+  { key: 'notifications', label: a.notifications.title, href: '/hq-x7k4/notifications' },
+  { key: 'reports', label: a.reports.title, href: '/hq-x7k4/reports' },
+  { key: 'settings', label: a.settings.title, href: '/hq-x7k4/settings' },
+  { key: 'staff', label: a.staff.title, href: '/hq-x7k4/staff' },
+  { key: 'audit', label: a.audit.title, href: '/hq-x7k4/audit' },
 ] as const;
 
 /** Exact match for the root item of an area, prefix match for the rest. */
-export function isNavActive(itemHref: string, pathname: string, areaRoot: '/client' | '/admin'): boolean {
+export function isNavActive(itemHref: string, pathname: string, areaRoot: '/client' | '/hq-x7k4'): boolean {
   if (itemHref === areaRoot) return pathname === areaRoot;
   return pathname === itemHref || pathname.startsWith(`${itemHref}/`);
 }

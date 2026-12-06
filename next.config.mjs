@@ -7,7 +7,7 @@ const withNextIntl = createNextIntlPlugin();
 // Portal paths must never be served from or written to any service-worker cache.
 // This rule is listed first so it wins over next-pwa's default runtime caching.
 const portalNetworkOnly = {
-  urlPattern: ({ url }) => /^\/(client|admin|login|auth|api)(\/|$)/.test(url.pathname),
+  urlPattern: ({ url }) => /^\/(client|hq-x7k4|login|signup|auth|api)(\/|$)/.test(url.pathname),
   handler: 'NetworkOnly',
 };
 
@@ -36,8 +36,8 @@ const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
   async headers() {
-    return [{ source: '/:portal(client|admin|login|auth)/:path*', headers: PORTAL_SECURITY_HEADERS },
-            { source: '/:portal(client|admin|login|auth)', headers: PORTAL_SECURITY_HEADERS }];
+    return [{ source: '/:portal(client|hq-x7k4|login|signup|auth)/:path*', headers: PORTAL_SECURITY_HEADERS },
+            { source: '/:portal(client|hq-x7k4|login|signup|auth)', headers: PORTAL_SECURITY_HEADERS }];
   },
   async redirects() {
     return [

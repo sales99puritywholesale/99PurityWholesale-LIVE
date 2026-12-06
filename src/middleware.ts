@@ -30,7 +30,7 @@ function withHeaders(response: NextResponse, headers: Record<string, string>): N
 /**
  * Edge middleware. Two branches:
  *  1. Public site paths: untouched next-intl behaviour.
- *  2. Portal paths (/client, /admin, /login, /auth): feature flag, session refresh, access decision, CSP and no-store.
+ *  2. Portal paths (/client, /hq-x7k4, /login, /auth): feature flag, session refresh, access decision, CSP and no-store.
  *
  * This is ONE layer of defence. Server layouts, pages, actions and route handlers re-check authentication themselves
  * (src/lib/portal/auth.ts); API routes under /api are outside this matcher and must authenticate on their own.

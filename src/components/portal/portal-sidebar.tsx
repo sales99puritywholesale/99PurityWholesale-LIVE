@@ -9,7 +9,7 @@ type Props = { items: readonly PortalNavItem[]; area: 'client' | 'admin' };
 
 /** Desktop sidebar (dark): brand, the area name, icon navigation and a help card. On small screens the same navigation is offered through PortalMobileNav. */
 export function PortalSidebar({ items, area }: Props) {
-  const root = area === 'client' ? '/client' : '/admin';
+  const root = area === 'client' ? '/client' : '/hq-x7k4';
   return (
     <aside className="hidden w-64 shrink-0 flex-col bg-portal-sidebar lg:flex">
       <div className="px-6 pb-5 pt-7">

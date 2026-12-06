@@ -13,7 +13,7 @@ export const one = (v: string | string[] | undefined): string | undefined => (Ar
  * Result of an action, shown as a toast in the bottom-right corner (see FlashToast): `e` carries a result CODE (looked up in fixed copy, never echoed) and `ok` a fixed success key.
  * The toast removes the flag from the address bar, so it appears once and does not come back on refresh.
  */
-export function Flash({ sp, stepUpNext = '/admin' }: { sp: Sp; stepUpNext?: string }) {
+export function Flash({ sp, stepUpNext = '/hq-x7k4' }: { sp: Sp; stepUpNext?: string }) {
   const e = one(sp.e);
   const ok = one(sp.ok);
   const stamp = Date.now();

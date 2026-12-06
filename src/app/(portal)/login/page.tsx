@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { portalCopy, isLoginErrorCode } from '@/lib/portal/copy';
+import Link from 'next/link';
+import { portalCopy, isLoginErrorCode, isLoginNoticeCode } from '@/lib/portal/copy';
 import { assertPortalEnabled, getPortalUser } from '@/lib/portal/auth';
 import { getSupabasePublicConfig } from '@/lib/portal/config';
 import { safeRedirectPath } from '@/lib/portal/validation';
@@ -9,7 +10,7 @@ import { demoResetAction, demoSignInAction, signInAction } from './actions';
 
 export const metadata: Metadata = { title: portalCopy.login.title };
 
-type SearchParams = { next?: string | string[]; error?: string | string[] };
+type SearchParams = { next?: string | string[]; error?: string | string[]; notice?: string | string[] };
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /**
@@ -25,6 +26,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
   const next = safeRedirectPath(first(searchParams.next));
   const rawError = first(searchParams.error);
   const errorCode = !configured ? 'unavailable' : isLoginErrorCode(rawError) ? rawError : null;
+  const rawNotice = first(searchParams.notice);
+  const noticeCode = isLoginNoticeCode(rawNotice) ? rawNotice : null;
   const t = portalCopy.login;
 
   return (
@@ -37,6 +40,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         <div className="rounded-2xl border border-portal-border bg-portal-card p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-8">
           <h2 className="font-portal-heading text-xl font-semibold text-portal-text">{t.title}</h2>
           <p className="mt-1 text-sm text-portal-muted">{t.description}</p>
+
+          {noticeCode && !errorCode && (
+            <p role="status" className="mt-4 rounded-lg border border-[#ABEFC6] bg-portal-success-soft px-3 py-2 text-sm text-portal-success">
+              {t.notices[noticeCode]}
+            </p>
+          )}
 
           {errorCode && (
             <p role="alert" className="mt-4 rounded-lg border border-[#FECDCA] bg-portal-danger-soft px-3 py-2 text-sm text-portal-danger">
@@ -80,7 +89,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             </button>
           </form>
         </div>
-        <p className="mt-5 text-center text-xs text-portal-muted">{t.noSignup}</p>
+        <p className="mt-5 text-center text-xs text-portal-muted">
+          <Link href="/signup" className="underline hover:text-portal-text">{t.noSignup}</Link>
+        </p>
       </div>
     </main>
   );

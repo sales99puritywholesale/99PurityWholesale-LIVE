@@ -4,11 +4,13 @@ import { INTEGRATION_MESSAGES } from '../integrations/messages';
 import { INVENTORY_MESSAGES } from '../inventory/messages';
 import { ADMIN_OPS_MESSAGES } from '../admin-ops/messages';
 import { AFTERSALES_MESSAGES } from '../aftersales/messages';
+import { APPLICATION_MESSAGES } from '../applications/messages';
 
 // Pure module (no server imports): safe, user-facing copy for P3 result codes (and, since P4, the billing codes, so one banner serves both).
 /** Safe, user-facing text for result codes. Never echoes database messages. */
 export const COMMERCE_MESSAGES: Readonly<Record<string, string>> = {
   ...AFTERSALES_MESSAGES,
+  ...APPLICATION_MESSAGES,
   ...ADMIN_OPS_MESSAGES,
   ...INVENTORY_MESSAGES,
   ...INTEGRATION_MESSAGES,

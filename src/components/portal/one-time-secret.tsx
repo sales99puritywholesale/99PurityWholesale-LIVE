@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
  * A form whose server action may return a secret that is shown ONCE (a new API key, a webhook signing key, a worker token). The secret travels only in the action's
  * response to this page: never in a URL, a cookie or the page source of a later visit. After the user navigates away it cannot be shown again.
  */
-export type SecretState = { status: 'idle' } | { status: 'error'; message: string } | { status: 'created'; secret: string; note: string };
+export type SecretState = { status: 'idle' } | { status: 'error'; message: string; verifyHref?: string } | { status: 'created'; secret: string; note: string };
 export const IDLE: SecretState = { status: 'idle' };
 
 function Submit({ label, quiet }: { label: string; quiet?: boolean }) {
@@ -35,7 +35,14 @@ export function OneTimeSecretForm({ action, label, secretLabel, children, quiet 
         <Submit label={label} quiet={quiet} />
       </div>
       {state.status === 'error' && (
-        <p role="alert" className="mt-3 rounded-lg border border-[#FECDCA] bg-portal-danger-soft px-3 py-2 text-sm text-portal-danger">{state.message}</p>
+        <div role="alert" className="mt-3 rounded-lg border border-[#FECDCA] bg-portal-danger-soft px-3 py-2 text-sm text-portal-danger">
+          <p>{state.message}</p>
+          {state.verifyHref && (
+            <a href={state.verifyHref} className="mt-2 inline-block rounded-full bg-portal-accent px-3 py-1 text-xs font-semibold text-portal-sidebar transition-colors hover:bg-[#6ad0db]">
+              Verify now
+            </a>
+          )}
+        </div>
       )}
       {state.status === 'created' && (
         <div role="status" className="mt-3 rounded-lg border border-[#ABEFC6] bg-portal-success-soft p-3 text-sm text-portal-success">

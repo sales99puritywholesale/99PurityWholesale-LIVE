@@ -42,7 +42,7 @@ describe('public website is unaffected by the portal', () => {
   it('the middleware matcher still excludes api, _next, _vercel and static files, and covers portal and public pages', async () => {
     const { config } = await import('@/middleware');
     const pattern = new RegExp(`^${config.matcher[0]}$`);
-    for (const path of ['/', '/es', '/products', '/client', '/client/orders', '/admin', '/login', '/auth/callback']) expect(pattern.test(path), path).toBe(true);
+    for (const path of ['/', '/es', '/products', '/client', '/client/orders', '/hq-x7k4', '/login', '/auth/callback']) expect(pattern.test(path), path).toBe(true);
     for (const path of ['/api/og', '/api/portal/v1/orders', '/_next/static/x', '/_vercel/insights', '/favicon.ico', '/sitemap.xml', '/robots.txt']) expect(pattern.test(path), path).toBe(false);
   });
 
@@ -50,9 +50,9 @@ describe('public website is unaffected by the portal', () => {
     const cfg = read('next.config.mjs');
     const sources = [...cfg.matchAll(/source:\s*'([^']+)'/g)].map((m) => m[1] ?? '');
     const headerSources = sources.filter((s) => s.includes('portal'));
-    expect(headerSources).toEqual(['/:portal(client|admin|login|auth)/:path*', '/:portal(client|admin|login|auth)']);
+    expect(headerSources).toEqual(['/:portal(client|hq-x7k4|login|signup|auth)/:path*', '/:portal(client|hq-x7k4|login|signup|auth)']);
     expect(cfg).toContain("handler: 'NetworkOnly'");
-    expect(cfg).toMatch(/\(client\|admin\|login\|auth\|api\)/);
+    expect(cfg).toMatch(/\(client\|hq-x7k4\|login\|signup\|auth\|api\)/);
   });
 
   it('robots.txt disallows the portal for every rule block, and the sitemap never lists it', () => {
@@ -60,9 +60,9 @@ describe('public website is unaffected by the portal', () => {
     expect(rules.length).toBeGreaterThan(0);
     for (const rule of rules) {
       const disallow = ([] as string[]).concat(rule.disallow ?? []);
-      for (const p of ['/client/', '/admin/', '/login', '/auth/']) expect(disallow, p).toContain(p);
+      for (const p of ['/client/', '/hq-x7k4/', '/login', '/auth/']) expect(disallow, p).toContain(p);
     }
-    expect(read('src', 'app', 'sitemap.ts')).not.toMatch(/\/(client|admin|login|auth)\b/);
+    expect(read('src', 'app', 'sitemap.ts')).not.toMatch(/\/(client|hq-x7k4|login|signup|auth)\b/);
   });
 
   it('public code never imports portal code (only the shared middleware may)', () => {

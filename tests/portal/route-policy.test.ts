@@ -18,10 +18,10 @@ describe('decideRoute: public site', () => {
 });
 
 describe('decideRoute: portal disabled or unconfigured (fail closed)', () => {
-  it.each(['/client', '/client/orders', '/admin', '/admin/settings', '/login', '/auth/callback'])('%s is 404 when the portal is off', (pathname) => {
+  it.each(['/client', '/client/orders', '/hq-x7k4', '/hq-x7k4/settings', '/login', '/auth/callback'])('%s is 404 when the portal is off', (pathname) => {
     expect(d({ pathname, portalEnabled: false, authenticated: true })).toEqual({ type: 'not-found' });
   });
-  it.each(['/client', '/admin', '/login', '/auth/callback'])('%s is unavailable when authentication is not configured', (pathname) => {
+  it.each(['/client', '/hq-x7k4', '/login', '/auth/callback'])('%s is unavailable when authentication is not configured', (pathname) => {
     expect(d({ pathname, authConfigured: false })).toEqual({ type: 'unavailable' });
   });
 });
@@ -30,7 +30,7 @@ describe('decideRoute: authentication', () => {
   it('redirects unauthenticated visitors to sign-in, keeping the destination', () => {
     expect(d({ pathname: '/client' })).toEqual({ type: 'login', next: '/client' });
     expect(d({ pathname: '/client/orders', search: '?status=shipped' })).toEqual({ type: 'login', next: '/client/orders?status=shipped' });
-    expect(d({ pathname: '/admin/settings' })).toEqual({ type: 'login', next: '/admin/settings' });
+    expect(d({ pathname: '/hq-x7k4/settings' })).toEqual({ type: 'login', next: '/hq-x7k4/settings' });
   });
   it('lets anyone reach the sign-in page and the callback', () => {
     expect(d({ pathname: '/login' })).toEqual({ type: 'allow' });
@@ -51,17 +51,17 @@ describe('decideRoute: authentication', () => {
 });
 
 describe('decideRoute: admin needs a session at the edge; the server decides staff access (P3)', () => {
-  it.each(['/admin', '/admin/applications', '/admin/orders', '/admin/anything/else'])('%s is allowed through for an authenticated user (the admin layout and pages check the database)', (pathname) => {
+  it.each(['/hq-x7k4', '/hq-x7k4/applications', '/hq-x7k4/orders', '/hq-x7k4/anything/else'])('%s is allowed through for an authenticated user (the admin layout and pages check the database)', (pathname) => {
     expect(d({ pathname, authenticated: true })).toEqual({ type: 'allow' });
   });
   it('never allows an admin path without a session, with the portal off or without configured authentication', () => {
     for (const portalEnabled of [true, false]) {
       for (const authConfigured of [true, false]) {
         if (portalEnabled && authConfigured) continue;
-        expect(d({ pathname: '/admin/orders', portalEnabled, authConfigured, authenticated: true }).type).not.toBe('allow');
+        expect(d({ pathname: '/hq-x7k4/orders', portalEnabled, authConfigured, authenticated: true }).type).not.toBe('allow');
       }
     }
-    expect(d({ pathname: '/admin/orders', authenticated: false }).type).toBe('login');
+    expect(d({ pathname: '/hq-x7k4/orders', authenticated: false }).type).toBe('login');
   });
 });
 

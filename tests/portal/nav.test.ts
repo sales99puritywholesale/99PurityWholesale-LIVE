@@ -26,9 +26,9 @@ describe('customer navigation', () => {
 });
 
 describe('admin navigation', () => {
-  it('has the 17 modules (the 13 proposed ones plus staff, audit, commissions and notifications), all under /admin', () => {
+  it('has the 17 modules (the 13 proposed ones plus staff, audit, commissions and notifications), all under /hq-x7k4', () => {
     expect(ADMIN_NAV).toHaveLength(17);
-    for (const item of ADMIN_NAV) expect(item.href === '/admin' || item.href.startsWith('/admin/')).toBe(true);
+    for (const item of ADMIN_NAV) expect(item.href === '/hq-x7k4' || item.href.startsWith('/hq-x7k4/')).toBe(true);
     expect(new Set(ADMIN_NAV.map((i) => i.href)).size).toBe(17);
   });
   it('every item resolves to a real route file', () => {

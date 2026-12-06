@@ -12,7 +12,7 @@ import { getDemoPersona } from './demo/session';
  * The call runs with the user's own session, so the database evaluates the signed JWT (aal2, TOTP time) and the approved factor
  * binding itself. Any error, missing function or malformed answer yields the deny-all context (default deny).
  *
- * NOT wired into authorizeAdmin() or the middleware yet: P1 keeps /admin denied for everyone until the 0003/0004 migrations are
+ * NOT wired into authorizeAdmin() or the middleware yet: P1 keeps /hq-x7k4 denied for everyone until the 0003/0004 migrations are
  * applied on the hosted project and an admin is bootstrapped (see docs/P2-2-P2-4-DESIGN.md).
  */
 export const getStaffAccessContext = cache(async (): Promise<StaffAccessContext> => {

@@ -109,7 +109,7 @@ describe('customer pages (fixture render)', () => {
 
 describe('admin pages (fixture render; the gate is mocked to allow)', () => {
   it('products: price forms with the current base and floor, "not set" placeholder, archive control, and the count of unpriced variants', async () => {
-    const h = await html(() => import('@/app/(portal)/admin/products/page'));
+    const h = await html(() => import('@/app/(portal)/hq-x7k4/products/page'));
     expect(h).toContain('value="100.00"');
     expect(h).toContain('value="110.00"');
     expect(h).toContain('placeholder="not set"');
@@ -117,14 +117,14 @@ describe('admin pages (fixture render; the gate is mocked to allow)', () => {
     expect(h).toContain('Archive');
   });
   it('pricing: organization table with markup percentages and a create form with a code pattern', async () => {
-    const h = await html(() => import('@/app/(portal)/admin/pricing/page'));
+    const h = await html(() => import('@/app/(portal)/hq-x7k4/pricing/page'));
     expect(h).toContain('TESTLAB');
     expect(h).toContain('Active rules');
     expect(h).toMatch(/pattern="\[A-Za-z0-9\]\[A-Za-z0-9-\]\{2,19\}"/);
     expect(h).toContain('fresh authenticator verification');
   });
   it('organization catalog: markup form with current values, member form, assignment state and actions', async () => {
-    const h = await html(() => import('@/app/(portal)/admin/pricing/[orgId]/page'), { params: { orgId: ORG }, searchParams: {} });
+    const h = await html(() => import('@/app/(portal)/hq-x7k4/pricing/[orgId]/page'), { params: { orgId: ORG }, searchParams: {} });
     expect(h).toContain('25%');
     expect(h).toContain('Representative bounds: percent 2 to 5');
     expect(h).toContain('Inactive');
@@ -137,10 +137,10 @@ describe('admin pages (fixture render; the gate is mocked to allow)', () => {
     expect(h).toContain('type="email"');
   });
   it('orders and order detail: filter links, snapshot with base, markup and floor, and a status form limited to the allowed next states', async () => {
-    const list = await html(() => import('@/app/(portal)/admin/orders/page'));
+    const list = await html(() => import('@/app/(portal)/hq-x7k4/orders/page'));
     expect(list).toContain('ORD-00001000');
     expect(list).toContain('status=delivered');
-    const d = await html(() => import('@/app/(portal)/admin/orders/[id]/page'), { params: { id: O1 }, searchParams: {} });
+    const d = await html(() => import('@/app/(portal)/hq-x7k4/orders/[id]/page'), { params: { id: O1 }, searchParams: {} });
     expect(d).toContain('base $100.00');
     expect(d).toContain('organization markup 25% = $25.00');
     expect(d).toContain('clamped to bounds');

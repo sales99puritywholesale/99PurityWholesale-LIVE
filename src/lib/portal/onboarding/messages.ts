@@ -20,6 +20,7 @@ export const ONBOARDING_MESSAGES: Readonly<Record<string, string>> = {
   option_not_found: 'Packaging option not found.',
   document_not_found: 'The uploaded file was not found. Please upload it again.',
   document_invalid: 'The file type or size is not allowed.',
+  check_details: 'Please check what you entered. Web addresses must start with https://, and required fields cannot be empty.',
   invoice_exists: 'Setup invoices were already created for this organization.',
   organization_not_found: 'Organization not found.',
   forbidden: 'You do not have permission to do this.',

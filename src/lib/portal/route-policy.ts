@@ -1,4 +1,4 @@
-import { PORTAL_HOME, PORTAL_LOGIN, isAdminPath, isClientPath, isPortalMfaPath, isPortalPath, isPortalPublicPath } from './paths';
+import { PORTAL_HOME, PORTAL_LOGIN, PORTAL_SIGNUP, isAdminPath, isClientPath, isPortalMfaPath, isPortalPath, isPortalPublicPath } from './paths';
 
 /**
  * Pure routing decision for the edge middleware. Middleware is one layer only: every server layout, page, action and route
@@ -28,7 +28,7 @@ export function decideRoute(input: RouteInput): RouteDecision {
   if (!authConfigured) return { type: 'unavailable' };
 
   if (isPortalPublicPath(pathname)) {
-    if (pathname === PORTAL_LOGIN && authenticated) return { type: 'redirect', to: PORTAL_HOME };
+    if ((pathname === PORTAL_LOGIN || pathname === PORTAL_SIGNUP) && authenticated) return { type: 'redirect', to: PORTAL_HOME };
     return { type: 'allow' };
   }
 
@@ -40,7 +40,7 @@ export function decideRoute(input: RouteInput): RouteDecision {
 
   if (!authenticated) return { type: 'login', next: `${pathname}${input.search ?? ''}` };
 
-  // P3: the edge no longer denies /admin wholesale. An authenticated visitor reaches the server, where the admin layout and EVERY admin page decide from the
+  // P3: the edge no longer denies /hq-x7k4 wholesale. An authenticated visitor reaches the server, where the admin layout and EVERY admin page decide from the
   // database (verified staff session and capability: src/lib/portal/staff-gate.ts); anyone who is not verified staff gets the access-denied page or a 404.
   // The edge cannot read the staff context, so this layer only requires a session.
   return { type: 'allow' };

@@ -96,7 +96,7 @@ describe('P5 staff actions: the staff context and capability are checked BEFORE 
         it(`${label}: ${shouldRun ? 'reaches the RPC' : 'is refused and no RPC is called'}`, async () => {
           h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
           h.ctx = sc.ctx;
-          const actions = await import('@/app/(portal)/admin/onboarding-actions');
+          const actions = await import('@/app/(portal)/hq-x7k4/onboarding-actions');
           const fn = (actions as unknown as Record<string, (f: FormData) => Promise<void>>)[a.name] as (f: FormData) => Promise<void>;
           let thrown = '';
           try {
@@ -106,7 +106,7 @@ describe('P5 staff actions: the staff context and capability are checked BEFORE 
           }
           if (shouldRun) {
             expect(h.rpc[a.rpc]).toHaveBeenCalledTimes(1);
-            expect(thrown).toMatch(/^REDIRECT:\/admin\/fulfillment.*[?&]ok=1/);
+            expect(thrown).toMatch(/^REDIRECT:\/hq-x7k4\/fulfillment.*[?&]ok=1/);
           } else {
             expect(h.rpc[a.rpc]).not.toHaveBeenCalled();
             expect(thrown).toMatch(sc.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
@@ -116,13 +116,13 @@ describe('P5 staff actions: the staff context and capability are checked BEFORE 
     });
   }
   it('every exported staff action is covered by this matrix', () => {
-    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'admin', 'onboarding-actions.ts'), 'utf8');
+    const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'onboarding-actions.ts'), 'utf8');
     expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual([...ACTIONS.map((a) => a.name), 'offerAgreementAction'].sort());
   });
   it('invalid input never reaches an RPC (reject without a reason, bad step, bad amounts, bad gate, waiver without a reason)', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
-    const a = await import('@/app/(portal)/admin/onboarding-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/onboarding-actions');
     const bad: [(f: FormData) => Promise<void>, Record<string, string>][] = [
       [a.reviewStepAction, { organizationId: ORG, stepNo: '1', decision: 'reject' }],
       [a.reviewStepAction, { organizationId: ORG, stepNo: '10', decision: 'approve' }],
@@ -144,14 +144,14 @@ describe('P5 staff actions: the staff context and capability are checked BEFORE 
   it('setup amounts become exact integer cents', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['finance']);
-    const a = await import('@/app/(portal)/admin/onboarding-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/onboarding-actions');
     await expect(a.createSetupInvoicesAction(fd({ organizationId: ORG, setup: '$4,000.50', funding: '1000' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.adminSetupInvoicesCreate).toHaveBeenCalledWith(ORG, 400050, 100000);
   });
   it('an agreement upload without a file is refused before any upload', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['operations']);
-    const a = await import('@/app/(portal)/admin/onboarding-actions');
+    const a = await import('@/app/(portal)/hq-x7k4/onboarding-actions');
     await expect(a.offerAgreementAction(fd({ organizationId: ORG }))).rejects.toThrow(/e=invalid_response/);
     expect(h.rpc.uploadDocument).not.toHaveBeenCalled();
     expect(h.rpc.adminAgreementOffer).not.toHaveBeenCalled();
@@ -180,14 +180,14 @@ describe('P5 customer actions (fulfillment setup)', () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
     for (const over of [{ source: 'private', variantId: '' }, { externalSku: 'bad sku' }, { unitsPerPack: '0' }, { unitsPerPack: 'x' }, { source: 'weird' }]) {
-      await expect(a.saveSkuAction(fd({ ...sku, ...over }))).rejects.toThrow(/e=invalid_response/);
+      await expect(a.saveSkuAction(fd({ ...sku, ...over }))).rejects.toThrow(/e=check_details/);
     }
     expect(h.rpc.skuMappingSave).not.toHaveBeenCalled();
   });
   it('only steps 1 to 5, 7 and 8 can be submitted, and no status is ever sent', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
-    for (const n of ['6', '9', '0', '10', 'x']) await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: n, status: 'approved' }))).rejects.toThrow(/e=invalid_response/);
+    for (const n of ['6', '9', '0', '10', 'x']) await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: n, status: 'approved' }))).rejects.toThrow(/e=check_details/);
     expect(h.rpc.stepSubmit).not.toHaveBeenCalled();
     await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: '3', status: 'approved' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.stepSubmit).toHaveBeenCalledWith(ORG, 3, {});
@@ -195,11 +195,11 @@ describe('P5 customer actions (fulfillment setup)', () => {
   it('step 7 needs the acknowledgement; step 8 builds the validated launch data', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
-    await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: '7' }))).rejects.toThrow(/e=invalid_response/);
+    await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: '7' }))).rejects.toThrow(/e=check_details/);
     await expect(a.submitStepAction(fd({ organizationId: ORG, stepNo: '7', acknowledge: 'on' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.stepSubmit).toHaveBeenLastCalledWith(ORG, 7, { acknowledge: true });
     const launch = { organizationId: ORG, stepNo: '8', contactName: 'A', contactEmail: 'a@example.com', escalationName: 'B', escalationEmail: 'b@example.com', raName: 'W', raLine1: '1 St', raCity: 'X', raRegion: 'TX', raPostal: '78701', raCountry: 'us', cAccurate: 'on', cLabels: 'on', cTerms: 'on' };
-    await expect(a.submitStepAction(fd({ ...launch, cTerms: '' }))).rejects.toThrow(/e=invalid_response/);
+    await expect(a.submitStepAction(fd({ ...launch, cTerms: '' }))).rejects.toThrow(/e=check_details/);
     await expect(a.submitStepAction(fd(launch))).rejects.toThrow(/ok=1/);
     const sent = h.rpc.stepSubmit.mock.calls.at(-1)?.[2] as Record<string, unknown>;
     expect(Object.keys(sent).sort()).toEqual(['confirmations', 'contacts', 'escalation', 'returnAddress']);
@@ -208,8 +208,8 @@ describe('P5 customer actions (fulfillment setup)', () => {
   it('label upload needs a file, a template and a product, then attaches the stored document', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
-    await expect(a.uploadLabelAction(fd({ organizationId: ORG, skuMappingId: ID, template: 'ml3' }))).rejects.toThrow(/e=invalid_response/);
-    await expect(a.uploadLabelAction(fd({ organizationId: ORG, skuMappingId: ID, template: 'xl' }, pdf()))).rejects.toThrow(/e=invalid_response/);
+    await expect(a.uploadLabelAction(fd({ organizationId: ORG, skuMappingId: ID, template: 'ml3' }))).rejects.toThrow(/e=check_details/);
+    await expect(a.uploadLabelAction(fd({ organizationId: ORG, skuMappingId: ID, template: 'xl' }, pdf()))).rejects.toThrow(/e=check_details/);
     expect(h.rpc.uploadDocument).not.toHaveBeenCalled();
     await expect(a.uploadLabelAction(fd({ organizationId: ORG, skuMappingId: ID, template: 'ml3' }, pdf()))).rejects.toThrow(/ok=1/);
     expect(h.rpc.uploadDocument).toHaveBeenCalledTimes(1);
@@ -225,8 +225,8 @@ describe('P5 customer actions (fulfillment setup)', () => {
   it('the agreement needs an explicit accept, a name and a title', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
-    await expect(a.acceptAgreementAction(fd({ organizationId: ORG, signerName: 'A B', signerTitle: 'CEO' }))).rejects.toThrow(/e=invalid_response/);
-    await expect(a.acceptAgreementAction(fd({ organizationId: ORG, signerName: '', signerTitle: 'CEO', accept: 'on' }))).rejects.toThrow(/e=invalid_response/);
+    await expect(a.acceptAgreementAction(fd({ organizationId: ORG, signerName: 'A B', signerTitle: 'CEO' }))).rejects.toThrow(/e=check_details/);
+    await expect(a.acceptAgreementAction(fd({ organizationId: ORG, signerName: '', signerTitle: 'CEO', accept: 'on' }))).rejects.toThrow(/e=check_details/);
     expect(h.rpc.agreementAccept).not.toHaveBeenCalled();
     await expect(a.acceptAgreementAction(fd({ organizationId: ORG, signerName: 'A B', signerTitle: 'CEO', accept: 'on' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.agreementAccept).toHaveBeenCalledWith(ORG, 'A B', 'CEO', undefined);
@@ -234,7 +234,7 @@ describe('P5 customer actions (fulfillment setup)', () => {
   it('store connections accept https only', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     const a = await import('@/app/(portal)/client/fulfillment/setup/actions');
-    await expect(a.saveStoreAction(fd({ organizationId: ORG, method: 'api', storeUrl: 'http://shop.example.com' }))).rejects.toThrow(/e=invalid_response/);
+    await expect(a.saveStoreAction(fd({ organizationId: ORG, method: 'api', storeUrl: 'http://shop.example.com' }))).rejects.toThrow(/e=check_details/);
     await expect(a.saveStoreAction(fd({ organizationId: ORG, method: 'api', storeUrl: 'https://shop.example.com' }))).rejects.toThrow(/ok=1/);
   });
   it('shows the database result code (for example owner_required) without echoing anything else', async () => {

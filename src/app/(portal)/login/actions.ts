@@ -34,7 +34,7 @@ export async function signInAction(formData: FormData): Promise<void> {
 
   const supabase = createPortalServerClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) back(error.status === 429 ? 'rate_limited' : 'invalid_credentials', next);
+  if (error) back(error.status === 429 ? 'rate_limited' : error.code === 'email_not_confirmed' ? 'email_not_confirmed' : 'invalid_credentials', next);
 
   // Second factor: a verified authenticator means a challenge; an active staff member without one is sent to setup. Customers without a factor continue unchanged.
   const { data: staff } = await supabase.rpc('rpc_my_staff_context');
@@ -50,7 +50,7 @@ export async function demoSignInAction(formData: FormData): Promise<void> {
   if (!persona) redirect(PORTAL_LOGIN);
   const next = safeRedirectPath(formData.get('next'));
   cookies().set(DEMO_COOKIE, persona.id, { httpOnly: true, sameSite: 'lax', path: '/', secure: false });
-  redirect(persona.kind === 'admin' && (next === '/client' || next === '/') ? '/admin' : next);
+  redirect(persona.kind === 'admin' && (next === '/client' || next === '/') ? '/hq-x7k4' : next);
 }
 
 /** Demo mode only: restores the seeded demo data (orders, carts, prices and rules created during the demo are discarded). */

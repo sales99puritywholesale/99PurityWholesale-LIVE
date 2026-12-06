@@ -14,7 +14,7 @@ const FORBIDDEN_CHARS = /[\u0000-\u001f\u007f\s\\]/;
 
 /**
  * Returns a safe, same-origin, portal-internal destination for a post-login redirect, or PORTAL_HOME.
- * Accepts only paths under /client or /admin. Rejects absolute and protocol-relative URLs, schemes, backslash tricks,
+ * Accepts only paths under /client or /hq-x7k4. Rejects absolute and protocol-relative URLs, schemes, backslash tricks,
  * control characters and encoded variants of any of those.
  */
 export function safeRedirectPath(input: unknown, fallback: string = PORTAL_HOME): string {

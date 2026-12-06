@@ -35,13 +35,38 @@ export const portalCopy = {
     email: 'Email address',
     password: 'Password',
     submit: 'Sign in',
-    noSignup: 'Accounts are created by invitation or after an approved wholesale application. Contact your account manager for access.',
+    noSignup: 'New here? Create an account to apply for wholesale access.',
+    createAccount: 'Create an account',
+    notices: {
+      check_email: 'Check your inbox: we sent a link to confirm your email address. After you confirm it, sign in below.',
+    },
     errors: {
       invalid_input: 'Enter a valid email address and your password.',
       invalid_credentials: 'The email address or password is incorrect.',
+      email_not_confirmed: 'Please confirm your email address first: open the link we sent to your inbox, then sign in.',
       rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
-      callback: 'The sign-in link could not be verified. Please sign in again.',
+      callback: 'The sign-in link could not be verified. If you already confirmed your email, sign in below.',
       unavailable: 'Sign-in is temporarily unavailable. Please try again later.',
+    },
+  },
+  signup: {
+    title: 'Create your account',
+    eyebrow: 'Wholesale portal',
+    description: 'Create a login so you can apply for a wholesale account. We will email you a link to confirm your address.',
+    fullName: 'Full name',
+    email: 'Email address',
+    password: 'Password',
+    passwordHint: 'At least 10 characters.',
+    confirm: 'Confirm password',
+    submit: 'Create account',
+    haveAccount: 'Already have an account? Sign in',
+    errors: {
+      invalid_input: 'Check your details: enter your name and a valid email address.',
+      password_weak: 'The password must be at least 10 characters.',
+      password_mismatch: 'The two passwords do not match.',
+      rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
+      failed: 'We could not create the account. If you already have one, try signing in.',
+      unavailable: 'Account creation is temporarily unavailable. Please try again later.',
     },
   },
   client: {
@@ -104,4 +129,13 @@ export type LoginErrorCode = keyof PortalCopy['login']['errors'];
 
 export function isLoginErrorCode(value: unknown): value is LoginErrorCode {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(portalCopy.login.errors, value);
+}
+
+export type SignupErrorCode = keyof PortalCopy['signup']['errors'];
+export function isSignupErrorCode(value: unknown): value is SignupErrorCode {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(portalCopy.signup.errors, value);
+}
+export type LoginNoticeCode = keyof PortalCopy['login']['notices'];
+export function isLoginNoticeCode(value: unknown): value is LoginNoticeCode {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(portalCopy.login.notices, value);
 }
