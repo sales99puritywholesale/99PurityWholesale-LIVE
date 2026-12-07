@@ -46,6 +46,8 @@ vi.mock('@/components/portal/commerce-ui', () => ({
   },
 }));
 vi.mock('@/lib/portal/staff-access', () => ({ getStaffAccessContext: async () => h.ctx }));
+vi.mock('@/lib/mail/send', () => ({ sendMail: async () => false, teamRecipients: () => [] }));
+vi.mock('@/lib/portal/site-origin', () => ({ siteOrigin: () => 'https://example.test' }));
 vi.mock('@/lib/portal/admin-ops/server', async (orig) => ({ ...(await orig<object>()), ...h.rpc }));
 
 const ORG = '3f0c1e0a-6b1d-4b8e-9f3a-2d5c7a9e1b11';

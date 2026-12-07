@@ -5,9 +5,12 @@ import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { parseDollarsToCents } from '@/lib/portal/billing/schemas';
 import { applicationCreateSchema, applicationReviewSchema, feeRetireSchema, feeSaveSchema, memberAddSchema, memberSetSchema, orgStatusSchema, orgTermsSchema, settingSchema, uuid } from '@/lib/portal/admin-ops/schemas';
 import {
-  adminApplicationCreate, adminApplicationReview, adminFeeRetire, adminFeeSave, adminMemberSet, adminOrgMemberAdd, adminOrgSetStatus, adminOrgSetTerms, adminSettingSet,
+  adminApplicationCreate, adminApplicationReview, adminApplicationsList, adminFeeRetire, adminFeeSave, adminMemberSet, adminOrgMemberAdd, adminOrgSetStatus, adminOrgSetTerms, adminSettingSet,
 } from '@/lib/portal/admin-ops/server';
 import { back } from '@/components/portal/commerce-ui';
+import { siteOrigin } from '@/lib/portal/site-origin';
+import { sendMail } from '@/lib/mail/send';
+import { applicationApproved, applicationRejected } from '@/lib/mail/templates';
 
 /**
  * Staff actions of P8. Each one: (1) page-level gate (verified staff context holds the capability), (2) strict input validation, (3) the RPC, which re-checks the verified staff
@@ -69,7 +72,15 @@ export async function reviewApplicationAction(f: FormData): Promise<void> {
   await requireStaffCapability(path, 'applications.review');
   const p = applicationReviewSchema.safeParse({ id: str(f, 'id'), decision: str(f, 'decision'), ...(str(f, 'note') ? { note: str(f, 'note') } : {}), ...(str(f, 'orgCode') ? { orgCode: str(f, 'orgCode') } : {}) });
   if (!p.success) return bad(path);
+  // The applicant's name and address are read BEFORE the decision (staff with contact access only) so the outcome can be e-mailed afterwards.
+  const before = await adminApplicationsList(null);
+  const app = before.ok && before.data.can_see_contact ? before.data.applications.find((a) => a.id === p.data.id) : undefined;
   const r = await adminApplicationReview(p.data.id, p.data.decision, p.data.note, p.data.orgCode);
+  if (r.ok && app?.contact_email) {
+    // Best effort: a mail problem never undoes the decision.
+    const d = { contactName: app.contact_name ?? 'there', company: app.company_name, note: p.data.note };
+    await sendMail(app.contact_email, p.data.decision === 'approve' ? applicationApproved(d, `${siteOrigin()}/login`) : applicationRejected(d)).catch(() => false);
+  }
   if (r.ok && r.data.organization_id) redirect(back(`/hq-x7k4/organizations/${r.data.organization_id}`, r.data.owner_added ? {} : { note: 'owner_pending' }, { ok: true }));
   return go(path, r.ok ? { ok: true } : r);
 }

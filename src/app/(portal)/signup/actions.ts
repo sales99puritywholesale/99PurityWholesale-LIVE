@@ -1,7 +1,7 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { siteOrigin } from '@/lib/portal/site-origin';
 import { createPortalServerClient } from '@/portal/db/server';
 import { assertPortalEnabled } from '@/lib/portal/auth';
 import { getSupabasePublicConfig } from '@/lib/portal/config';
@@ -11,17 +11,6 @@ import { PORTAL_HOME, PORTAL_LOGIN, PORTAL_SIGNUP } from '@/lib/portal/paths';
 
 function back(code: SignupErrorCode): never {
   redirect(`${PORTAL_SIGNUP}?error=${code}`);
-}
-
-/** The address of THIS deployment, used for the e-mail confirmation link (Supabase only honours addresses on its own allow-list). */
-function siteOrigin(): string {
-  const h = headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host');
-  if (host && /^[a-z0-9.-]+(:\d{1,5})?$/i.test(host)) {
-    const proto = h.get('x-forwarded-proto') === 'http' || /^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? 'http' : 'https';
-    return `${proto}://${host}`;
-  }
-  return '';
 }
 
 /**
