@@ -70,3 +70,10 @@ export type DeliveryFailure = z.infer<typeof failureRow>;
 export const adminDeliveriesOverview = () =>
   call('rpc_admin_deliveries_overview', {}, z.object({ pending: z.number().int(), failed_24h: z.number().int(), delivered_24h: z.number().int(), worker_token_active: z.boolean(), recent_failures: z.array(failureRow) }));
 export const adminWorkerTokenCreate = (hash: string) => call('rpc_admin_worker_token_create', { p_token_hash: hash }, done);
+
+const adminEndpointRow = z.object({ id: z.string().uuid(), organization_id: z.string().uuid(), organization_name: z.string(), organization_code: z.string(), url: z.string(), events: z.array(z.string()), active: z.boolean(), created_at: iso, delivered: z.number().int(), failed: z.number().int(), pending: z.number().int() });
+const adminConnectionRow = z.object({ organization_id: z.string().uuid(), organization_name: z.string(), organization_code: z.string(), method: z.string(), store_url: z.string().nullable(), webhook_url: z.string().nullable(), notes: z.string().nullable(), status: z.string(), review_reason: z.string().nullable(), updated_at: iso });
+export type AdminEndpointRow = z.infer<typeof adminEndpointRow>;
+export type AdminConnectionRow = z.infer<typeof adminConnectionRow>;
+export const adminIntegrationsList = () => call('rpc_admin_integrations_list', {}, z.object({ endpoints: z.array(adminEndpointRow), connections: z.array(adminConnectionRow) }));
+export const adminWebhookSetActive = (id: string, active: boolean) => call('rpc_admin_webhook_set_active', { p_id: id, p_active: active }, z.object({ code: z.string() }));

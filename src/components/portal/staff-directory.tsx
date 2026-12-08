@@ -16,7 +16,7 @@ import { OneTimeSecretForm } from './one-time-secret';
 
 /**
  * The staff directory, built from the shadcn-style components: role cards (click to filter), a searchable team table, a per-row action menu and three dialogs (roles, authenticator
- * setup window, disable or re-enable). Display only: every change is a server action that re-checks the staff session, the capability and the fresh authenticator code in the database.
+ * setup window, disable or re-enable). Display only: every change is a server action that re-checks the staff session, the capability in the database.
  */
 export type StaffRowView = { user_id: string; email: string | null; status: 'active' | 'disabled'; created_at: string; roles: string[] };
 export type RoleInfo = { key: string; label: string; summary: string };
@@ -164,7 +164,7 @@ export function StaffDirectory({ rows, roles, canManage, aside }: { rows: StaffR
                   <Pending>Grant</Pending>
                 </form>
               )}
-              <p className="text-xs text-portal-muted">Each change needs a fresh authenticator code. You cannot change your own access, and the last administrator cannot be removed.</p>
+              <p className="text-xs text-portal-muted">You cannot change your own access, and the last administrator cannot be removed.</p>
             </div>
           )}
         </DialogContent>
@@ -182,7 +182,6 @@ export function StaffDirectory({ rows, roles, canManage, aside }: { rows: StaffR
                   <li key={t} className="flex gap-2.5"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E6F6F8] text-xs font-semibold text-portal-accent-strong">{i + 1}</span>{t}</li>
                 ))}
               </ol>
-              <p className="mt-3 text-xs text-portal-muted">Needs a fresh authenticator code from you.</p>
             </OneTimeSecretForm>
           )}
         </DialogContent>
@@ -200,7 +199,6 @@ export function StaffDirectory({ rows, roles, canManage, aside }: { rows: StaffR
                 <Button type="button" variant="outline" onClick={close}>Cancel</Button>
                 <Pending variant={target.status === 'active' ? 'destructive' : 'default'}>{target.status === 'active' ? 'Disable access' : 'Re-enable access'}</Pending>
               </DialogFooter>
-              <p className="mt-3 text-right text-xs text-portal-muted">Needs a fresh authenticator code.</p>
             </form>
           )}
         </DialogContent>

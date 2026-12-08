@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyFulfillmentCancelledByCustomer } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import { orgIdSchema } from '@/lib/portal/inventory/schemas';
@@ -15,5 +16,6 @@ export async function cancelFulfillmentOrderAction(f: FormData): Promise<void> {
   const p = orgIdSchema.safeParse({ organizationId: org, id });
   if (!p.success) redirect(back('/client/fulfillment/orders', { org }, { ok: false, code: 'invalid_response' }));
   const r = await fulfillmentOrderCancel(p.data.organizationId, p.data.id);
+  if (r.ok) await notifyFulfillmentCancelledByCustomer(p.data.id);
   redirect(back(path, { org }, r.ok ? { ok: true } : r));
 }

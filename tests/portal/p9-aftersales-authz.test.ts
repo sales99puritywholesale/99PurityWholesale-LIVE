@@ -275,9 +275,9 @@ describe('P9 pages and routes', () => {
     }
   });
   it('the reports page builds the CSV with the formula-safe function and offers no download route', () => {
-    const s = src('app', '(portal)', 'hq-x7k4', 'reports', 'page.tsx');
-    expect(s).toContain('toCsv(chosen.columns, result.data.rows)');
-    expect(src('components', 'portal', 'csv-download.tsx')).toMatch(/new Blob\(/);
+    const s = src('components', 'portal', 'admin', 'reports-board.tsx');
+    expect(s).toContain('toCsv(columns, list)');
+    expect(s).toMatch(/new Blob\(/);
   });
   it('no P9 code uses a service-role key, a raw table query or the secret name of an e-mail provider', () => {
     for (const file of ['lib/portal/aftersales/server.ts', 'lib/portal/aftersales/sender.ts', 'lib/portal/aftersales/model.ts']) {

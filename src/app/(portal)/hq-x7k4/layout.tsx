@@ -5,7 +5,7 @@ import { getStaffAccessContext } from '@/lib/portal/staff-access';
 import { evaluateAdminAccess } from '@/lib/portal/permissions/evaluate';
 import { filterAdminNav } from '@/lib/portal/permissions/admin-nav';
 import { ADMIN_NAV } from '@/lib/portal/nav';
-import { PortalShell } from '@/components/portal/portal-shell';
+import { AdminShell } from '@/components/portal/admin/admin-shell';
 import { PortalAccessDenied } from '@/components/portal/portal-access-denied';
 import { isDemoMode } from '@/lib/portal/demo/config';
 import { createPortalServerClient } from '@/portal/db/server';
@@ -28,8 +28,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     return <PortalAccessDenied finishSetup={!isDemoMode() && ctx.staffStatus === 'active' && !ctx.dbSessionOk} />;
   }
   return (
-    <PortalShell area="admin" items={filterAdminNav(ctx, ADMIN_NAV)} email={user.email}>
+    <AdminShell items={filterAdminNav(ctx, ADMIN_NAV)} email={user.email}>
       {children}
-    </PortalShell>
+    </AdminShell>
   );
 }

@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ChevronRight } from 'lucide-react';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { getStaffAccessContext } from '@/lib/portal/staff-access';
 import { evaluateCapability } from '@/lib/portal/permissions/evaluate';
 import { adminReceiptGet } from '@/lib/portal/inventory/server';
 import { uuid } from '@/lib/portal/inventory/schemas';
-import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalCard } from '@/components/portal/portal-card';
-import { PortalStatusPill } from '@/components/portal/portal-status';
 import { dateOnly } from '@/components/portal/billing-ui';
-import { Flash, INPUT, LABEL, type Sp } from '@/components/portal/commerce-ui';
-import { receiveAction } from '../../../inventory-actions';
+import { Flash, type Sp } from '@/components/portal/commerce-ui';
+import { Reveal } from '@/components/portal/admin/motion';
+import { ReceiveForm } from '@/components/portal/admin/receive-form';
 
 export const metadata: Metadata = { title: 'Receive inbound shipment' };
+
+const STATUS = { expected: ['Expected', 'bg-amber-100 text-amber-700'], received: ['Received', 'bg-emerald-100 text-emerald-700'], cancelled: ['Cancelled', 'bg-rose-100 text-rose-700'] } as const;
 
 export default async function Page({ params, searchParams }: { params: { id: string }; searchParams: Sp }) {
   await requireStaffCapability(`/hq-x7k4/inventory/receipts/${params.id}`, 'org.read');
@@ -21,48 +23,28 @@ export default async function Page({ params, searchParams }: { params: { id: str
   if (!res.ok) notFound();
   const { receipt, lines, locations } = res.data;
   const canReceive = evaluateCapability(await getStaffAccessContext(), 'inventory.adjust').allowed && receipt.status === 'expected';
+  const [label, cls] = STATUS[receipt.status];
   return (
-    <>
-      <PortalPageHeader
-        area="admin"
-        title={receipt.reference}
-        description={`${receipt.organization_name} (${receipt.organization_code}), warehouse ${receipt.warehouse_code}, announced ${dateOnly(receipt.created_at)}.`}
-        crumbs={[{ label: 'Inventory', href: '/hq-x7k4/inventory' }]}
-      />
+    <div className="space-y-5">
       <Flash sp={searchParams} stepUpNext={`/hq-x7k4/inventory/receipts/${receipt.id}`} />
-      <PortalCard title="Lines" actions={<PortalStatusPill label={receipt.status === 'received' ? 'Received' : receipt.status === 'cancelled' ? 'Cancelled' : 'Expected'} tone={receipt.status === 'received' ? 'success' : receipt.status === 'cancelled' ? 'danger' : 'warning'} />}>
-        {canReceive ? (
-          <form action={receiveAction}>
-            <input type="hidden" name="receiptId" value={receipt.id} />
-            <p className="mb-3 text-xs text-portal-muted">Enter what actually arrived for every line. Leave units at 0 if nothing arrived (no lot or location is needed then). Received units become stock immediately and can be allocated to orders.</p>
-            <div className="space-y-4">
-              {lines.map((l) => (
-                <div key={l.id} className="grid gap-3 rounded-lg border border-portal-border p-3 sm:grid-cols-4">
-                  <input type="hidden" name="lineId" value={l.id} />
-                  <p className="text-sm text-portal-text sm:col-span-4"><span className="portal-id">{l.external_sku}</span> <span className="text-xs text-portal-muted">{l.internal_sku}, expected {l.expected_units} units</span></p>
-                  <label className="block"><span className={LABEL}>Units received</span><input name="units" inputMode="numeric" defaultValue={l.expected_units} className={INPUT} /></label>
-                  <label className="block"><span className={LABEL}>Lot number</span><input name="lot" maxLength={40} className={INPUT} /></label>
-                  <label className="block"><span className={LABEL}>Expiry date (optional)</span><input name="expires" type="date" className={INPUT} /></label>
-                  <label className="block"><span className={LABEL}>Location</span>
-                    <select name="location" className={INPUT} defaultValue="">
-                      <option value="">Choose...</option>
-                      {locations.map((x) => <option key={x.id} value={x.id}>{x.code} ({x.kind})</option>)}
-                    </select>
-                  </label>
-                </div>
-              ))}
-            </div>
-            <button type="submit" className="portal-btn mt-4">Confirm receipt</button>
-          </form>
-        ) : (
-          <ul className="divide-y divide-portal-border text-sm">
-            {lines.map((l) => (
-              <li key={l.id} className="flex flex-wrap justify-between gap-3 py-2.5 text-portal-text"><span className="portal-id">{l.external_sku}</span><span>expected {l.expected_units}{l.received_units !== null ? `, received ${l.received_units}` : ''}</span></li>
-            ))}
-          </ul>
-        )}
-        {receipt.status === 'expected' && !canReceive && <p className="mt-3 text-xs text-portal-muted">Your role can view this shipment but not receive it.</p>}
-      </PortalCard>
-    </>
+      <Reveal>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500"><Link href="/hq-x7k4/inventory" className="hover:text-slate-900">Inventory</Link><ChevronRight aria-hidden="true" className="h-3.5 w-3.5" /><span className="text-slate-700">{receipt.reference}</span></nav>
+        <div className="mt-3 flex flex-wrap items-center gap-3"><h1 className="font-portal-heading text-[32px] font-extrabold leading-tight tracking-tight text-slate-900">{receipt.reference}</h1><span className={`rounded-full px-3.5 py-1 text-sm font-semibold ${cls}`}>{label}</span></div>
+        <p className="text-sm text-slate-500">{receipt.organization_name} ({receipt.organization_code}) · Warehouse {receipt.warehouse_code} · Announced {dateOnly(receipt.created_at)}{receipt.received_at ? ` · Received ${dateOnly(receipt.received_at)}` : ''}</p>
+      </Reveal>
+      {canReceive && locations.length === 0 && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">This warehouse has no locations yet. <Link href="/hq-x7k4/inventory" className="font-semibold underline">Add one</Link> before receiving.</p>}
+      {canReceive ? <ReceiveForm receiptId={receipt.id} lines={lines} locations={locations} /> : (
+        <Reveal delay={0.06}>
+          <section className="rounded-2xl border border-white/70 bg-white p-5 shadow-[0_8px_24px_rgba(16,24,40,0.05)]">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Shipment lines</caption>
+              <thead><tr className="text-slate-500"><th scope="col" className="py-2 font-semibold">SKU</th><th scope="col" className="py-2 text-right font-semibold">Expected</th><th scope="col" className="py-2 text-right font-semibold">Received</th></tr></thead>
+              <tbody>{lines.map((l) => <tr key={l.id} className="border-t border-slate-100"><td className="py-3 font-semibold text-slate-900">{l.external_sku}<span className="ml-2 font-normal text-slate-500">{l.internal_sku}</span></td><td className="py-3 text-right tabular-nums">{l.expected_units}</td><td className="py-3 text-right font-semibold tabular-nums">{l.received_units ?? '—'}</td></tr>)}</tbody>
+            </table>
+            {receipt.status === 'expected' && <p className="mt-3 text-xs text-slate-500">Your role can view this shipment but not receive it.</p>}
+          </section>
+        </Reveal>
+      )}
+    </div>
   );
 }

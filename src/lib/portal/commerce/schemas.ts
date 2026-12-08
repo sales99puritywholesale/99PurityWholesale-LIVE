@@ -58,3 +58,13 @@ export const markupRuleSchema = z
 export const orgProductSchema = z.object({ organizationId: uuid, productId: uuid, assigned: z.boolean(), available: z.boolean() }).strict();
 
 export const orderStatusSchema = z.object({ orderId: uuid, to: z.enum(ORDER_STATUSES), note: z.string().trim().max(300).optional() }).strict();
+
+const slugText = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
+const newVariant = {
+  spec: z.string().trim().min(1).max(60), sku: z.string().regex(/^[A-Z0-9][A-Z0-9._-]{2,63}$/),
+  baseCents: z.number().int().min(1).max(MAX_PRICE_CENTS).nullable(), floorCents: z.number().int().min(1).max(MAX_PRICE_CENTS).nullable(),
+};
+export const createProductSchema = z.object({ name: z.string().trim().min(1).max(200), slug: slugText, category: slugText, ...newVariant }).strict();
+export const addVariantSchema = z.object({ productId: uuid, ...newVariant }).strict();
+export const bulkPriceSchema = z.array(z.object({ variantId: uuid, base: z.string().max(20), floor: z.string().max(20) }).strict()).min(1).max(500);
+export const bulkStatusSchema = z.object({ ids: z.array(uuid).min(1).max(500), status: z.enum(['active', 'archived']) }).strict();

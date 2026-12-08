@@ -1,12 +1,18 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { Lock } from 'lucide-react';
 import { portalCopy, isLoginErrorCode, isLoginNoticeCode } from '@/lib/portal/copy';
 import { assertPortalEnabled, getPortalUser } from '@/lib/portal/auth';
 import { getSupabasePublicConfig } from '@/lib/portal/config';
 import { safeRedirectPath } from '@/lib/portal/validation';
 import { DEMO_PERSONAS, isDemoMode } from '@/lib/portal/demo/config';
-import { demoResetAction, demoSignInAction, signInAction } from './actions';
+import { SwapLink } from '@/components/portal/auth/swap-link';
+import { RememberedEmail } from '@/components/portal/auth/remember-email';
+import { GoogleButton } from '@/components/portal/auth/google-button';
+import { AUTH_FIELD, AuthShell } from '@/components/portal/auth/auth-shell';
+import { PasswordInput, SubmitButton } from '@/components/portal/auth/auth-controls';
+import { demoResetAction, demoSignInAction, googleSignInAction, signInAction } from './actions';
 
 export const metadata: Metadata = { title: portalCopy.login.title };
 
@@ -14,7 +20,7 @@ type SearchParams = { next?: string | string[]; error?: string | string[]; notic
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /**
- * Sign-in page. No sign-up, no social login, no password hints. Already-authenticated visitors go to the portal.
+ * Sign-in page: e-mail and password, or Google. No password hints. Already-authenticated visitors go to the portal.
  * The error code comes from the query string but only maps to fixed copy (never echoed), and `next` is re-validated.
  */
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
@@ -31,69 +37,28 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
   const t = portalCopy.login;
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <p className="portal-eyebrow mb-2">{t.eyebrow}</p>
-          <h1 className="font-portal-heading text-4xl font-bold tracking-tight text-portal-text">{portalCopy.brand.name}</h1>
-        </div>
-        <div className="rounded-2xl border border-portal-border bg-portal-card p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-8">
-          <h2 className="font-portal-heading text-xl font-semibold text-portal-text">{t.title}</h2>
-          <p className="mt-1 text-sm text-portal-muted">{t.description}</p>
+    <AuthShell>
+      <h1 className="text-center font-portal-heading text-[34px] font-bold leading-tight tracking-tight text-slate-900">Sign in to your account</h1>
+      <p className="mt-1 text-center text-[15px] text-slate-500">Access your wholesale operations portal</p>
 
-          {noticeCode && !errorCode && (
-            <p role="status" className="mt-4 rounded-lg border border-[#ABEFC6] bg-portal-success-soft px-3 py-2 text-sm text-portal-success">
-              {t.notices[noticeCode]}
-            </p>
-          )}
+      {noticeCode && !errorCode && <p role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{t.notices[noticeCode]}</p>}
+      {errorCode && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{t.errors[errorCode]}</p>}
 
-          {errorCode && (
-            <p role="alert" className="mt-4 rounded-lg border border-[#FECDCA] bg-portal-danger-soft px-3 py-2 text-sm text-portal-danger">
-              {t.errors[errorCode]}
-            </p>
-          )}
+      <form action={signInAction} className="mt-8 flex flex-col gap-4" noValidate>
+        <input type="hidden" name="next" value={next} />
+        <RememberedEmail className={AUTH_FIELD} label={t.email} />
+        <label className="relative block">
+          <span className="sr-only">{t.password}</span>
+          <Lock aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-slate-500" />
+          <PasswordInput name="password" autoComplete="current-password" required maxLength={256} placeholder="Enter your password" className={`${AUTH_FIELD} pl-12`} />
+        </label>
+        <p className="order-2 -mt-1 text-right text-sm"><Link href="/login/forgot" className="font-semibold text-[#0B6F7B] hover:underline">Forgot password?</Link></p>
+        <div className="order-4 mt-1"><SubmitButton label={t.submit} disabled={!configured} /></div>
+      </form>
 
-          <form action={signInAction} className="mt-6 space-y-4" noValidate>
-            <input type="hidden" name="next" value={next} />
-            <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-medium text-portal-text">
-                {t.email}
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="username"
-                inputMode="email"
-                required
-                maxLength={254}
-                className="w-full rounded-lg border border-portal-border bg-white px-3 py-2.5 text-sm text-portal-text outline-none focus:border-portal-accent-strong"
-              />
-            </div>
-            <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-medium text-portal-text">
-                {t.password}
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                maxLength={256}
-                className="w-full rounded-lg border border-portal-border bg-white px-3 py-2.5 text-sm text-portal-text outline-none focus:border-portal-accent-strong"
-              />
-            </div>
-            <button type="submit" className="portal-btn w-full" disabled={!configured}>
-              {t.submit}
-            </button>
-          </form>
-        </div>
-        <p className="mt-5 text-center text-xs text-portal-muted">
-          <Link href="/signup" className="underline hover:text-portal-text">{t.noSignup}</Link>
-        </p>
-      </div>
-    </main>
+      <GoogleButton action={googleSignInAction} label="Sign in with Google" next={next} from="login" disabled={!configured} />
+      <p className="mt-7 text-center text-sm text-slate-600">Don&apos;t have an account? <SwapLink href="/signup" className="font-semibold text-[#0B6F7B] hover:underline">Sign up</SwapLink></p>
+    </AuthShell>
   );
 }
 

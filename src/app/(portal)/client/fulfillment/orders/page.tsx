@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BookOpen, ChevronRight } from 'lucide-react';
 import { requireUser } from '@/lib/portal/auth';
 import { getMyOrganizations } from '@/lib/portal/commerce/server';
-import { fulfillmentOrdersList, type FulfillmentOrderDetail } from '@/lib/portal/inventory/server';
-import { customerLabel } from '@/lib/portal/inventory/fulfillment';
-import { messageFor } from '@/lib/portal/commerce/messages';
+import { listQuery } from '@/lib/portal/commerce/list-query';
+import { fulfillmentPage } from '@/lib/portal/inventory/customer-fulfillment';
 import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalTable } from '@/components/portal/portal-table';
-import { PortalStatusPill } from '@/components/portal/portal-status';
-import { dateOnly } from '@/components/portal/billing-ui';
 import { NoOrganization, one, type Sp } from '@/components/portal/commerce-ui';
+import { Reveal } from '@/components/portal/admin/motion';
+import { FulfillmentBoard } from '@/components/portal/client/fulfillment-board';
 
 export const metadata: Metadata = { title: 'Fulfillment orders' };
 
@@ -25,27 +24,20 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
       </>
     );
   }
-  const res = await fulfillmentOrdersList(org.id);
-  const rows = res.ok ? res.data.orders : [];
+  const query = listQuery((k) => one(searchParams[k]), ['all', 'processing', 'shipped', 'delivered', 'cancelled']);
+  const data = await fulfillmentPage(org.id, query);
   return (
-    <>
-      <PortalPageHeader area="client" title="Fulfillment orders" description={`Orders sent to our warehouse through the API. Organization: ${org.name}.`} crumbs={[{ label: 'Stock', href: `/client/stock?org=${org.id}` }]} />
-      {!res.ok && <p role="alert" className="mb-4 text-sm text-portal-danger">{messageFor(res.code)}</p>}
-      <PortalTable<FulfillmentOrderDetail>
-        caption="Fulfillment orders"
-        rows={rows}
-        rowKey={(r) => r.id}
-        emptyTitle="No orders yet"
-        emptyDescription="Orders you send through the API appear here."
-        columns={[
-          { key: 'n', header: 'Order', cell: (r) => <Link className="portal-id" href={`/client/fulfillment/orders/${r.id}?org=${org.id}`}>{r.order_number}</Link> },
-          { key: 'r', header: 'Your reference', cell: (r) => r.external_ref },
-          { key: 'd', header: 'Received', cell: (r) => dateOnly(r.created_at) },
-          { key: 'u', header: 'Units', align: 'right', cell: (r) => r.lines.reduce((n, l) => n + l.quantity, 0) },
-          { key: 's', header: 'Status', cell: (r) => <PortalStatusPill label={customerLabel(r.status, r.sandbox)} tone={r.status === 'cancelled' ? 'danger' : r.status === 'delivered' ? 'success' : r.sandbox ? 'neutral' : 'info'} /> },
-          { key: 't', header: 'Tracking', cell: (r) => r.shipment?.tracking_number ?? '-' },
-        ]}
-      />
-    </>
+    <div className="space-y-5">
+      <Reveal className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500"><Link href={`/client/stock?org=${org.id}`} className="hover:text-slate-900">Inventory</Link><ChevronRight aria-hidden="true" className="h-3.5 w-3.5" /><span className="text-slate-700">Fulfillment Orders</span></nav>
+          <h1 className="mt-2 font-portal-heading text-[34px] font-extrabold leading-tight tracking-tight text-slate-900">Fulfillment Orders</h1>
+          <p className="text-[15px] text-slate-500">Orders that ship your inventory to your customers. Organization: {org.name}.</p>
+        </div>
+        <Link href="/client/api-docs" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"><BookOpen aria-hidden="true" className="h-4 w-4 text-cyan-600" />How to send orders (API)</Link>
+      </Reveal>
+      {data ? <FulfillmentBoard key={org.id} data={data} query={query} organizationId={org.id} today={new Date().toISOString().slice(0, 10)} />
+        : <p role="alert" className="text-sm text-rose-600">Your fulfillment orders could not be loaded. Please try again shortly.</p>}
+    </div>
   );
 }

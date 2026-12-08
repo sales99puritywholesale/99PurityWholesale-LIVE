@@ -47,7 +47,7 @@ describe('terms and dates', () => {
     expect(percent(1, 3)).toBe(33);
     expect(percent(5, 0)).toBe(0);
     expect(FEE_UNITS.length).toBe(6);
-    expect(APPLICATION_STATUSES).toEqual(['new', 'approved', 'rejected']);
+    expect(APPLICATION_STATUSES).toEqual(['new', 'in_review', 'approved', 'rejected']);
   });
   it('audit filters are plain prefixes', () => {
     for (const ok of ['', 'staff.', 'staff.payment.', 'api.']) expect(isAuditPrefix(ok)).toBe(true);

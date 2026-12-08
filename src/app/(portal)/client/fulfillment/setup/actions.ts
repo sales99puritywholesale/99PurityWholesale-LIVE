@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyAgreementSigned, notifyStepSubmitted } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import {
@@ -84,7 +85,9 @@ export async function acceptAgreementAction(f: FormData): Promise<void> {
     if (!up.ok) return done(org, up);
     signedId = up.data.documentId;
   }
-  return done(org, await agreementAccept(org, p.data.signerName, p.data.signerTitle, signedId));
+  const r = await agreementAccept(org, p.data.signerName, p.data.signerTitle, signedId);
+  if (r.ok) await notifyAgreementSigned(org, `${p.data.signerName}, ${p.data.signerTitle}`);
+  return done(org, r);
 }
 
 /** Submits step 1 to 5, 7 or 8 for review. Step 7 carries an acknowledgement; step 8 carries the launch details; the others carry nothing. */
@@ -110,6 +113,8 @@ export async function submitStepAction(f: FormData): Promise<void> {
     void _o;
     data = rest;
   }
-  return done(org, await stepSubmit(org, stepNo, data));
+  const r = await stepSubmit(org, stepNo, data);
+  if (r.ok) await notifyStepSubmitted(org, stepNo);
+  return done(org, r);
 }
 

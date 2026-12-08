@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/portal/auth';
 import { cartSetItemSchema } from '@/lib/portal/commerce/schemas';
 import { cartEmpty, cartPutItem } from '@/lib/portal/commerce/server';
@@ -14,6 +15,7 @@ export async function putCartItemAction(formData: FormData): Promise<void> {
   const parsed = cartSetItemSchema.safeParse(raw);
   if (!parsed.success) redirect(back(target, {}, { ok: false, code: 'not_available' }));
   const r = await cartPutItem(parsed.data.organizationId, parsed.data.variantId, parsed.data.quantity);
+  revalidatePath('/client', 'layout'); // the cart count in the header
   redirect(back(target, { org: parsed.data.organizationId }, r.ok ? { ok: true } : r));
 }
 
@@ -22,5 +24,6 @@ export async function emptyCartAction(formData: FormData): Promise<void> {
   const org = String(formData.get('organizationId') ?? '');
   if (!/^[0-9a-f-]{36}$/i.test(org)) redirect('/client/cart');
   const r = await cartEmpty(org);
+  revalidatePath('/client', 'layout'); // the cart count in the header
   redirect(back('/client/cart', { org }, r.ok ? { ok: true } : r));
 }

@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyFulfillmentStatus, notifyInboundReceived, notifyStockAdjusted } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { adjustSchema, locationSchema, receiveSchema, resolveSchema, transitionSchema, uuid, warehouseSchema } from '@/lib/portal/inventory/schemas';
@@ -47,7 +48,9 @@ export async function receiveAction(f: FormData): Promise<void> {
   });
   const p = receiveSchema.safeParse({ receiptId, lines });
   if (!p.success) return bad(path);
-  return go(path, await adminReceiptReceive(p.data.receiptId, p.data.lines));
+  const r = await adminReceiptReceive(p.data.receiptId, p.data.lines);
+  if (r.ok) await notifyInboundReceived(p.data.receiptId, p.data.lines.reduce((n, l) => n + l.received_units, 0));
+  return go(path, r);
 }
 
 export async function adjustAction(f: FormData): Promise<void> {
@@ -56,7 +59,9 @@ export async function adjustAction(f: FormData): Promise<void> {
     skuMappingId: str(f, 'skuMappingId'), lotId: str(f, 'lotId'), locationId: str(f, 'locationId'), delta: Number(str(f, 'delta')), reason: str(f, 'reason'), idempotencyKey: str(f, 'idempotencyKey'),
   });
   if (!p.success) return bad(INVENTORY);
-  return go(INVENTORY, await adminStockAdjust(p.data.skuMappingId, p.data.lotId, p.data.locationId, p.data.delta, p.data.reason, p.data.idempotencyKey));
+  const r = await adminStockAdjust(p.data.skuMappingId, p.data.lotId, p.data.locationId, p.data.delta, p.data.reason, p.data.idempotencyKey);
+  if (r.ok) await notifyStockAdjusted(p.data.skuMappingId, p.data.lotId, p.data.locationId, p.data.delta);
+  return go(INVENTORY, r);
 }
 
 export async function transitionAction(f: FormData): Promise<void> {
@@ -73,7 +78,9 @@ export async function transitionAction(f: FormData): Promise<void> {
   if (p.data.service) details.service = p.data.service;
   if (p.data.trackingNumber) details.tracking_number = p.data.trackingNumber;
   if (p.data.reason) details.reason = p.data.reason;
-  return go(path, await adminFoTransition(p.data.orderId, p.data.to, details));
+  const r = await adminFoTransition(p.data.orderId, p.data.to, details);
+  if (r.ok) await notifyFulfillmentStatus(p.data.orderId, p.data.to, { carrier: p.data.carrier, tracking: p.data.trackingNumber, reason: p.data.reason });
+  return go(path, r);
 }
 
 export async function resolveExceptionAction(f: FormData): Promise<void> {

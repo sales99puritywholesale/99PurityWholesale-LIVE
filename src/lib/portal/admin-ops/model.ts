@@ -22,9 +22,14 @@ export function termsLabel(terms: string): string {
   return m ? `Net ${Number(m[1])} days` : terms;
 }
 
-export const APPLICATION_STATUSES = ['new', 'approved', 'rejected'] as const;
+export const APPLICATION_STATUSES = ['new', 'in_review', 'approved', 'rejected'] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
-export const APPLICATION_STATUS_LABELS: Readonly<Record<ApplicationStatus, string>> = { new: 'New', approved: 'Approved', rejected: 'Rejected' };
+export const APPLICATION_STATUS_LABELS: Readonly<Record<ApplicationStatus, string>> = { new: 'Pending Review', in_review: 'In Review', approved: 'Approved', rejected: 'Rejected' };
+
+/** Business types an application can carry (the database accepts exactly these). */
+export const BUSINESS_TYPES = ['clinic', 'distributor', 'laboratory', 'medical_practice', 'pharmacy', 'research', 'other'] as const;
+export type BusinessType = (typeof BUSINESS_TYPES)[number];
+export const BUSINESS_TYPE_LABELS: Readonly<Record<BusinessType, string>> = { clinic: 'Clinic', distributor: 'Distributor', laboratory: 'Laboratory', medical_practice: 'Medical Practice', pharmacy: 'Pharmacy', research: 'Research', other: 'Other' };
 /** Organization codes (same rule as organizations.code). */
 export const ORG_CODE = /^[A-Z0-9][A-Z0-9-]{2,19}$/;
 /** A suggested code from a company name: upper case letters and digits, at most 12 characters, with a numeric suffix when too short. Only a suggestion; staff edit it. */

@@ -1,5 +1,7 @@
 'use server';
 
+import { notifyAgreementReady, notifyGoLive, notifyStepReviewed } from '@/lib/portal/notify';
+import { emailNewInvoices } from '@/lib/portal/billing/invoice-email';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { parseDollarsToCents } from '@/lib/portal/billing/schemas';
@@ -26,7 +28,9 @@ export async function offerAgreementAction(f: FormData): Promise<void> {
   if (!uuid.safeParse(org).success || !(file instanceof File) || file.size === 0) return invalid(path);
   const up = await uploadDocument(org, file, 'agreement', 'staff');
   if (!up.ok) return result(path, up);
-  return result(path, await adminAgreementOffer(org, up.data.documentId));
+  const r = await adminAgreementOffer(org, up.data.documentId);
+  if (r.ok) await notifyAgreementReady(org);
+  return result(path, r);
 }
 
 export async function reviewMappingAction(f: FormData): Promise<void> {
@@ -54,7 +58,9 @@ export async function reviewStepAction(f: FormData): Promise<void> {
     ...(str(f, 'instructions') ? { instructions: str(f, 'instructions') } : {}),
   });
   if (!p.success) return invalid(path);
-  return result(path, await adminStepReview(org, p.data.stepNo, p.data.decision, p.data.reason, p.data.instructions));
+  const r = await adminStepReview(org, p.data.stepNo, p.data.decision, p.data.reason, p.data.instructions);
+  if (r.ok) await notifyStepReviewed(org, p.data.stepNo, p.data.decision === 'approve', p.data.reason, p.data.instructions);
+  return result(path, r);
 }
 
 export async function createSetupInvoicesAction(f: FormData): Promise<void> {
@@ -65,7 +71,9 @@ export async function createSetupInvoicesAction(f: FormData): Promise<void> {
   const funding = str(f, 'funding') === '' ? 0 : parseDollarsToCents(str(f, 'funding'));
   const p = setupInvoicesSchema.safeParse({ organizationId: org, setupFeeCents: setup ?? -1, fundingCents: funding ?? -1 });
   if (!p.success) return invalid(path);
-  return result(path, await adminSetupInvoicesCreate(org, p.data.setupFeeCents, p.data.fundingCents));
+  const r = await adminSetupInvoicesCreate(org, p.data.setupFeeCents, p.data.fundingCents);
+  if (r.ok) await emailNewInvoices({ organizationId: org });
+  return result(path, r);
 }
 
 export async function setFundingAction(f: FormData): Promise<void> {
@@ -91,5 +99,7 @@ export async function goLiveAction(f: FormData): Promise<void> {
   await requireStaffCapability(path, 'onboarding.golive');
   const p = goLiveSchema.safeParse({ organizationId: org });
   if (!p.success) return invalid(path);
-  return result(path, await adminGoLive(org));
+  const r = await adminGoLive(org);
+  if (r.ok) await notifyGoLive(org);
+  return result(path, r);
 }

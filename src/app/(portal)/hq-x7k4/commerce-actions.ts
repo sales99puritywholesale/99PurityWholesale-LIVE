@@ -1,12 +1,14 @@
 'use server';
 
+import { notifyCatalogUpdated, notifyMemberAdded, notifyOrderStatus } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
-import { markupRuleSchema, orderStatusSchema, orgProductSchema, setVariantPriceSchema, uuid } from '@/lib/portal/commerce/schemas';
+import { markupRuleSchema, orderStatusSchema, orgProductSchema, setVariantPriceSchema, addVariantSchema, bulkPriceSchema, bulkStatusSchema, createProductSchema, uuid } from '@/lib/portal/commerce/schemas';
 import { parseMarkupValue, parseUsdToCents } from '@/lib/portal/commerce/pricing';
 import {
   adminMarkupRuleSet, adminOrderSetStatus, adminOrgCreate, adminOrgMemberAdd, adminOrgProductSet, adminProductSetStatus, adminVariantSetPrice,
 } from '@/lib/portal/commerce/server';
+import { adminProductCreate, adminVariantAdd } from '@/lib/portal/commerce/catalog-admin';
 import { back } from '@/components/portal/commerce-ui';
 
 /**
@@ -55,6 +57,7 @@ export async function addMemberAction(f: FormData): Promise<void> {
   const role = str(f, 'role');
   if (!org.success || email.length < 3 || email.length > 254 || !/^[^@\s]+@[^@\s]+$/.test(email) || (role !== 'owner' && role !== 'member')) redirect(back('/hq-x7k4/pricing', {}, { ok: false, code: 'invalid_response' }));
   const r = await adminOrgMemberAdd(org.data, email, role as 'owner' | 'member');
+  if (r.ok) await notifyMemberAdded(org.data, email);
   redirect(back(`/hq-x7k4/pricing/${org.data}`, {}, r.ok ? { ok: true } : r));
 }
 
@@ -107,5 +110,79 @@ export async function setOrderStatusAction(f: FormData): Promise<void> {
   const parsed = orderStatusSchema.safeParse({ orderId: str(f, 'orderId'), to: str(f, 'to'), ...(note ? { note } : {}) });
   if (!parsed.success) redirect(back('/hq-x7k4/orders', {}, { ok: false, code: 'invalid_response' }));
   const r = await adminOrderSetStatus(parsed.data.orderId, parsed.data.to, parsed.data.note);
+  if (r.ok) await notifyOrderStatus(parsed.data.orderId, parsed.data.to);
   redirect(back(`/hq-x7k4/orders/${parsed.data.orderId}`, {}, r.ok ? { ok: true } : r));
+}
+
+const slugify = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+const PRODUCTS = '/hq-x7k4/products';
+/** '' means no price; undefined means it could not be read. */
+const price = (text: string): number | null | undefined => (text.trim() === '' ? null : parseUsdToCents(text.trim()) ?? undefined);
+const json = (text: string): unknown => { try { return JSON.parse(text); } catch { return null; } };
+const variantFields = (f: FormData) => ({ spec: str(f, 'spec'), sku: str(f, 'sku').trim().toUpperCase(), baseCents: price(str(f, 'base')), floorCents: price(str(f, 'floor')) });
+
+export async function createProductAction(f: FormData): Promise<void> {
+  await requireStaffCapability(PRODUCTS, 'org.manage');
+  const name = str(f, 'name').trim();
+  const p = createProductSchema.safeParse({ name, slug: slugify(name), category: slugify(str(f, 'category')), ...variantFields(f) });
+  if (!p.success) redirect(back(PRODUCTS, {}, { ok: false, code: 'invalid_response' }));
+  const r = await adminProductCreate(p.data);
+  redirect(back(PRODUCTS, {}, r.ok ? { ok: true } : r));
+}
+
+export async function addVariantAction(f: FormData): Promise<void> {
+  await requireStaffCapability(PRODUCTS, 'org.manage');
+  const p = addVariantSchema.safeParse({ productId: str(f, 'productId'), ...variantFields(f) });
+  if (!p.success) redirect(back(PRODUCTS, {}, { ok: false, code: 'invalid_response' }));
+  const r = await adminVariantAdd(p.data);
+  redirect(back(PRODUCTS, {}, r.ok ? { ok: true } : r));
+}
+
+/** Everything is checked before the first price is written; a refusal stops the rest. */
+export async function bulkPriceAction(f: FormData): Promise<void> {
+  await requireStaffCapability(PRODUCTS, 'org.manage');
+  const p = bulkPriceSchema.safeParse(json(str(f, 'items')));
+  const items = p.success ? p.data.map((i) => setVariantPriceSchema.safeParse({ variantId: i.variantId, baseCents: price(i.base), floorCents: price(i.floor) })) : [];
+  const ready = items.flatMap((i) => (i.success ? [i.data] : []));
+  if (!p.success || ready.length !== items.length) redirect(back(PRODUCTS, {}, { ok: false, code: 'invalid_response' }));
+  for (const i of ready) {
+    const r = await adminVariantSetPrice(i.variantId, i.baseCents, i.floorCents);
+    if (!r.ok) redirect(back(PRODUCTS, {}, r));
+  }
+  redirect(back(PRODUCTS, {}, { ok: true }));
+}
+
+export async function bulkProductStatusAction(f: FormData): Promise<void> {
+  await requireStaffCapability(PRODUCTS, 'org.manage');
+  const p = bulkStatusSchema.safeParse({ ids: json(str(f, 'ids')), status: str(f, 'status') });
+  if (!p.success) redirect(back(PRODUCTS, {}, { ok: false, code: 'invalid_response' }));
+  for (const id of p.data.ids) {
+    const r = await adminProductSetStatus(id, p.data.status);
+    if (!r.ok) redirect(back(PRODUCTS, {}, r));
+  }
+  redirect(back(PRODUCTS, {}, { ok: true }));
+}
+
+/** Publish, pause or unpublish many products for one organization; a refusal stops the rest. */
+export async function bulkOrgProductAction(f: FormData): Promise<void> {
+  await requireStaffCapability('/hq-x7k4/pricing', 'org.manage');
+  const mode = str(f, 'mode');
+  const org = uuid.safeParse(str(f, 'organizationId'));
+  const ids = uuid.array().min(1).max(500).safeParse(json(str(f, 'ids')));
+  if (!org.success || !ids.success || !['assign', 'unassign', 'hide'].includes(mode)) redirect(back('/hq-x7k4/pricing', {}, { ok: false, code: 'invalid_response' }));
+  const target = `/hq-x7k4/pricing/${org.data}`;
+  for (const id of ids.data) {
+    const r = await adminOrgProductSet(org.data, id, mode !== 'unassign', mode === 'assign');
+    if (!r.ok) redirect(back(target, {}, r));
+  }
+  redirect(back(target, {}, { ok: true }));
+}
+
+/** Sent only when staff ask for it, so publishing many products does not send many e-mails. */
+export async function emailCatalogAction(f: FormData): Promise<void> {
+  await requireStaffCapability('/hq-x7k4/pricing', 'org.manage');
+  const org = uuid.safeParse(str(f, 'organizationId'));
+  if (!org.success) redirect(back('/hq-x7k4/pricing', {}, { ok: false, code: 'invalid_response' }));
+  await notifyCatalogUpdated(org.data);
+  redirect(back(`/hq-x7k4/pricing/${org.data}`, { sent: String(Date.now()) }, { ok: true }));
 }

@@ -4,78 +4,72 @@ import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { getStaffAccessContext } from '@/lib/portal/staff-access';
 import { evaluateCapability } from '@/lib/portal/permissions/evaluate';
 import { adminReport } from '@/lib/portal/aftersales/server';
-import { REPORTS, cellText, defaultPeriod, periodOk, reportDef, toCsv } from '@/lib/portal/aftersales/model';
+import { adminReportDashboard, type ReportDashboard } from '@/lib/portal/aftersales/dashboard';
+import { defaultPeriod, periodOk, reportDef, type ReportColumn, type ReportKey } from '@/lib/portal/aftersales/model';
 import { messageFor } from '@/lib/portal/commerce/messages';
-import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalCard } from '@/components/portal/portal-card';
-import { CsvDownload } from '@/components/portal/csv-download';
-import { Field, INPUT, one, type Sp } from '@/components/portal/commerce-ui';
+import { Flash, one, type Sp } from '@/components/portal/commerce-ui';
+import { ReportsBoard, type ReportTable } from '@/components/portal/admin/reports-board';
+import { Reveal } from '@/components/portal/admin/motion';
 
 export const metadata: Metadata = { title: portalCopy.admin.modules.reports.title };
+
+const col = (key: string, label: string, kind: ReportColumn['kind'] = 'text'): ReportColumn => ({ key, label, kind });
+type Extra = 'orders' | 'products' | 'payouts';
+const EXTRA: Record<Extra, { title: string; hint: string; share?: string; columns: ReportColumn[] }> = {
+  orders: { title: 'Orders', hint: 'Every order placed in the period.', columns: [col('order_number', 'Order'), col('organization_name', 'Organization'), col('placed_on', 'Placed', 'date'), col('status', 'Status'), col('total_cents', 'Total', 'cents')] },
+  products: { title: 'Sales by product', hint: 'Product lines of orders placed in the period, cancelled orders excluded.', share: 'total_cents', columns: [col('product_name', 'Product'), col('spec', 'Size'), col('sku', 'SKU'), col('quantity', 'Units', 'int'), col('total_cents', 'Total', 'cents')] },
+  payouts: { title: 'Payout history', hint: 'Commission payouts sent in the period.', columns: [col('paid_on', 'Sent on', 'date'), col('organization_name', 'Organization'), col('method', 'Method'), col('reference', 'Reference'), col('amount_cents', 'Amount', 'cents')] },
+};
+const TABS = [
+  { id: 'overview', label: 'Overview' }, { id: 'sales', label: 'Sales' }, { id: 'products', label: 'Products' }, { id: 'orders', label: 'Orders' }, { id: 'receivables', label: 'Receivables' },
+  { id: 'inventory', label: 'Inventory' }, { id: 'commissions', label: 'Commissions' }, { id: 'payouts', label: 'Payouts' },
+] as const;
 
 export default async function Page({ searchParams }: { searchParams: Sp }) {
   await requireStaffCapability('/hq-x7k4/reports', 'org.read');
   const t = portalCopy.admin.modules.reports;
   const ctx = await getStaffAccessContext();
-  const allowed = REPORTS.filter((r) => evaluateCapability(ctx, r.capability).allowed);
+  const money = evaluateCapability(ctx, 'org.billing.read').allowed;
+  const tabs = TABS.filter((x) => money || x.id === 'inventory');
+  const tab = tabs.find((x) => x.id === one(searchParams.tab))?.id ?? tabs[0]!.id;
   const today = new Date();
-  const def = reportDef(one(searchParams.report) ?? '');
-  const chosen = def && allowed.some((r) => r.key === def.key) ? def : undefined;
   const dflt = defaultPeriod(today);
   const fromQ = one(searchParams.from) ?? dflt.from;
   const toQ = one(searchParams.to) ?? dflt.to;
-  const periodValid = periodOk(fromQ, toQ, today);
-  const result = chosen && (!chosen.usesPeriod || periodValid) ? await adminReport(chosen.key, chosen.usesPeriod ? fromQ : null, chosen.usesPeriod ? toQ : null) : null;
-  return (
-    <>
-      <PortalPageHeader area="admin" title={t.title} description={t.description} />
-      <div className="space-y-4">
-        <PortalCard title="Run a report">
-          <form method="get" className="flex flex-wrap items-end gap-3">
-            <Field label="Report">
-              <select name="report" defaultValue={chosen?.key ?? ''} className={INPUT}>
-                <option value="" disabled>Choose...</option>
-                {allowed.map((r) => <option key={r.key} value={r.key}>{r.title}</option>)}
-              </select>
-            </Field>
-            <Field label="From"><input name="from" type="date" defaultValue={fromQ} className={INPUT} /></Field>
-            <Field label="To"><input name="to" type="date" defaultValue={toQ} className={INPUT} /></Field>
-            <button type="submit" className="portal-btn-quiet">Run</button>
-          </form>
-          {chosen ? <p className="mt-3 text-xs text-portal-muted">{chosen.description}{chosen.usesPeriod ? ' Uses the dates above (at most 366 days).' : ' Shows the position right now; the dates are ignored.'}</p>
-            : <p className="mt-3 text-xs text-portal-muted">{allowed.length === 0 ? 'Your role cannot run any report.' : 'Choose a report. Every run is recorded in the audit log.'}</p>}
-        </PortalCard>
+  const valid = periodOk(fromQ, toQ, today);
+  const { from, to } = valid ? { from: fromQ, to: toQ } : dflt;
 
-        {chosen && chosen.usesPeriod && !periodValid && <p role="alert" className="text-sm text-portal-danger">The dates are not valid: the start must not be after the end, and the period can be at most 366 days.</p>}
-        {result && !result.ok && <p role="alert" className="text-sm text-portal-danger">{messageFor(result.code)}</p>}
-        {chosen && result && result.ok && (
-          <PortalCard title={chosen.title} actions={<CsvDownload filename={`${chosen.key}-${result.data.from}-${result.data.to}.csv`} csv={toCsv(chosen.columns, result.data.rows)} />}>
-            {result.data.truncated && <p className="mb-3 text-xs text-portal-warning">Only the first 2000 rows are shown (and exported). Narrow the period to see the rest.</p>}
-            {result.data.rows.length === 0 ? <p className="text-sm text-portal-muted">No rows for this report.</p> : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-portal-border text-xs text-portal-muted">
-                      {chosen.columns.map((c) => <th key={c.key} scope="col" className={`py-2 pr-4 font-medium ${c.kind === 'cents' || c.kind === 'int' ? 'text-right' : ''}`}>{c.label}</th>)}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-portal-border">
-                    {result.data.rows.map((row, i) => (
-                      <tr key={i}>
-                        {chosen.columns.map((c) => (
-                          <td key={c.key} className={`py-2 pr-4 text-portal-text ${c.kind === 'cents' || c.kind === 'int' ? 'text-right tabular-nums' : ''}`}>
-                            {c.kind === 'cents' && typeof row[c.key] === 'number' ? `$${Number(cellText('cents', row[c.key])).toLocaleString('en-US', { minimumFractionDigits: 2 })}` : cellText(c.kind, row[c.key])}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </PortalCard>
-        )}
-      </div>
-    </>
+  const key: ReportKey | null = tab === 'overview' ? 'sales' : reportDef(tab)?.key ?? null;
+  const def = key ? reportDef(key)! : null;
+  const [report, dash] = await Promise.all([
+    def ? adminReport(def.key, def.usesPeriod ? from : null, def.usesPeriod ? to : null) : Promise.resolve(null),
+    tab === 'overview' || tab in EXTRA ? adminReportDashboard(from, to) : Promise.resolve(null),
+  ]);
+  const data: ReportDashboard | null = dash?.ok ? dash.data : null;
+
+  let table: ReportTable | null = null;
+  if (def && report?.ok) {
+    table = { title: def.title, hint: def.description, file: `${def.key}-${report.data.from}-${report.data.to}.csv`, columns: def.columns, rows: report.data.rows, truncated: report.data.truncated, share: def.key === 'sales' ? 'total_cents' : undefined };
+  } else if (tab in EXTRA && data) {
+    const x = EXTRA[tab as Extra];
+    const rows = data[tab as Extra];
+    table = { ...x, file: `${tab}-${from}-${to}.csv`, rows, truncated: rows.length >= 2000 };
+  }
+  const error = [report, dash].find((r) => r && !r.ok);
+
+  return (
+    <div className="space-y-5">
+      <Flash sp={searchParams} />
+      <Reveal>
+        <h1 className="font-portal-heading text-[34px] font-extrabold leading-tight tracking-tight text-slate-900">{t.title}</h1>
+        <p className="text-[15px] text-slate-500">{t.description}</p>
+      </Reveal>
+      {!valid && <p role="alert" className="text-sm text-rose-600">Those dates are not valid (at most 366 days). Showing the last 30 days.</p>}
+      {error && !error.ok && <p role="alert" className="text-sm text-rose-600">{messageFor(error.code)}</p>}
+      <Reveal delay={0.05}>
+        <ReportsBoard tabs={tabs} tab={tab} from={from} to={to} today={today.toISOString().slice(0, 10)} usesPeriod={def ? def.usesPeriod || tab === 'overview' : true}
+          data={data} orgs={tab === 'overview' && report?.ok ? report.data.rows : []} table={table} />
+      </Reveal>
+    </div>
   );
 }

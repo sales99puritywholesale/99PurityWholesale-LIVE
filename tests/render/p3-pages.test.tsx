@@ -11,7 +11,7 @@ const P1 = '2c3d4e5f-6071-4b8c-9dae-1f2a3b4c5d6f';
 const O1 = '4d5e6f70-8192-4a3b-8c4d-5e6f70819203';
 const ok = <T,>(data: T) => ({ ok: true as const, data });
 
-vi.mock('next/navigation', () => ({ redirect: (to: string) => { throw new Error(`REDIRECT:${to}`); }, notFound: () => { throw new Error('NOT_FOUND'); } }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => undefined }), usePathname: () => '/', useSearchParams: () => new URLSearchParams(), redirect: (to: string) => { throw new Error(`REDIRECT:${to}`); }, notFound: () => { throw new Error('NOT_FOUND'); } }));
 vi.mock('@/lib/portal/auth', () => ({ requireUser: async () => ({ id: 'u1', email: 'u@example.test' }) }));
 vi.mock('@/lib/portal/staff-gate', () => ({ requireStaffCapability: async () => ({ id: 'u1', email: 'u@example.test' }) }));
 vi.mock('@/lib/portal/staff-access', () => ({
@@ -136,15 +136,16 @@ describe('admin pages (fixture render; the gate is mocked to allow)', () => {
     expect(h).toContain('Unpublish');
     expect(h).toContain('type="email"');
   });
-  it('orders and order detail: filter links, snapshot with base, markup and floor, and a status form limited to the allowed next states', async () => {
+  it('orders and order detail: status tabs and chart, snapshot with base, markup and floor, and a status form limited to the allowed next states', async () => {
     const list = await html(() => import('@/app/(portal)/hq-x7k4/orders/page'));
     expect(list).toContain('ORD-00001000');
-    expect(list).toContain('status=delivered');
+    expect(list).toContain('Waiting for Confirmation');
+    expect(list).toContain('Order Activity');
     const d = await html(() => import('@/app/(portal)/hq-x7k4/orders/[id]/page'), { params: { id: O1 }, searchParams: {} });
-    expect(d).toContain('base $100.00');
-    expect(d).toContain('organization markup 25% = $25.00');
+    expect(d).toContain('Base: $100.00');
+    expect(d).toContain('Org. Markup: 25% = $25.00');
     expect(d).toContain('clamped to bounds');
-    expect(d).toContain('floor $110.00');
+    expect(d).toContain('Floor: $110.00');
     expect(d).toMatch(/<option value="confirmed"[^>]*>Confirmed<\/option>/);
     expect(d).toMatch(/<option value="cancelled"/);
     expect(d).not.toMatch(/<option value="shipped"/);

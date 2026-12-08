@@ -1,45 +1,25 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { portalCopy } from '@/lib/portal/copy';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
-import { adminOrgsOverview, type OrgOverviewRow } from '@/lib/portal/admin-ops/server';
-import { ORG_STATUS_LABELS, termsLabel } from '@/lib/portal/admin-ops/model';
-import { formatCents } from '@/lib/portal/billing/invoices';
+import { getStaffAccessContext } from '@/lib/portal/staff-access';
+import { evaluateCapability } from '@/lib/portal/permissions/evaluate';
+import { adminOrgsOverview } from '@/lib/portal/admin-ops/server';
 import { messageFor } from '@/lib/portal/commerce/messages';
-import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalTable } from '@/components/portal/portal-table';
-import { PortalStatusPill } from '@/components/portal/portal-status';
-import { dateOnly } from '@/components/portal/billing-ui';
+import { Flash, type Sp } from '@/components/portal/commerce-ui';
+import { OrganizationsBoard } from '@/components/portal/admin/organizations-board';
 
 export const metadata: Metadata = { title: portalCopy.admin.modules.organizations.title };
 
-export default async function Page() {
+/** Organizations: the list is read once and filtered, searched, sorted and paged in the browser. Creating one is a server action; the database re-checks the permission. */
+export default async function Page({ searchParams }: { searchParams: Sp }) {
   await requireStaffCapability('/hq-x7k4/organizations', 'org.read');
-  const t = portalCopy.admin.modules.organizations;
   const res = await adminOrgsOverview();
-  const rows = res.ok ? res.data.organizations : [];
-  const fin = res.ok && res.data.can_see_finance;
+  const canCreate = evaluateCapability(await getStaffAccessContext(), 'org.manage').allowed;
   return (
     <>
-      <PortalPageHeader area="admin" title={t.title} description={t.description} />
-      <p className="mb-4 text-sm text-portal-muted">New organizations are created from an approved <Link className="underline" href="/hq-x7k4/applications">application</Link> or in <Link className="underline" href="/hq-x7k4/pricing">Catalogs & Pricing</Link>.</p>
-      {!res.ok && <p role="alert" className="mb-4 text-sm text-portal-danger">{messageFor(res.code)}</p>}
-      <PortalTable<OrgOverviewRow>
-        caption="Organizations"
-        rows={rows}
-        rowKey={(r) => r.id}
-        emptyTitle="No organizations"
-        emptyDescription="Approve an application to create the first one."
-        columns={[
-          { key: 'n', header: 'Organization', cell: (r) => <Link className="portal-id" href={`/hq-x7k4/organizations/${r.id}`}>{r.name} ({r.code})</Link> },
-          { key: 's', header: 'Status', cell: (r) => <PortalStatusPill label={ORG_STATUS_LABELS[r.status]} tone={r.status === 'active' ? 'success' : r.status === 'suspended' ? 'warning' : 'neutral'} /> },
-          { key: 't', header: 'Terms', cell: (r) => termsLabel(r.payment_terms) },
-          { key: 'm', header: 'Members', align: 'right', cell: (r) => r.members },
-          { key: 'o', header: 'Fulfillment', cell: (r) => (r.onboarding === 'live' ? 'Live' : r.onboarding ? 'In setup' : '-') },
-          ...(fin ? [{ key: 'b', header: 'Outstanding', align: 'right' as const, cell: (r: OrgOverviewRow) => formatCents(r.outstanding_cents ?? 0) }] : []),
-          { key: 'c', header: 'Created', cell: (r) => dateOnly(r.created_at) },
-        ]}
-      />
+      <Flash sp={searchParams} stepUpNext="/hq-x7k4/organizations" />
+      {!res.ok && <p role="alert" className="mb-4 text-sm text-red-700">{messageFor(res.code)}</p>}
+      <OrganizationsBoard rows={res.ok ? res.data.organizations : []} canSeeFinance={res.ok && res.data.can_see_finance} canCreate={canCreate} />
     </>
   );
 }

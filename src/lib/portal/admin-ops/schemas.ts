@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FEE_UNITS, ORG_CODE, ORG_STATUSES, SETTING_KEYS, isValidTerms } from './model';
+import { BUSINESS_TYPES, FEE_UNITS, ORG_CODE, ORG_STATUSES, SETTING_KEYS, isValidTerms } from './model';
 
 /** Input validation for the P8 server actions. Strict objects, UUID ids; the database re-validates every rule. */
 export const uuid = z.string().uuid();
@@ -18,10 +18,11 @@ export const applicationCreateSchema = z
   .object({
     company: z.string().trim().min(1).max(200), contactName: z.string().trim().min(1).max(120), contactEmail: email,
     phone: z.string().trim().max(40).optional(), website: z.string().trim().max(200).optional(), message: z.string().trim().max(2000).optional(),
+    businessType: z.enum(BUSINESS_TYPES).optional(),
   })
   .strict();
 export const applicationReviewSchema = z
-  .object({ id: uuid, decision: z.enum(['approve', 'reject']), note: z.string().trim().max(300).optional(), orgCode: z.string().trim().toUpperCase().optional() })
+  .object({ id: uuid, decision: z.enum(['approve', 'reject', 'in_review', 'pending']), note: z.string().trim().max(300).optional(), orgCode: z.string().trim().toUpperCase().optional() })
   .strict()
   .refine((r) => r.decision !== 'reject' || !!r.note, { message: 'a note is needed to reject', path: ['note'] })
   .refine((r) => r.decision !== 'approve' || (!!r.orgCode && ORG_CODE.test(r.orgCode)), { message: 'an organization code is needed to approve', path: ['orgCode'] });
@@ -36,9 +37,15 @@ export const feeSaveSchema = z
 export const feeRetireSchema = z.object({ code: z.string().trim().regex(/^[a-z0-9_]{2,40}$/), effectiveTo: isoDate }).strict();
 export const profileSchema = z.object({ fullName: z.string().trim().max(200), phone: z.string().trim().max(40).regex(/^([0-9+()./ -]{3,40})?$/) }).strict();
 
-export const STAFF_ROLES = ['admin', 'finance', 'operations', 'support'] as const;
+/** Owner decision (2026-12-07): everything is done by the admin (super admin) role; finance, operations and support are not assigned from the portal. The database still defines them. */
+export const STAFF_ROLES = ['admin'] as const;
 export const staffAddSchema = z.object({ userId: uuid, role: z.enum(STAFF_ROLES) }).strict();
 export const staffRoleSchema = z.object({ userId: uuid, role: z.enum(STAFF_ROLES) }).strict();
 export const staffStatusSchema = z.object({ userId: uuid, status: z.enum(['active', 'disabled']) }).strict();
 export const enrolmentWindowSchema = z.object({ userId: uuid, minutes: z.number().int().min(5).max(60) }).strict();
 export const staffLookupSchema = z.object({ email }).strict();
+
+export const applicationNoteSchema = z.object({ id: uuid, body: z.string().trim().min(1).max(2000) }).strict();
+export const applicationUpdateSchema = z
+  .object({ id: uuid, contactName: z.string().trim().min(1).max(120), phone: z.string().trim().max(40).optional(), website: z.string().trim().max(200).optional(), businessType: z.enum(BUSINESS_TYPES).optional() })
+  .strict();

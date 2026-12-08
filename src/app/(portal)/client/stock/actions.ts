@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyInboundAnnounced } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import { inboundCreateSchema, orgIdSchema } from '@/lib/portal/inventory/schemas';
@@ -25,6 +26,7 @@ export async function createInboundAction(f: FormData): Promise<void> {
   const p = inboundCreateSchema.safeParse({ organizationId: org, reference: str(f, 'reference'), lines });
   if (!p.success) redirect(back(PATH, { org }, { ok: false, code: 'invalid_response' }));
   const r = await inboundCreate(p.data.organizationId, p.data.reference, p.data.lines);
+  if (r.ok) await notifyInboundAnnounced(p.data.organizationId, p.data.reference, p.data.lines.reduce((n, l) => n + l.expected_units, 0));
   redirect(back(PATH, { org }, r.ok ? { ok: true } : r));
 }
 

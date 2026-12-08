@@ -15,9 +15,9 @@ const h = vi.hoisted(() => {
     rpc: {
       adminOrgSetStatus: vi.fn(ok), adminOrgSetTerms: vi.fn(ok), adminMemberSet: vi.fn(ok), adminOrgMemberAdd: vi.fn(ok), adminApplicationCreate: vi.fn(ok),
       adminApplicationReview: vi.fn(async (..._a: unknown[]) => ({ ok: true, data: { organization_id: '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d', owner_added: true } })),
-      adminSettingSet: vi.fn(ok), adminFeeSave: vi.fn(ok), adminFeeRetire: vi.fn(ok), profileUpdate: vi.fn(ok),
+      adminSettingSet: vi.fn(ok), sendMail: vi.fn(async () => true), adminReportDashboard: vi.fn(async () => ({ ok: true, data: { current: { sales_cents: 0, orders: 0, cancelled: 0, accrued_cents: 0 } } })), adminFeeSave: vi.fn(ok), adminFeeRetire: vi.fn(ok), profileUpdate: vi.fn(ok),
       staffLookup: vi.fn(async (_e: string) => ({ ok: true, data: { found: true, user_id: '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d', email_confirmed: true, is_staff: false, is_organization_member: false } })),
-      staffAddMember: vi.fn(ok), staffGrantRole: vi.fn(ok), staffRevokeRole: vi.fn(ok), staffSetStatus: vi.fn(ok),
+      adminOrgCreate: vi.fn(ok), adminApplicationNoteAdd: vi.fn(ok), adminApplicationUpdate: vi.fn(ok), staffAddMember: vi.fn(ok), staffGrantRole: vi.fn(ok), staffRevokeRole: vi.fn(ok), staffSetStatus: vi.fn(ok),
       staffAuthorizeWindow: vi.fn(async (..._a: unknown[]) => ({ ok: true, data: { window_id: '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed', expires_at: '2026-11-11T13:30:00.000Z' } })),
     },
   };
@@ -46,9 +46,11 @@ vi.mock('@/components/portal/commerce-ui', () => ({
   },
 }));
 vi.mock('@/lib/portal/staff-access', () => ({ getStaffAccessContext: async () => h.ctx }));
-vi.mock('@/lib/mail/send', () => ({ sendMail: async () => false, teamRecipients: () => [] }));
+vi.mock('@/lib/portal/aftersales/dashboard', () => ({ adminReportDashboard: h.rpc.adminReportDashboard }));
+vi.mock('@/lib/mail/send', () => ({ sendMail: h.rpc.sendMail, teamRecipients: () => [] }));
 vi.mock('@/lib/portal/site-origin', () => ({ siteOrigin: () => 'https://example.test' }));
 vi.mock('@/lib/portal/admin-ops/server', async (orig) => ({ ...(await orig<object>()), ...h.rpc }));
+vi.mock('@/lib/portal/commerce/server', async (orig) => ({ ...(await orig<object>()), adminOrgCreate: h.rpc.adminOrgCreate }));
 
 const ORG = '3f0c1e0a-6b1d-4b8e-9f3a-2d5c7a9e1b11';
 const ID = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d';
@@ -73,16 +75,21 @@ type Row = { name: string; file: 'ops' | 'staff'; allowed: string[]; form: Recor
 const ACTIONS: Row[] = [
   { name: 'setOrgStatusAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, status: 'suspended', reason: 'unpaid' }, rpc: 'adminOrgSetStatus', path: /^REDIRECT:\/hq-x7k4\/organizations\/[0-9a-f-]{36}\?/ },
   { name: 'setOrgTermsAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, terms: 'net30' }, rpc: 'adminOrgSetTerms', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
+  { name: 'createOrganizationAction', file: 'ops', allowed: ADMIN_ONLY, form: { name: 'Acme Wholesale', code: 'ACME-001' }, rpc: 'adminOrgCreate', path: /^REDIRECT:\/hq-x7k4\/organizations\?/ },
   { name: 'memberSetAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, userId: ID, action: 'remove' }, rpc: 'adminMemberSet', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
   { name: 'memberAddAction', file: 'ops', allowed: ADMIN_ONLY, form: { organizationId: ORG, email: 'new@example.com', role: 'member' }, rpc: 'adminOrgMemberAdd', path: /^REDIRECT:\/hq-x7k4\/organizations\// },
+  { name: 'addApplicationNoteAction', file: 'ops', allowed: ADMIN_ONLY, form: { id: ID, body: 'Called the applicant, waiting for documents.' }, rpc: 'adminApplicationNoteAdd', path: /^REDIRECT:\/hq-x7k4\/applications\/[0-9a-f-]{36}\?/ },
+  { name: 'updateApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { id: ID, contactName: 'A B', phone: '+1 305 555 0182', businessType: 'clinic' }, rpc: 'adminApplicationUpdate', path: /^REDIRECT:\/hq-x7k4\/applications\/[0-9a-f-]{36}\?/ },
   { name: 'createApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { company: 'Acme', contactName: 'A B', contactEmail: 'a@acme.com' }, rpc: 'adminApplicationCreate', path: /^REDIRECT:\/hq-x7k4\/applications\?/ },
   { name: 'reviewApplicationAction', file: 'ops', allowed: ADMIN_ONLY, form: { id: ID, decision: 'reject', note: 'not a fit' }, rpc: 'adminApplicationReview', path: /^REDIRECT:\/hq-x7k4\/(applications|organizations)/ },
+  { name: 'sendTestEmailAction', file: 'ops', allowed: ADMIN_ONLY, form: { stream: 'billing' }, rpc: 'sendMail', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
+  { name: 'sendReportSummaryAction', file: 'ops', allowed: MONEY, form: { from: '2026-11-01', to: '2026-11-30' }, rpc: 'adminReportDashboard', path: /^REDIRECT:\/hq-x7k4\/reports\?/ },
   { name: 'saveSettingAction', file: 'ops', allowed: ADMIN_ONLY, form: { key: 'payment_instructions', value: 'Zelle pay@example.com' }, rpc: 'adminSettingSet', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
   { name: 'saveFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', name: 'Per order', amount: '5.00', unit: 'per_order', effectiveFrom: '2026-11-11' }, rpc: 'adminFeeSave', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
   { name: 'retireFeeAction', file: 'ops', allowed: MONEY, form: { code: 'per_order', effectiveTo: '2026-12-31' }, rpc: 'adminFeeRetire', path: /^REDIRECT:\/hq-x7k4\/settings\?/ },
-  { name: 'addStaffAction', file: 'staff', allowed: ADMIN_ONLY, form: { email: 'new@example.com', role: 'support' }, rpc: 'staffAddMember', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
-  { name: 'grantRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffGrantRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
-  { name: 'revokeRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'finance' }, rpc: 'staffRevokeRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'addStaffAction', file: 'staff', allowed: ADMIN_ONLY, form: { email: 'new@example.com', role: 'admin' }, rpc: 'staffAddMember', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'grantRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'admin' }, rpc: 'staffGrantRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
+  { name: 'revokeRoleAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, role: 'admin' }, rpc: 'staffRevokeRole', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
   { name: 'setStaffStatusAction', file: 'staff', allowed: ADMIN_ONLY, form: { userId: ID, status: 'disabled' }, rpc: 'staffSetStatus', path: /^REDIRECT:\/hq-x7k4\/staff\?/ },
 ];
 const fd = (o: Record<string, string>) => {
@@ -173,12 +180,12 @@ describe('P8 staff actions: the staff context and capability are checked BEFORE 
     ];
     for (const [data, code] of cases) {
       h.rpc.staffLookup.mockResolvedValueOnce({ ok: true, data } as never);
-      await expect(s.addStaffAction!(fd({ email: 'x@example.com', role: 'support' }))).rejects.toThrow(new RegExp(`e=${code}`));
+      await expect(s.addStaffAction!(fd({ email: 'x@example.com', role: 'admin' }))).rejects.toThrow(new RegExp(`e=${code}`));
     }
     expect(h.rpc.staffAddMember).not.toHaveBeenCalled();
-    await expect(s.addStaffAction!(fd({ email: ' X@Example.com ', role: 'finance' }))).rejects.toThrow(/ok=1/);
+    await expect(s.addStaffAction!(fd({ email: ' X@Example.com ', role: 'admin' }))).rejects.toThrow(/ok=1/);
     expect(h.rpc.staffLookup).toHaveBeenLastCalledWith('x@example.com');
-    expect(h.rpc.staffAddMember).toHaveBeenCalledWith(ID, 'finance');
+    expect(h.rpc.staffAddMember).toHaveBeenCalledWith(ID, 'admin');
   });
   it('database refusals are shown as codes (last owner, last administrator, self change)', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };

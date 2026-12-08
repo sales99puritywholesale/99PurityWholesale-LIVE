@@ -39,6 +39,7 @@ export const portalCopy = {
     createAccount: 'Create an account',
     notices: {
       check_email: 'Check your inbox: we sent a link to confirm your email address. After you confirm it, sign in below.',
+      password_changed: 'Your password was changed. Sign in with the new one.',
     },
     errors: {
       invalid_input: 'Enter a valid email address and your password.',
@@ -47,6 +48,7 @@ export const portalCopy = {
       rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
       callback: 'The sign-in link could not be verified. If you already confirmed your email, sign in below.',
       unavailable: 'Sign-in is temporarily unavailable. Please try again later.',
+      google_off: 'Google sign-in is not switched on yet. Please use your email and password.',
     },
   },
   signup: {
@@ -67,6 +69,7 @@ export const portalCopy = {
       rate_limited: 'Too many attempts. Please wait a few minutes and try again.',
       failed: 'We could not create the account. If you already have one, try signing in.',
       unavailable: 'Account creation is temporarily unavailable. Please try again later.',
+      google_off: 'Google sign-up is not switched on yet. Please create the account with your email and password.',
     },
   },
   client: {
@@ -86,7 +89,8 @@ export const portalCopy = {
       orders: { title: 'Orders', description: 'Track every order from placement to delivery.', empty: 'You have no orders to show yet.' },
       invoices: { title: 'Invoices & Payments', description: 'View invoices and report payments.', empty: 'No invoices are connected yet.' },
       billing: { title: 'Billing', description: 'Statements, payment history and the fee schedule.', empty: 'Billing information is not connected yet.' },
-      account: { title: 'Account', description: 'Your company profile, team and account terms.', empty: 'Account management is not connected yet.' },
+      account: { title: 'Account', description: 'Your profile and e-mail notifications.', empty: 'Account management is not connected yet.' },
+      team: { title: 'Team Members', description: 'The people who can use your organization account.', empty: 'No team members yet.' },
       certificates: { title: 'Certificates', description: 'Certificates of analysis for your orders.', empty: 'No certificates are available yet.' },
       inventory: { title: 'Inventory', description: 'Stock held for your account.', empty: 'No inventory is connected yet.' },
       commissions: { title: 'Commissions', description: 'Referral earnings and payouts, where enabled for your account.', empty: 'No commissions yet.' },

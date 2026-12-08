@@ -78,7 +78,7 @@ const adminInvoiceRow = invoiceRow.extend({ organization_id: z.string().uuid(), 
 export type AdminInvoiceRow = z.infer<typeof adminInvoiceRow>;
 export const adminInvoicesList = (status: string | null) => call('rpc_admin_invoices_list', { p_status: status, p_limit: 200 }, z.object({ invoices: z.array(adminInvoiceRow) }));
 
-const adminPayment = payment.extend({ bank_reference: z.string().nullable(), review_note: z.string().nullable(), reviewed_at: z.string().nullable() });
+const adminPayment = payment.extend({ bank_reference: z.string().nullable(), review_note: z.string().nullable(), reviewed_at: z.string().nullable(), entered_by_staff: z.boolean().default(false) });
 const adminInvoiceDetail = z.object({
   invoice: invoiceCore.extend({ organization_id: z.string().uuid(), organization_name: z.string(), organization_code: z.string() }),
   lines: z.array(line),
@@ -91,6 +91,7 @@ const adminPaymentRow = z.object({
   payment_id: z.string().uuid(), invoice_id: z.string().uuid(), invoice_number: z.string(), invoice_status: invoiceStatus, invoice_total_cents: cents, invoice_paid_cents: cents,
   organization_name: z.string(), organization_code: z.string(), method, status: paymentStatus, claimed_cents: cents, confirmed_cents: cents.nullable(),
   reference: z.string().nullable(), sent_on: z.string().nullable(), note: z.string().nullable(), created_at: z.string(),
+  received_on: z.string().nullable().optional(), entered_by_staff: z.boolean().optional(),
 });
 export type AdminPaymentRow = z.infer<typeof adminPaymentRow>;
 export const adminPaymentsList = (status: string | null) => call('rpc_admin_payments_list', { p_status: status, p_limit: 200 }, z.object({ payments: z.array(adminPaymentRow) }));
@@ -104,3 +105,22 @@ export const adminPaymentReject = (paymentId: string, outcome: 'rejected' | 'dup
 export const adminInvoiceVoid = (invoiceId: string, reason: string) => call('rpc_admin_invoice_void', { p_invoice_id: invoiceId, p_reason: reason }, done);
 
 export { BILLING_MESSAGES, billingMessageFor } from './messages';
+
+/** A payment staff received and enter themselves: saved as confirmed and final. */
+export const adminPaymentRecord = (i: { invoiceId: string; amountCents: number; method: string; receivedOn: string; note: string; idempotencyKey: string; bankReference?: string | undefined }) =>
+  call('rpc_admin_payment_record', {
+    p_invoice_id: i.invoiceId, p_amount_cents: i.amountCents, p_method: i.method, p_received_on: i.receivedOn, p_note: i.note, p_idempotency_key: i.idempotencyKey, p_bank_reference: i.bankReference ?? null,
+  }, z.object({}).passthrough());
+
+const emailTarget = z.object({
+  invoice_id: z.string().uuid(), invoice_number: z.string(), organization_id: z.string().uuid(), organization_name: z.string(), status: invoiceStatus, total_cents: cents, paid_cents: cents,
+  due_at: z.string(), recipients: z.array(z.string()), issued_sent_at: z.string().nullable(), reminder_sent_at: z.string().nullable(),
+});
+export type InvoiceEmailTarget = z.infer<typeof emailTarget>;
+export type InvoiceSelector = { invoiceId: string } | { orderId: string } | { organizationId: string };
+export const invoiceEmailTargets = (s: InvoiceSelector) =>
+  call('rpc_invoice_email_targets', {
+    p_invoice_id: 'invoiceId' in s ? s.invoiceId : null, p_order_id: 'orderId' in s ? s.orderId : null, p_organization_id: 'organizationId' in s ? s.organizationId : null,
+  }, z.object({ invoices: z.array(emailTarget) }));
+export const invoiceEmailLog = (invoiceId: string, kind: 'issued' | 'reminder', recipients: number) =>
+  call('rpc_invoice_email_log', { p_invoice_id: invoiceId, p_kind: kind, p_recipients: recipients }, z.object({}).passthrough());

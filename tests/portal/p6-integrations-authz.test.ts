@@ -15,7 +15,7 @@ const h = vi.hoisted(() => {
     rpc: {
       apiKeyCreate: vi.fn(async (_o: string, _n: string, _e: string, _k: unknown) => ({ ok: true, data: {} })), apiKeyRevoke: vi.fn(ok),
       webhookEndpointCreate: vi.fn(async (_o: string, _u: string, _e: string[], _s: string) => ({ ok: true, data: {} })), webhookEndpointRotate: vi.fn(async (_o: string, _i: string, _s: string) => ({ ok: true, data: {} })),
-      webhookEndpointSetActive: vi.fn(ok), webhookTest: vi.fn(ok), adminApiKeyRevoke: vi.fn(ok), adminWorkerTokenCreate: vi.fn(async (_h: string) => ({ ok: true, data: {} })),
+      webhookEndpointSetActive: vi.fn(ok), webhookTest: vi.fn(ok), adminApiKeyRevoke: vi.fn(ok), adminWebhookSetActive: vi.fn(async (_i: string, _a: boolean) => ({ ok: true, data: { code: 'unchanged' } })), adminWorkerTokenCreate: vi.fn(async (_h: string) => ({ ok: true, data: {} })),
     },
   };
 });
@@ -106,6 +106,21 @@ describe('P6 staff actions: capability checked before any RPC', () => {
       }
     });
   }
+  for (const [label, sc] of Object.entries(SCENARIOS)) {
+    it(`switch a webhook endpoint (org.manage), ${label}`, async () => {
+      h.user = sc.user ? { id: 'u1', email: 'u@example.test' } : null;
+      h.ctx = sc.ctx;
+      h.rpc.adminWebhookSetActive.mockClear();
+      const a = await import('@/app/(portal)/hq-x7k4/integrations-actions');
+      let thrown = '';
+      try { await a.adminWebhookActiveAction(fd({ id: ID, active: 'false' })); } catch (e) { thrown = (e as Error).message; }
+      if (label === 'admin') expect(h.rpc.adminWebhookSetActive).toHaveBeenCalledWith(ID, false);
+      else {
+        expect(h.rpc.adminWebhookSetActive).not.toHaveBeenCalled();
+        expect(thrown).toMatch(sc.user ? /^NOT_FOUND$/ : /^REDIRECT:\/login/);
+      }
+    });
+  }
   it('an invalid key id never reaches the RPC; the stored credential is never the plaintext', async () => {
     h.user = { id: 'u1', email: 'u@example.test' };
     h.ctx = staff(['admin']);
@@ -117,7 +132,7 @@ describe('P6 staff actions: capability checked before any RPC', () => {
   });
   it('every exported staff action is covered', () => {
     const src = readFileSync(join(process.cwd(), 'src', 'app', '(portal)', 'hq-x7k4', 'integrations-actions.ts'), 'utf8');
-    expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual(['adminRevokeKeyAction', 'createWorkerTokenAction']);
+    expect([...src.matchAll(/export async function ([A-Za-z]+)\(/g)].map((m) => m[1]).sort()).toEqual(['adminRevokeKeyAction', 'adminWebhookActiveAction', 'createWorkerTokenAction']);
   });
 });
 

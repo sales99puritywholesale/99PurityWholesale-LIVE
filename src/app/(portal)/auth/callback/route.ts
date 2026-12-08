@@ -3,6 +3,7 @@ import { createPortalServerClient } from '@/portal/db/server';
 import { getSupabasePublicConfig, isPortalEnabled } from '@/lib/portal/config';
 import { PORTAL_LOGIN } from '@/lib/portal/paths';
 import { safeRedirectPath } from '@/lib/portal/validation';
+import { welcomeNewAccount } from '@/lib/portal/welcome';
 
 // Auth callbacks must never be prerendered or cached.
 export const dynamic = 'force-dynamic';
@@ -33,5 +34,6 @@ export async function GET(request: NextRequest) {
   const supabase = createPortalServerClient();
   const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) return redirectTo(request, `${PORTAL_LOGIN}?error=callback`);
+  await welcomeNewAccount(supabase);
   return redirectTo(request, next);
 }

@@ -7,7 +7,7 @@ import {
 const ICONS: Readonly<Record<string, LucideIcon>> = {
   overview: LayoutDashboard, applications: ClipboardList, organizations: Building2, customers: Users, products: Package, pricing: Tags, orders: ShoppingCart, invoices: Receipt, fulfillment: Truck,
   inventory: Boxes, integrations: Plug, commissions: Coins, notifications: Mail, reports: BarChart3, settings: Settings, staff: UserCog, audit: ScrollText,
-  shop: Store, billing: CreditCard, account: User, certificates: BadgeCheck, apiKeys: KeyRound, apiDocs: BookOpen,
+  shop: Store, team: Users, billing: CreditCard, account: User, certificates: BadgeCheck, apiKeys: KeyRound, apiDocs: BookOpen,
 };
 
 export const navIcon = (key: string): LucideIcon => (Object.prototype.hasOwnProperty.call(ICONS, key) ? ICONS[key]! : Circle);

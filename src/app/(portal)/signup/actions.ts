@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { siteOrigin } from '@/lib/portal/site-origin';
+import { welcomeNewAccount } from '@/lib/portal/welcome';
 import { createPortalServerClient } from '@/portal/db/server';
 import { assertPortalEnabled } from '@/lib/portal/auth';
 import { getSupabasePublicConfig } from '@/lib/portal/config';
@@ -46,6 +47,9 @@ export async function signUpAction(formData: FormData): Promise<void> {
     back('failed');
   }
   // E-mail confirmation off (local testing): Supabase returns a session straight away.
-  if (data.session) redirect(PORTAL_HOME);
+  if (data.session) {
+    await welcomeNewAccount(supabase);
+    redirect(PORTAL_HOME);
+  }
   redirect(`${PORTAL_LOGIN}?notice=check_email`);
 }

@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyPaymentReported } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import { parseDollarsToCents, reportPaymentSchema } from '@/lib/portal/billing/schemas';
@@ -30,5 +31,6 @@ export async function reportPaymentAction(formData: FormData): Promise<void> {
   });
   if (!parsed.success || cents === null) redirect(back(path, { org: orgId }, { ok: false, code: 'invalid_response' }));
   const r = await paymentReport(parsed.data);
+  if (r.ok && !(r.data as { replay?: boolean }).replay) await notifyPaymentReported(parsed.data.invoiceId, parsed.data.amountCents);
   redirect(back(path, { org: orgId }, r.ok ? { ok: true } : r));
 }

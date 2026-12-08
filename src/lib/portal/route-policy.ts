@@ -1,4 +1,4 @@
-import { PORTAL_HOME, PORTAL_LOGIN, PORTAL_SIGNUP, isAdminPath, isClientPath, isPortalMfaPath, isPortalPath, isPortalPublicPath } from './paths';
+import { PORTAL_HOME, PORTAL_LOGIN, PORTAL_RESET, PORTAL_SIGNUP, isAdminPath, isClientPath, isPortalMfaPath, isPortalPath, isPortalPublicPath } from './paths';
 
 /**
  * Pure routing decision for the edge middleware. Middleware is one layer only: every server layout, page, action and route
@@ -32,8 +32,8 @@ export function decideRoute(input: RouteInput): RouteDecision {
     return { type: 'allow' };
   }
 
-  // MFA pages need a session (aal1 is enough) and nothing else.
-  if (isPortalMfaPath(pathname)) return authenticated ? { type: 'allow' } : { type: 'login', next: `${pathname}${input.search ?? ''}` };
+  // MFA pages and the new-password page need a session (aal1 is enough) and nothing else.
+  if (isPortalMfaPath(pathname) || pathname === PORTAL_RESET) return authenticated ? { type: 'allow' } : { type: 'login', next: `${pathname}${input.search ?? ''}` };
 
   const isProtected = isClientPath(pathname) || isAdminPath(pathname);
   if (!isProtected) return { type: 'not-found' }; // e.g. /login/x, /auth/anything-else

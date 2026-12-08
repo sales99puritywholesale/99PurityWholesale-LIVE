@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PORTAL_HOME, isAdminPath, isClientPath } from './paths';
+import { PORTAL_HOME, PORTAL_RESET, isAdminPath, isClientPath } from './paths';
 
 /** Sign-in input. Email is normalised; the password is only length-bounded (never trimmed, never logged). */
 export const loginSchema = z.object({
@@ -19,6 +19,7 @@ const FORBIDDEN_CHARS = /[\u0000-\u001f\u007f\s\\]/;
  */
 export function safeRedirectPath(input: unknown, fallback: string = PORTAL_HOME): string {
   if (typeof input !== 'string' || input.length === 0 || input.length > MAX_NEXT_LENGTH) return fallback;
+  if (input === PORTAL_RESET) return input; // exact match only: the authenticator step must be able to return to the new-password page
 
   // Check the raw value and every decoded form (single and double encoding) for tricks.
   let decoded = input;

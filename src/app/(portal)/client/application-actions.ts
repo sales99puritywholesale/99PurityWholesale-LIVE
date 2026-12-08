@@ -37,7 +37,7 @@ export async function submitApplicationAction(f: FormData): Promise<void> {
     const origin = siteOrigin();
     await Promise.allSettled([
       sendMail(teamRecipients(), applicationReceivedTeam(d, `${origin}/hq-x7k4/applications`), user.email ?? undefined),
-      ...(user.email ? [sendMail(user.email, applicationReceivedApplicant(d))] : []),
+      ...(user.email ? [sendMail(user.email, applicationReceivedApplicant(d), undefined, 'accounts')] : []),
     ]);
   }
   redirect(back(PATH, {}, r.ok ? { ok: true } : r));

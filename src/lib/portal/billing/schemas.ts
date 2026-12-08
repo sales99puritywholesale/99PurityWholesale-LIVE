@@ -29,6 +29,19 @@ export const confirmPaymentSchema = z
   })
   .strict();
 
+export const recordPaymentSchema = z
+  .object({
+    invoiceId: uuid,
+    amountCents: z.number().int().min(1).max(MAX_INVOICE_CENTS),
+    method: z.enum(PAYMENT_METHODS),
+    receivedOn: isoDate,
+    note: z.string().trim().min(1).max(300),
+    bankReference: z.string().trim().max(120).optional(),
+    idempotencyKey: uuid,
+    confirmed: z.literal('yes'),
+  })
+  .strict();
+
 export const rejectPaymentSchema = z.object({ paymentId: uuid, outcome: z.enum(['rejected', 'duplicate']), note: z.string().trim().min(1).max(300) }).strict();
 export const voidInvoiceSchema = z.object({ invoiceId: uuid, reason: z.string().trim().min(1).max(300) }).strict();
 

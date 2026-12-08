@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             <Label htmlFor="staff-role">First role</Label>
             <NativeSelect id="staff-role" name="role" defaultValue="support">{ROLES.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</NativeSelect>
           </div>
-          <SubmitButton className="w-full"><UserPlus aria-hidden="true" />Add (fresh code needed)</SubmitButton>
+          <SubmitButton className="w-full"><UserPlus aria-hidden="true" />Add</SubmitButton>
         </form>
       </CardContent>
     </Card>
@@ -82,7 +82,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
 
       <p className="portal-rise mt-5 flex items-start gap-2.5 rounded-2xl border border-portal-border bg-[#EEF4F8] px-4 py-3 text-sm text-portal-muted" style={{ animationDelay: '320ms' }}>
         <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-portal-text" />
-        <span><strong className="font-semibold text-portal-text">Security</strong> <span className="ml-1">Every change needs a fresh authenticator code. You cannot change your own access, and the last administrator cannot be removed or disabled.</span></span>
+        <span><strong className="font-semibold text-portal-text">Security</strong> <span className="ml-1">You cannot change your own access, and the last administrator cannot be removed or disabled.</span></span>
       </p>
     </>
   );

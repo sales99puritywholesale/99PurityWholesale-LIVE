@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyApiKeyCreated } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import { createEndpointSchema, createKeySchema, endpointActiveSchema, endpointIdSchema, revokeKeySchema } from '@/lib/portal/integrations/schemas';
@@ -25,6 +26,7 @@ export async function createKeyAction(_prev: SecretState, f: FormData): Promise<
   if (!p.success) return err('invalid_response');
   const k = newApiKey(p.data.environment);
   const r = await apiKeyCreate(p.data.organizationId, p.data.name, p.data.environment, k);
+  if (r.ok) await notifyApiKeyCreated(p.data.organizationId, p.data.name, p.data.environment);
   return r.ok ? { status: 'created', secret: k.key, note: 'Copy this key now. It is shown only once and cannot be recovered; if you lose it, revoke it and create a new one.' } : err(r.code);
 }
 

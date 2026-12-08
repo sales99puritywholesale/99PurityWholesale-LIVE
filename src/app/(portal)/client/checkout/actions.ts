@@ -1,9 +1,12 @@
 'use server';
 
+import { notifyOrderPlaced } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/portal/auth';
 import { checkoutSchema } from '@/lib/portal/commerce/schemas';
 import { checkout } from '@/lib/portal/commerce/server';
+import { emailNewInvoices } from '@/lib/portal/billing/invoice-email';
 import { back } from '@/components/portal/commerce-ui';
 
 /** Checkout. The browser sends the organization id, the ship-to address and optional notes. NO price, total or line is accepted: the database rebuilds them from the cart. */
@@ -22,5 +25,8 @@ export async function checkoutAction(formData: FormData): Promise<void> {
   const { organizationId, shipTo, notes: n, idempotencyKey } = parsed.data;
   const r = await checkout(organizationId, shipTo, n, idempotencyKey);
   if (!r.ok) redirect(back('/client/checkout', { org: organizationId }, r));
+  if (!(r.data as { replay?: boolean }).replay) await notifyOrderPlaced(r.data.order_id);
+  await emailNewInvoices({ orderId: r.data.order_id });
+  revalidatePath('/client', 'layout'); // the cart count in the header
   redirect(`/client/orders/${r.data.order_id}?org=${organizationId}&ok=1`);
 }

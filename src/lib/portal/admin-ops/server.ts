@@ -62,14 +62,14 @@ export const adminMemberSet = (organizationId: string, userId: string, action: '
 export const adminOrgMemberAdd = (organizationId: string, email: string, role: 'owner' | 'member') => call('rpc_admin_org_member_add', { p_organization_id: organizationId, p_email: email, p_role: role }, done);
 
 const appRow = z.object({
-  id: z.string().uuid(), company_name: z.string(), status: z.enum(['new', 'approved', 'rejected']), created_at: iso, reviewed_at: iso.nullable(), review_note: z.string().nullable(), organization_id: z.string().uuid().nullable(),
+  id: z.string().uuid(), company_name: z.string(), status: z.enum(['new', 'in_review', 'approved', 'rejected']), business_type: z.enum(['clinic', 'distributor', 'laboratory', 'medical_practice', 'pharmacy', 'research', 'other']).nullable(), created_at: iso, reviewed_at: iso.nullable(), review_note: z.string().nullable(), organization_id: z.string().uuid().nullable(),
   contact_name: z.string().nullable(), contact_email: z.string().nullable(), phone: z.string().nullable(), website: z.string().nullable(), message: z.string().nullable(),
 });
 export type ApplicationRow = z.infer<typeof appRow>;
 export const adminApplicationsList = (status: string | null) => call('rpc_admin_applications_list', { p_status: status }, z.object({ can_see_contact: z.boolean(), applications: z.array(appRow) }));
-export const adminApplicationCreate = (i: { company: string; contactName: string; contactEmail: string; phone?: string; website?: string; message?: string }) =>
-  call('rpc_admin_application_create', { p_company: i.company, p_contact_name: i.contactName, p_contact_email: i.contactEmail, p_phone: i.phone ?? null, p_website: i.website ?? null, p_message: i.message ?? null }, done);
-export const adminApplicationReview = (id: string, decision: 'approve' | 'reject', note?: string, orgCode?: string) =>
+export const adminApplicationCreate = (i: { company: string; contactName: string; contactEmail: string; phone?: string; website?: string; message?: string; businessType?: string }) =>
+  call('rpc_admin_application_create', { p_company: i.company, p_contact_name: i.contactName, p_contact_email: i.contactEmail, p_phone: i.phone ?? null, p_website: i.website ?? null, p_message: i.message ?? null, ...(i.businessType ? { p_business_type: i.businessType } : {}) }, done);
+export const adminApplicationReview = (id: string, decision: 'approve' | 'reject' | 'in_review' | 'pending', note?: string, orgCode?: string) =>
   call('rpc_admin_application_review', { p_id: id, p_decision: decision, p_note: note ?? null, p_org_code: orgCode ?? null }, z.object({ organization_id: z.string().uuid().optional(), owner_added: z.boolean().optional() }));
 
 const customerRow = z.object({
@@ -81,11 +81,11 @@ export const adminCustomersList = (query: string | null) => call('rpc_admin_cust
 
 // ---------------------------------------------------------------------------------------------------------------- admin: audit, settings, fees
 const auditRow = z.object({
-  id: z.string().uuid(), occurred_at: iso, actor_kind: z.string(), actor_roles: z.array(z.string()), action: z.string(), outcome: z.string(), organization_name: z.string().nullable(),
+  id: z.string().uuid(), occurred_at: iso, actor_kind: z.string(), actor_email: z.string().nullish(), actor_roles: z.array(z.string()), action: z.string(), outcome: z.string(), organization_name: z.string().nullable(),
   subject_type: z.string().nullable(), subject_id: z.string().nullable(), detail: z.record(z.string(), z.unknown()),
 });
 export type AuditRow = z.infer<typeof auditRow>;
-export const adminAuditList = (prefix: string | null, organizationId: string | null) => call('rpc_admin_audit_list', { p_action_prefix: prefix, p_organization_id: organizationId, p_limit: 150 }, z.object({ events: z.array(auditRow) }));
+export const adminAuditList = (prefix: string | null, organizationId: string | null) => call('rpc_admin_audit_list', { p_action_prefix: prefix, p_organization_id: organizationId, p_limit: 300 }, z.object({ events: z.array(auditRow) }));
 export const adminSettingsGet = () => call('rpc_admin_settings_get', {}, z.object({ settings: z.record(z.string(), z.string()), flags: z.record(z.string(), z.boolean()), gates: z.record(z.string(), z.string()) }));
 export const adminSettingSet = (key: string, value: string) => call('rpc_admin_setting_set', { p_key: key, p_value: value }, done);
 const adminFee = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), amount_cents: cents, unit: z.enum(['flat', 'per_order', 'per_unit', 'per_box', 'per_pallet', 'per_month']), note: z.string().nullable(), effective_from: z.string(), effective_to: z.string().nullable() });
@@ -108,3 +108,41 @@ export const staffRevokeRole = (userId: string, role: string) => call('rpc_staff
 export const staffAuthorizeWindow = (userId: string, reason: string, minutes: number) =>
   call('rpc_staff_authorize_enrolment_window', { p_target_user_id: userId, p_reason: reason, p_minutes: minutes }, z.object({ window_id: z.string().uuid(), expires_at: z.string() }));
 export const staffSetStatus = (userId: string, status: 'active' | 'disabled') => call('rpc_staff_set_status', { p_user_id: userId, p_status: status }, done);
+
+// ---------------------------------------------------------------------------------------------------------------- admin: overview range (migration 20261207000200)
+export const adminDashboardRange = (from: string, to: string) =>
+  call('rpc_admin_dashboard_range', { p_from: from, p_to: to }, z.object({
+    series: z.array(z.object({ day: z.string(), invoiced_cents: cents, collected_cents: cents })).nullable(),
+    invoiced_count: z.number().int(),
+    applications: z.object({ approved: z.number().int(), rejected: z.number().int() }).nullable(),
+  }));
+
+// ---------------------------------------------------------------------------------------------------------------- admin: application notes and edit (migration 20261207000400)
+const noteRow = z.object({ id: z.string().uuid(), body: z.string(), created_at: z.string(), author: z.string().nullable() });
+export type ApplicationNote = z.infer<typeof noteRow>;
+export const adminApplicationNotes = (applicationId: string) => call('rpc_admin_application_notes_list', { p_application_id: applicationId }, z.object({ notes: z.array(noteRow) }));
+export const adminApplicationNoteAdd = (applicationId: string, body: string) => call('rpc_admin_application_note_add', { p_application_id: applicationId, p_body: body }, done);
+export const adminApplicationUpdate = (i: { id: string; contactName: string; phone?: string; website?: string; businessType?: string }) =>
+  call('rpc_admin_application_update', { p_id: i.id, p_contact_name: i.contactName, p_phone: i.phone ?? null, p_website: i.website ?? null, p_business_type: i.businessType ?? null }, done);
+
+// ---------------------------------------------------------------------------------------------------------------- admin: orders board (migration 20261207000700)
+export const boardOrderRow = z.object({
+  order_id: z.string().uuid(), order_number: z.string(), status: z.string(), total_cents: cents, created_at: z.string(),
+  organization_id: z.string().uuid(), organization_name: z.string(), organization_code: z.string(),
+  items: z.number().int(), fulfillment: z.enum(['in_progress', 'live']).nullable(),
+});
+export type BoardOrderRow = z.infer<typeof boardOrderRow>;
+export const adminOrdersBoardRpc = (from: string, to: string) =>
+  call('rpc_admin_orders_board', { p_from: from, p_to: to }, z.object({
+    total: z.number().int(), value_cents: cents, prev_total: z.number().int(), prev_value_cents: cents,
+    by_status: z.record(z.string(), z.number().int()),
+    series: z.array(z.object({ day: z.string(), orders: z.number().int(), value_cents: cents })),
+    orgs: z.array(z.object({ id: z.string().uuid(), name: z.string(), code: z.string() })),
+  }));
+
+/** Filters of the Orders list. Every value is validated again by the database function. */
+export type OrdersFilter = { group: string; status: string; org: string; ful: string; q: string; sort: string; page: number; size: number };
+export const adminOrdersPageRpc = (from: string, to: string, f: OrdersFilter) =>
+  call('rpc_admin_orders_page', {
+    p_from: from, p_to: to, p_group: f.group, p_status: f.status || null, p_org: f.org || null, p_fulfillment: f.ful, p_q: f.q, p_sort: f.sort, p_page: f.page, p_size: f.size,
+  }, z.object({ matched: z.number().int(), page: z.number().int(), size: z.number().int(), orders: z.array(boardOrderRow) }));

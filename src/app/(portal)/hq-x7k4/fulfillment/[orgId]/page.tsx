@@ -10,15 +10,22 @@ import {
 } from '@/lib/portal/onboarding/steps';
 import { formatCents } from '@/lib/portal/billing/invoices';
 import { uuid } from '@/lib/portal/onboarding/schemas';
-import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalCard } from '@/components/portal/portal-card';
+import { ChevronRight, ClipboardList, FileSignature, FileText, History, ListChecks } from 'lucide-react';
+import { initials, tone } from '@/components/portal/admin/avatar';
+import { Reveal } from '@/components/portal/admin/motion';
+import { OrgDetailTabs, type OrgTab } from '@/components/portal/admin/org-detail-tabs';
+import { OnboardingSteps, SetupProgress, type StepItem } from '@/components/portal/admin/onboarding-steps';
 import { PortalStatusPill, type StatusTone } from '@/components/portal/portal-status';
 import { Field, Flash, INPUT, type Sp } from '@/components/portal/commerce-ui';
 import {
   createSetupInvoicesAction, goLiveAction, offerAgreementAction, reviewLabelAction, reviewMappingAction, reviewStepAction, setFundingAction,
 } from '../../onboarding-actions';
+import { Select } from '@/components/portal/ui/select';
+import { FileField } from '@/components/portal/ui/fields';
 
 export const metadata: Metadata = { title: 'Fulfillment onboarding' };
+const BTN = 'rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(6,182,212,0.30)] transition-all hover:-translate-y-0.5';
+const BTNQ = 'rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow';
 const TONE: Record<StepView, StatusTone> = { locked: 'neutral', todo: 'info', in_progress: 'info', submitted: 'warning', approved: 'success', rejected: 'danger' };
 const ITEM_TONE: Record<string, StatusTone> = { draft: 'neutral', submitted: 'warning', approved: 'success', rejected: 'danger', verified: 'success' };
 
@@ -46,8 +53,8 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
       {hidden}
       <input type="hidden" name="id" value={id} />
       <input name="reason" maxLength={300} placeholder="Reason (needed to reject)" className={`${INPUT} max-w-xs`} />
-      <button name="decision" value="approve" type="submit" className="portal-btn">Approve</button>
-      <button name="decision" value="reject" type="submit" className="portal-btn-quiet">Reject</button>
+      <button name="decision" value="approve" type="submit" className={BTN}>Approve</button>
+      <button name="decision" value="reject" type="submit" className={BTNQ}>Reject</button>
     </form>
   );
   const stepReview = (no: number) => (
@@ -57,8 +64,8 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
       <Field label="Reason (needed to reject)"><input name="reason" maxLength={300} className={INPUT} /></Field>
       <Field label="Instructions for the customer (optional)"><input name="instructions" maxLength={500} className={INPUT} /></Field>
       <div className="flex gap-2 sm:col-span-2">
-        <button name="decision" value="approve" type="submit" className="portal-btn">Approve step {no}</button>
-        <button name="decision" value="reject" type="submit" className="portal-btn-quiet">Send back</button>
+        <button name="decision" value="approve" type="submit" className={BTN}>Approve step {no}</button>
+        <button name="decision" value="reject" type="submit" className={BTNQ}>Send back</button>
       </div>
     </form>
   );
@@ -127,8 +134,8 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
             {(!state.agreement || state.agreement.status !== 'signed') && (
               <form action={offerAgreementAction} encType="multipart/form-data" className="flex flex-wrap items-end gap-2">
                 {hidden}
-                <Field label="Agreement document (PDF, PNG or JPEG)"><input name="file" type="file" required accept="application/pdf,image/png,image/jpeg" className={INPUT} /></Field>
-                <button type="submit" className="portal-btn-quiet">{state.agreement ? 'Replace agreement' : 'Send agreement'}</button>
+                <Field label="Agreement document (PDF, PNG or JPEG)"><FileField name="file" required accept="application/pdf,image/png,image/jpeg" /></Field>
+                <button type="submit" className={BTNQ}>{state.agreement ? 'Replace agreement' : 'Send agreement'}</button>
               </form>
             )}
             <p>
@@ -140,7 +147,7 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
                 {hidden}
                 <Field label="Setup fee (USD)"><input name="setup" inputMode="decimal" defaultValue="4000.00" className={INPUT} /></Field>
                 <Field label="Prepaid funding (USD)"><input name="funding" inputMode="decimal" defaultValue="1000.00" className={INPUT} /></Field>
-                <button type="submit" className="portal-btn-quiet">Create setup invoices (fresh code needed)</button>
+                <button type="submit" className={BTNQ}>Create setup invoices</button>
               </form>
             )}
           </div>
@@ -155,10 +162,10 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
               <form action={setFundingAction} className="flex flex-wrap items-end gap-2">
                 {hidden}
                 <Field label="Replace the requirement with">
-                  <select name="type" className={INPUT} defaultValue="waived"><option value="waived">Waiver</option><option value="credit_terms">Approved credit terms</option></select>
+                  <Select name="type" className={INPUT} defaultValue="waived"><option value="waived">Waiver</option><option value="credit_terms">Approved credit terms</option></Select>
                 </Field>
                 <Field label="Reason (required)"><input name="reason" required maxLength={300} className={INPUT} /></Field>
-                <button type="submit" className="portal-btn-quiet">Apply (fresh code needed)</button>
+                <button type="submit" className={BTNQ}>Apply</button>
               </form>
             )}
           </div>
@@ -175,7 +182,7 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
             {state.instance.status !== 'live' && (canGoLive ? (
               <form action={goLiveAction} className="mt-2">
                 {hidden}
-                <button type="submit" className="portal-btn">Go live (fresh code needed)</button>
+                <button type="submit" className={BTN}>Go live</button>
               </form>
             ) : <p className="text-xs text-portal-muted">Only an administrator can take an organization live.</p>)}
           </div>
@@ -183,38 +190,125 @@ export default async function Page({ params, searchParams }: { params: { orgId: 
     }
   };
 
-  return (
-    <>
-      <PortalPageHeader
-        area="admin"
-        title={org.name}
-        description={`${org.code}, terms ${org.payment_terms}. ${approvedCount(statuses)} of ${STEP_COUNT} steps approved${state.instance.status === 'live' ? ', live' : ''}.`}
-        crumbs={[{ label: 'Fulfillment', href: '/hq-x7k4/fulfillment' }]}
-      />
-      <Flash sp={searchParams} stepUpNext={path} />
-      {!state.started && <p className="mb-4 text-sm text-portal-muted">The customer has not started the setup yet. You can already prepare the agreement and setup invoices from step 6 once steps 1 to 3 are approved.</p>}
-      <div className="space-y-4">
-        {state.steps.map((s) => {
-          const def = stepDef(s.step_no);
-          if (!def) return null;
-          const view = viewOf(s.step_no, statuses);
-          const reviewable = canReview(s.step_no, statuses) && s.step_no !== 9 && !(s.step_no === 5 && view === 'locked');
-          return (
-            <PortalCard key={s.step_no} eyebrow={`Step ${s.step_no} (${def.owner === 'staff' ? 'staff' : 'customer'})`} title={s.title} actions={<PortalStatusPill label={stepLabel(def, view)} tone={TONE[view]} />}>
-              {view === 'locked' ? <p className="text-sm text-portal-muted">Locked until: {def.dependsOn.filter((d) => statuses[d] !== 'approved').map((d) => stepDef(d)?.title).join(', ')}.</p> : detail(s.step_no)}
-              {s.review_reason && s.status === 'rejected' && <p className="mt-2 text-xs text-portal-danger">Sent back: {s.review_reason}{s.review_instructions ? ` (${s.review_instructions})` : ''}</p>}
-              {reviewable && s.step_no !== 9 && stepReview(s.step_no)}
-            </PortalCard>
-          );
-        })}
+  const DESC: Record<number, string> = {
+    1: 'Add the products you want us to fulfill.', 2: 'Provide label designs for your products.', 3: 'Tell us your packaging preferences.', 4: 'Integrate your store for order sync.', 5: 'Submit a test order to validate the setup.',
+    6: 'Review and sign the fulfillment agreement and pay the setup fee.', 7: 'Add the required account funding to start fulfillment.', 8: "We'll review your setup and confirm everything is ready.", 9: 'Activate fulfillment and start processing live orders.',
+  };
+  const stepBody = (s: (typeof state.steps)[number]) => {
+    const def = stepDef(s.step_no);
+    const view = viewOf(s.step_no, statuses);
+    const reviewable = canReview(s.step_no, statuses) && s.step_no !== 9 && !(s.step_no === 5 && view === 'locked');
+    return (
+      <div>
+        {detail(s.step_no)}
+        {s.review_reason && s.status === 'rejected' && <p className="mt-2 text-xs text-portal-danger">Sent back: {s.review_reason}{s.review_instructions ? ` (${s.review_instructions})` : ''}</p>}
+        {reviewable && stepReview(s.step_no)}
+        {def?.owner === 'customer' && view !== 'approved' && <p className="mt-3 text-xs text-slate-500">This step is completed by the customer; staff review it once it is submitted.</p>}
       </div>
-      <PortalCard title="History" className="mt-4">
-        {events.length === 0 ? <p className="text-sm text-portal-muted">No events yet.</p> : (
-          <ol className="space-y-1 text-sm text-portal-text">
-            {events.map((e, i) => <li key={i}>{e.event}{e.step_no ? ` (step ${e.step_no})` : ''} <span className="text-xs text-portal-muted">{e.at.slice(0, 16).replace('T', ' ')}, {e.actor_kind}{e.note ? `: ${e.note}` : ''}</span></li>)}
+    );
+  };
+  const items: StepItem[] = state.steps.flatMap((s) => {
+    const def = stepDef(s.step_no);
+    if (!def) return [];
+    const view = viewOf(s.step_no, statuses);
+    return [{ no: s.step_no, title: s.title, description: DESC[s.step_no] ?? '', staff: def.owner === 'staff', view, label: stepLabel(def, view), body: stepBody(s) }];
+  });
+  const approved = approvedCount(statuses);
+  const live = state.instance.status === 'live';
+  const card = 'rounded-2xl border border-white/70 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.05)]';
+  const human = (e: string) => e.replace(/[_.]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  const ACTOR: Record<string, string> = { organization_user: 'Customer', staff: 'Staff', system: 'System' };
+
+  const sidebar = (
+    <div className="space-y-5">
+      <section className={card}>
+        <SetupProgress approved={approved} total={STEP_COUNT} current={(() => { const c = items.find((i) => i.view !== 'approved' && i.view !== 'locked'); return c ? { no: c.no, title: c.title } : null; })()} note={live ? 'Fulfillment is live. Orders are processed for this organization.' : !state.started ? 'The customer has not started the setup yet. You can already prepare the agreement and setup invoices from step 6 once steps 1 to 3 are approved.' : 'Steps unlock one after another as each earlier step is approved.'} />
+      </section>
+      <section className={card}>
+        <h2 className="font-portal-heading text-lg font-bold text-slate-900">Organization details</h2>
+        <dl className="mt-3 divide-y divide-slate-100 text-sm">
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5"><dt className="text-slate-500">Organization</dt><dd className="font-medium text-slate-900">{org.name}</dd></div>
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5"><dt className="text-slate-500">Organization ID</dt><dd className="font-medium text-slate-900">{org.code}</dd></div>
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5"><dt className="text-slate-500">Payment terms</dt><dd><span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-violet-700">{org.payment_terms}</span></dd></div>
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5"><dt className="text-slate-500">Fulfillment status</dt><dd><span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${live ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}>{live ? 'Live' : 'In setup'}</span></dd></div>
+        </dl>
+      </section>
+      <section className={card}>
+        <h2 className="font-portal-heading text-lg font-bold text-slate-900">History</h2>
+        {events.length === 0 ? (
+          <div className="mt-4 flex flex-col items-center py-4 text-center"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"><History aria-hidden="true" className="h-6 w-6" /></span><p className="mt-3 font-semibold text-slate-900">No events yet</p><p className="text-sm text-slate-500">Activity related to this fulfillment onboarding will appear here.</p></div>
+        ) : (
+          <ol className="mt-4 max-h-[26rem] space-y-4 overflow-y-auto border-l-2 border-slate-100 pl-5 pr-1">
+            {events.map((e, i) => (
+              <li key={i} className="relative">
+                <span aria-hidden="true" className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-white bg-cyan-500 ring-2 ring-cyan-100" />
+                <p className="text-sm font-semibold text-slate-900">{human(e.event)}{e.step_no ? ` (step ${e.step_no})` : ''}</p>
+                <p className="text-xs text-slate-500">{e.at.slice(0, 16).replace('T', ' ')} UTC · {ACTOR[e.actor_kind] ?? e.actor_kind}</p>
+                {e.note && <p className="mt-1 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">{e.note}</p>}
+              </li>
+            ))}
           </ol>
         )}
-      </PortalCard>
-    </>
+      </section>
+    </div>
+  );
+
+  const onboarding = (
+    <div className="grid gap-5 lg:grid-cols-[1fr_22rem]">
+      <section className={card}>
+        <h2 className="font-portal-heading text-[26px] font-extrabold tracking-tight text-slate-900">Set up fulfillment</h2>
+        <p className="mb-4 mt-1 text-sm text-slate-500">Complete the steps below to get {org.name} live for fulfillment.</p>
+        <OnboardingSteps steps={items} />
+      </section>
+      {sidebar}
+    </div>
+  );
+
+  const agreement = (
+    <div className="grid gap-5 lg:grid-cols-2">
+      {[6, 7].map((no) => {
+        const s = state.steps.find((x) => x.step_no === no);
+        const def = stepDef(no);
+        if (!s || !def) return null;
+        const view = viewOf(no, statuses);
+        return (
+          <section key={no} className={card}>
+            <div className="flex items-center justify-between gap-3"><h2 className="font-portal-heading text-lg font-bold text-slate-900">{s.title}</h2><PortalStatusPill label={stepLabel(def, view)} tone={TONE[view]} /></div>
+            <div className="mt-3">{view === 'locked' ? <p className="text-sm text-slate-500">Locked until: {def.dependsOn.filter((d) => statuses[d] !== 'approved').map((d) => stepDef(d)?.title).join(', ')}.</p> : stepBody(s)}</div>
+          </section>
+        );
+      })}
+    </div>
+  );
+
+  const ic = 'h-4 w-4';
+  const tabs: OrgTab[] = [
+    { id: 'onboarding', label: 'Onboarding', icon: <ListChecks aria-hidden="true" className={ic} /> },
+    { id: 'agreement', label: 'Agreement & Setup', icon: <FileSignature aria-hidden="true" className={ic} /> },
+    { id: 'invoices', label: 'Invoices', icon: <FileText aria-hidden="true" className={ic} />, href: `/hq-x7k4/organizations/${org.id}?tab=invoices` },
+    { id: 'orders', label: 'Orders', icon: <ClipboardList aria-hidden="true" className={ic} />, href: `/hq-x7k4/organizations/${org.id}?tab=orders` },
+  ];
+
+  return (
+    <div className="space-y-5">
+      <Flash sp={searchParams} stepUpNext={path} />
+      <Reveal>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500"><Link href="/hq-x7k4/fulfillment" className="hover:text-slate-900">Fulfillment</Link><ChevronRight aria-hidden="true" className="h-3.5 w-3.5" /><span className="text-slate-700">{org.name}</span></nav>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-bold ${tone(org.name)}`}>{initials(org.name)}</span>
+            <div className="min-w-0">
+              <h1 className="font-portal-heading text-[30px] font-extrabold leading-tight tracking-tight text-slate-900">{org.name}</h1>
+              <p className="text-sm text-slate-500">{org.code} · Terms: <span className="capitalize">{org.payment_terms}</span></p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ${live ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700'}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${live ? 'bg-emerald-500' : 'bg-sky-500'}`} />{live ? 'Live' : 'In setup'}</span>
+            <Link href={`/hq-x7k4/organizations/${org.id}`} className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow">Open organization</Link>
+          </div>
+        </div>
+      </Reveal>
+      <Reveal delay={0.08}><OrgDetailTabs tabs={tabs} panels={{ onboarding, agreement }} initial="onboarding" /></Reveal>
+    </div>
   );
 }

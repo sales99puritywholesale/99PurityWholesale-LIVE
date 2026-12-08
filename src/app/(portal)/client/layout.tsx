@@ -3,7 +3,8 @@ import { requireUser } from '@/lib/portal/auth';
 import { CLIENT_NAV } from '@/lib/portal/nav';
 import { isDemoMode } from '@/lib/portal/demo/config';
 import { myApplicationGet } from '@/lib/portal/applications/server';
-import { PortalShell } from '@/components/portal/portal-shell';
+import { ClientShell } from '@/components/portal/client/client-shell';
+import { cartGet, getMyOrganizations } from '@/lib/portal/commerce/server';
 import { ApplicationGate } from '@/components/portal/application-gate';
 
 /**
@@ -16,9 +17,12 @@ export default async function ClientLayout({ children }: { children: ReactNode }
   let gate: Awaited<ReturnType<typeof myApplicationGet>> | null = null;
   if (!isDemoMode()) gate = await myApplicationGet();
   const needsApplication = gate?.ok === true && !gate.data.is_member && !gate.data.is_staff;
+  const org = needsApplication ? undefined : (await getMyOrganizations())[0];
+  const cart = org ? await cartGet(org.id) : null;
+  const units = cart?.ok ? cart.data.lines.reduce((n, l) => n + l.quantity, 0) : null;
   return (
-    <PortalShell area="client" items={needsApplication ? [] : CLIENT_NAV} email={user.email}>
+    <ClientShell cart={units} items={needsApplication ? [] : CLIENT_NAV} email={user.email} name={org?.name} role={org ? (org.role === 'owner' ? 'Owner' : 'Member') : undefined}>
       {needsApplication && gate?.ok ? <ApplicationGate application={gate.data.application} /> : children}
-    </PortalShell>
+    </ClientShell>
   );
 }

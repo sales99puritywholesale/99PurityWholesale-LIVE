@@ -13,3 +13,5 @@ export const createEndpointSchema = z
 export const endpointIdSchema = z.object({ organizationId: uuid, id: uuid }).strict();
 export const endpointActiveSchema = z.object({ organizationId: uuid, id: uuid, active: z.boolean() }).strict();
 export const adminRevokeKeySchema = z.object({ id: uuid }).strict();
+
+export const adminWebhookActiveSchema = z.object({ id: uuid, active: z.enum(['true', 'false']) }).strict();

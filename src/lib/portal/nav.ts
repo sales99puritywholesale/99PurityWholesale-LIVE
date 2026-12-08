@@ -1,28 +1,27 @@
 import { portalCopy, type AdminModuleKey, type ClientModuleKey } from './copy';
 
-export type PortalNavItem = { key: string; label: string; href: string };
+export type PortalNavItem = { key: string; label: string; href: string; group?: string };
 
 const c = portalCopy.client.modules;
 const a = portalCopy.admin.modules;
 
 /**
- * Customer navigation. Order and labels reproduce the observed US Wholesale Peptides sidebar (flat text list, no icons).
- * Slugs follow docs/ARCHITECTURE.md section 5 (/client/purchases for invoices, /client/stock for inventory).
+ * Customer navigation, in three groups (the dashboard stands above them). Slugs follow docs/ARCHITECTURE.md section 5 (/client/purchases for invoices, /client/stock for inventory).
  * Hiding a link is cosmetic; every page re-checks access on the server.
  */
 export const CLIENT_NAV: readonly (PortalNavItem & { key: 'overview' | ClientModuleKey })[] = [
-  { key: 'overview', label: portalCopy.client.overview.title, href: '/client' },
-  { key: 'shop', label: c.shop.title, href: '/client/shop' },
-  { key: 'orders', label: c.orders.title, href: '/client/orders' },
-  { key: 'invoices', label: c.invoices.title, href: '/client/purchases' },
-  { key: 'billing', label: c.billing.title, href: '/client/billing' },
-  { key: 'account', label: c.account.title, href: '/client/account' },
-  { key: 'certificates', label: c.certificates.title, href: '/client/certificates' },
-  { key: 'inventory', label: c.inventory.title, href: '/client/stock' },
-  { key: 'commissions', label: c.commissions.title, href: '/client/commissions' },
-  { key: 'fulfillment', label: c.fulfillment.title, href: '/client/fulfillment/setup' },
-  { key: 'apiKeys', label: c.apiKeys.title, href: '/client/api-keys' },
-  { key: 'apiDocs', label: c.apiDocs.title, href: '/client/docs' },
+  { key: 'overview', label: 'Dashboard', href: '/client' },
+  { key: 'shop', label: 'Shop Products', href: '/client/shop', group: 'Main' },
+  { key: 'orders', label: c.orders.title, href: '/client/orders', group: 'Main' },
+  { key: 'invoices', label: 'Invoices & Payments', href: '/client/purchases', group: 'Main' },
+  { key: 'inventory', label: c.inventory.title, href: '/client/stock', group: 'Main' },
+  { key: 'account', label: 'My Organization', href: '/client/account', group: 'Organization' },
+  { key: 'team', label: c.team.title, href: '/client/team', group: 'Organization' },
+  { key: 'commissions', label: 'Commissions & Referrals', href: '/client/commissions', group: 'Organization' },
+  { key: 'certificates', label: c.certificates.title, href: '/client/certificates', group: 'Tools' },
+  { key: 'fulfillment', label: c.fulfillment.title, href: '/client/fulfillment/setup', group: 'Tools' },
+  { key: 'apiKeys', label: c.apiKeys.title, href: '/client/api-keys', group: 'Tools' },
+  { key: 'apiDocs', label: c.apiDocs.title, href: '/client/docs', group: 'Tools' },
 ] as const;
 
 /**

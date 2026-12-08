@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyCommissionPayout, notifyReferralEnrolled, notifyCertificatePublished, notifyCertificateWithdrawn } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { parseDollarsToCents } from '@/lib/portal/billing/schemas';
@@ -36,6 +37,7 @@ export async function publishCertificateAction(f: FormData): Promise<void> {
   if (!p.success) return bad(CERTS, params);
   if (!(file instanceof File) || file.size < 1) return go(CERTS, { ok: false, code: 'document_invalid' }, params);
   const r = await adminCertificatePublish({ organizationId: p.data.organizationId, file, title: p.data.title, issuedOn: p.data.issuedOn, lotId: p.data.lotId, orderId: p.data.orderId });
+  if (r.ok) await notifyCertificatePublished(p.data.organizationId, p.data.title);
   return go(CERTS, r.ok ? { ok: true } : r, params);
 }
 
@@ -44,7 +46,9 @@ export async function withdrawCertificateAction(f: FormData): Promise<void> {
   await requireStaffCapability(CERTS, 'inventory.adjust');
   const p = certificateWithdrawSchema.safeParse({ id: str(f, 'id'), reason: str(f, 'reason') });
   if (!p.success) return bad(CERTS, params);
-  return go(CERTS, await adminCertificateWithdraw(p.data.id, p.data.reason), params);
+  const r = await adminCertificateWithdraw(p.data.id, p.data.reason);
+  if (r.ok) await notifyCertificateWithdrawn(p.data.id);
+  return go(CERTS, r, params);
 }
 
 /** Opens a staff member's own short-lived (5 minute) download link. The file is looked up through the RPC first, so only a registered certificate can be opened. */
@@ -79,7 +83,9 @@ export async function enrollReferrerAction(f: FormData): Promise<void> {
   await requireStaffCapability(COMMISSIONS, 'financial.write');
   const p = enrollSchema.safeParse({ organizationId: str(f, 'organizationId'), planId: str(f, 'planId') });
   if (!p.success) return bad(COMMISSIONS);
-  return go(COMMISSIONS, await adminReferralEnroll(p.data.organizationId, p.data.planId));
+  const r = await adminReferralEnroll(p.data.organizationId, p.data.planId);
+  if (r.ok) await notifyReferralEnrolled(p.data.organizationId);
+  return go(COMMISSIONS, r);
 }
 
 export async function linkReferralAction(f: FormData): Promise<void> {
@@ -108,7 +114,9 @@ export async function payoutAction(f: FormData): Promise<void> {
     organizationId: str(f, 'organizationId'), amountCents: cents ?? 0, method: str(f, 'method'), ...opt(f, 'reference'), paidOn: str(f, 'paidOn'), idempotencyKey: str(f, 'idempotencyKey'),
   });
   if (!p.success) return bad(COMMISSIONS);
-  return go(COMMISSIONS, await adminCommissionPayout(p.data));
+  const r = await adminCommissionPayout(p.data);
+  if (r.ok && !r.data.replayed) await notifyCommissionPayout(p.data.organizationId, p.data.amountCents);
+  return go(COMMISSIONS, r);
 }
 
 /** A signed adjustment: "-25.00" takes commission away (a correction after an error), "25.00" adds it. The reason is stored on the ledger entry. */

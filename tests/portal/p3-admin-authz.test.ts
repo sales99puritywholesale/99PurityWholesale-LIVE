@@ -12,6 +12,9 @@ const h = vi.hoisted(() => ({
   ctx: null as unknown,
   rpc: {
     adminVariantSetPrice: vi.fn(async () => ({ ok: true, data: {} })),
+    adminProductCreate: vi.fn(async () => ({ ok: true, data: {} })),
+    adminVariantAdd: vi.fn(async () => ({ ok: true, data: {} })),
+    notifyCatalogUpdated: vi.fn(async () => undefined),
     adminProductSetStatus: vi.fn(async () => ({ ok: true, data: {} })),
     adminOrgCreate: vi.fn(async () => ({ ok: true, data: {} })),
     adminOrgMemberAdd: vi.fn(async () => ({ ok: true, data: {} })),
@@ -46,6 +49,8 @@ vi.mock('@/components/portal/commerce-ui', () => ({
 }));
 vi.mock('@/lib/portal/staff-access', () => ({ getStaffAccessContext: async () => h.ctx }));
 vi.mock('@/lib/portal/commerce/server', async (orig) => ({ ...(await orig<object>()), ...h.rpc }));
+vi.mock('@/lib/portal/notify', () => ({ notifyCatalogUpdated: h.rpc.notifyCatalogUpdated, notifyMemberAdded: vi.fn(), notifyOrderStatus: vi.fn() }));
+vi.mock('@/lib/portal/commerce/catalog-admin', () => ({ adminProductCreate: h.rpc.adminProductCreate, adminVariantAdd: h.rpc.adminVariantAdd }));
 
 const ID = '3f0c1e0a-6b1d-4b8e-9f3a-2d5c7a9e1b11';
 const ID2 = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d';
@@ -69,6 +74,12 @@ const SCENARIOS: Record<string, { user: boolean; ctx: StaffAccessContext }> = {
 const ACTIONS: { name: string; cap: 'org.manage' | 'members.manage' | 'fulfillment.process'; allowed: string[]; form: Record<string, string>; rpc: keyof typeof h.rpc }[] = [
   { name: 'setVariantPriceAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { variantId: ID, base: '10.00', floor: '' }, rpc: 'adminVariantSetPrice' },
   { name: 'setProductStatusAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { productId: ID, status: 'archived' }, rpc: 'adminProductSetStatus' },
+  { name: 'createProductAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { name: 'New Item', category: 'research', spec: '10mg', sku: 'NEW-10MG', base: '', floor: '' }, rpc: 'adminProductCreate' },
+  { name: 'addVariantAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { productId: ID, spec: '20mg', sku: 'NEW-20MG', base: '5', floor: '' }, rpc: 'adminVariantAdd' },
+  { name: 'bulkPriceAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { items: JSON.stringify([{ variantId: ID, base: '10', floor: '' }]) }, rpc: 'adminVariantSetPrice' },
+  { name: 'bulkProductStatusAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { ids: JSON.stringify([ID]), status: 'archived' }, rpc: 'adminProductSetStatus' },
+  { name: 'bulkOrgProductAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { organizationId: ID, ids: JSON.stringify([ID2]), mode: 'assign' }, rpc: 'adminOrgProductSet' },
+  { name: 'emailCatalogAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { organizationId: ID }, rpc: 'notifyCatalogUpdated' },
   { name: 'createOrgAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { name: 'Lab', code: 'LAB-001' }, rpc: 'adminOrgCreate' },
   { name: 'addMemberAction', cap: 'members.manage', allowed: ['admin (everything)'], form: { organizationId: ID, email: 'a@example.test', role: 'member' }, rpc: 'adminOrgMemberAdd' },
   { name: 'setMarkupRuleAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { organizationId: ID, kind: 'organization', productId: '', type: 'percent', value: '10', active: 'on' }, rpc: 'adminMarkupRuleSet' },
@@ -125,7 +136,7 @@ describe('admin pages and layout: static coverage (no page relies on middleware 
   const pages = walk(adminDir).filter((f) => /page\.tsx$/.test(f));
   it('finds the expected set of admin pages', () => {
     expect(pages.map((p) => relative(adminDir, p).replace(/\\/g, '/')).sort()).toEqual([
-      'applications/page.tsx', 'audit/page.tsx', 'commissions/page.tsx', 'customers/page.tsx', 'fulfillment/[orgId]/page.tsx', 'fulfillment/gates/page.tsx', 'fulfillment/orders/[id]/page.tsx', 'fulfillment/orders/page.tsx', 'fulfillment/page.tsx', 'integrations/page.tsx', 'inventory/certificates/page.tsx', 'inventory/page.tsx', 'inventory/receipts/[id]/page.tsx', 'invoices/[id]/page.tsx', 'invoices/page.tsx', 'invoices/payments/page.tsx', 'notifications/page.tsx', 'orders/[id]/page.tsx', 'orders/page.tsx',
+      'applications/[id]/page.tsx', 'applications/page.tsx', 'audit/page.tsx', 'commissions/page.tsx', 'customers/page.tsx', 'fulfillment/[orgId]/page.tsx', 'fulfillment/gates/page.tsx', 'fulfillment/orders/[id]/page.tsx', 'fulfillment/orders/page.tsx', 'fulfillment/page.tsx', 'integrations/page.tsx', 'inventory/certificates/page.tsx', 'inventory/page.tsx', 'inventory/receipts/[id]/page.tsx', 'invoices/[id]/page.tsx', 'invoices/page.tsx', 'invoices/payments/page.tsx', 'notifications/page.tsx', 'orders/[id]/page.tsx', 'orders/page.tsx',
       'organizations/[id]/page.tsx', 'organizations/page.tsx', 'page.tsx', 'pricing/[orgId]/page.tsx', 'pricing/page.tsx', 'products/page.tsx', 'reports/page.tsx', 'settings/page.tsx', 'staff/page.tsx',
     ]);
   });

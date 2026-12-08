@@ -1,9 +1,10 @@
 'use server';
 
+import { notifyApiKeyRevoked, notifyWebhookSwitched } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
-import { adminRevokeKeySchema } from '@/lib/portal/integrations/schemas';
-import { adminApiKeyRevoke, adminWorkerTokenCreate, newWorkerToken } from '@/lib/portal/integrations/server';
+import { adminRevokeKeySchema, adminWebhookActiveSchema } from '@/lib/portal/integrations/schemas';
+import { adminApiKeyRevoke, adminWebhookSetActive, adminWorkerTokenCreate, newWorkerToken } from '@/lib/portal/integrations/server';
 import { messageFor } from '@/lib/portal/commerce/messages';
 import { back } from '@/components/portal/commerce-ui';
 import type { SecretState } from '@/components/portal/one-time-secret';
@@ -16,6 +17,7 @@ export async function adminRevokeKeyAction(f: FormData): Promise<void> {
   const p = adminRevokeKeySchema.safeParse({ id: String(f.get('id') ?? '').trim() });
   if (!p.success) redirect(back(PATH, {}, { ok: false, code: 'invalid_response' }));
   const r = await adminApiKeyRevoke(p.data.id);
+  if (r.ok) await notifyApiKeyRevoked(p.data.id);
   redirect(back(PATH, {}, r.ok ? { ok: true } : r));
 }
 
@@ -26,4 +28,14 @@ export async function createWorkerTokenAction(_prev: SecretState): Promise<Secre
   return r.ok
     ? { status: 'created', secret: token, note: 'Set this value as INTEGRATION_WORKER_TOKEN in the deployment environment (next to CRON_SECRET). It is shown only once; creating a new token revokes the previous one.' }
     : { status: 'error', message: messageFor(r.code) };
+}
+
+export async function adminWebhookActiveAction(f: FormData): Promise<void> {
+  await requireStaffCapability(PATH, 'org.manage');
+  const p = adminWebhookActiveSchema.safeParse({ id: String(f.get('id') ?? '').trim(), active: String(f.get('active') ?? '') });
+  if (!p.success) redirect(back(PATH, {}, { ok: false, code: 'invalid_response' }));
+  const active = p.data.active === 'true';
+  const r = await adminWebhookSetActive(p.data.id, active);
+  if (r.ok && r.data.code === 'updated') await notifyWebhookSwitched(p.data.id, active);
+  redirect(back(PATH, {}, r.ok ? { ok: true } : r));
 }

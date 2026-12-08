@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ChevronRight, PlusCircle } from 'lucide-react';
+import { randomUUID } from 'node:crypto';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { getStaffAccessContext } from '@/lib/portal/staff-access';
 import { evaluateCapability } from '@/lib/portal/permissions/evaluate';
-import { adminPaymentsList, billingMessageFor } from '@/lib/portal/billing/server';
-import { formatCents, PAYMENT_STATUSES, PAYMENT_STATUS_LABELS, isPaymentStatus } from '@/lib/portal/billing/invoices';
-import { PortalPageHeader } from '@/components/portal/portal-page-header';
-import { PortalCard } from '@/components/portal/portal-card';
-import { PortalEmptyState } from '@/components/portal/portal-empty-state';
-import { Field, Flash, INPUT, one, type Sp } from '@/components/portal/commerce-ui';
-import { PaymentStatusPill, dateOnly, methodLabel } from '@/components/portal/billing-ui';
-import { confirmPaymentAction, rejectPaymentAction } from '../../billing-actions';
+import { adminInvoicesList, adminPaymentsList, billingMessageFor } from '@/lib/portal/billing/server';
+import { formatCents, isPaymentStatus, PAYMENT_METHOD_LABELS, PAYMENT_METHODS, PAYMENT_STATUSES } from '@/lib/portal/billing/invoices';
+import { Flash, one, type Sp } from '@/components/portal/commerce-ui';
+import { Reveal } from '@/components/portal/admin/motion';
+import { DateField } from '@/components/portal/admin/date-range';
+import { DialogButton } from '@/components/portal/admin/dialog-button';
+import { recordPaymentAction } from '../../billing-actions';
+import { ReconciliationBoard } from '@/components/portal/admin/reconciliation-board';
+import { Select } from '@/components/portal/ui/select';
 
 export const metadata: Metadata = { title: 'Payment reconciliation' };
 
@@ -18,78 +21,57 @@ export const metadata: Metadata = { title: 'Payment reconciliation' };
 export default async function Page({ searchParams }: { searchParams: Sp }) {
   await requireStaffCapability('/hq-x7k4/invoices/payments', 'payments.reconcile');
   const raw = one(searchParams.status);
-  const status = isPaymentStatus(raw) ? raw : raw === 'all' ? null : 'reported';
-  const res = await adminPaymentsList(status);
-  const rows = res.ok ? res.data.payments : [];
+  // one request per status: a single "all" list returns the oldest rows first and could push waiting payments off the end
+  const results = await Promise.all(PAYMENT_STATUSES.map((s) => adminPaymentsList(s)));
+  const rows = results.flatMap((r) => (r.ok ? r.data.payments : []));
+  const failed = results.find((r) => !r.ok);
   const ctx = await getStaffAccessContext();
   const canConfirm = evaluateCapability(ctx, 'payments.confirm').allowed;
+  const invoices = canConfirm ? await adminInvoicesList(null) : null;
+  const unpaid = invoices?.ok ? invoices.data.invoices.filter((i) => i.status === 'open' || i.status === 'partially_paid') : [];
   const today = new Date().toISOString().slice(0, 10);
+  const input = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-100';
+  const lab = 'mb-1 block text-xs font-semibold text-slate-600';
+  const primary = 'rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(6,182,212,0.30)] transition-all hover:-translate-y-0.5';
+  // a new key after every recorded payment closes the dialog and gives the next entry its own identity
+  const formKey = randomUUID();
   return (
-    <>
-      <PortalPageHeader area="admin" title="Payment reconciliation" description="Match reported payments against bank and Zelle statements." crumbs={[{ label: 'Invoices & Payments', href: '/hq-x7k4/invoices' }]} />
+    <div className="space-y-5">
       <Flash sp={searchParams} stepUpNext="/hq-x7k4/invoices/payments" />
-      <nav className="mb-5 flex flex-wrap gap-2" aria-label="Filter by status">
-        {PAYMENT_STATUSES.map((s) => (
-          <Link key={s} href={`/hq-x7k4/invoices/payments?status=${s}`} className={status === s ? 'portal-btn' : 'portal-btn-quiet'}>{PAYMENT_STATUS_LABELS[s]}</Link>
-        ))}
-        <Link href="/hq-x7k4/invoices/payments?status=all" className={status === null ? 'portal-btn' : 'portal-btn-quiet'}>All</Link>
-      </nav>
-      {!res.ok && <p role="alert" className="mb-4 text-sm text-portal-danger">{billingMessageFor(res.code)}</p>}
-      {rows.length === 0 ? (
-        <PortalEmptyState title="Nothing here" description={status === 'reported' ? 'No payments are waiting for confirmation.' : 'No payments match this filter.'} />
-      ) : (
-        <div className="space-y-4">
-          {rows.map((p) => {
-            const remaining = p.invoice_total_cents - p.invoice_paid_cents;
-            return (
-              <PortalCard key={p.payment_id} title={`${p.organization_name} (${p.organization_code})`} actions={<PaymentStatusPill status={p.status} />}>
-                <p className="text-sm text-portal-text">
-                  <span className="font-semibold">{formatCents(p.claimed_cents)}</span> by {methodLabel(p.method)}, reported {dateOnly(p.created_at)}
-                  {p.sent_on ? `, sent ${p.sent_on}` : ''}{p.reference ? `, reference ${p.reference}` : ''}
-                </p>
-                <p className="mt-1 text-xs text-portal-muted">
-                  Invoice <Link className="portal-id" href={`/hq-x7k4/invoices/${p.invoice_id}`}>{p.invoice_number}</Link>: total {formatCents(p.invoice_total_cents)}, paid {formatCents(p.invoice_paid_cents)}, remaining {formatCents(p.invoice_status === 'void' ? 0 : remaining)}
-                  {p.note ? `. Customer note: ${p.note}` : ''}
-                </p>
-                {p.status === 'confirmed' && p.confirmed_cents !== null && <p className="mt-1 text-xs text-portal-muted">Confirmed amount {formatCents(p.confirmed_cents)}.</p>}
-                {p.status === 'reported' && (
-                  <div className="mt-4 grid gap-4 border-t border-portal-border pt-4 lg:grid-cols-2">
-                    {canConfirm ? (
-                      <form action={confirmPaymentAction} className="space-y-3">
-                        <input type="hidden" name="paymentId" value={p.payment_id} />
-                        <input type="hidden" name="from" value="queue" />
-                        <p className="text-xs font-semibold text-portal-text">Confirm (needs a fresh authenticator code)</p>
-                        <div className="grid grid-cols-2 gap-3">
-                          <Field label="Amount received (USD)"><input name="amount" required inputMode="decimal" defaultValue={(Math.min(p.claimed_cents, Math.max(remaining, 0)) / 100).toFixed(2)} className={INPUT} /></Field>
-                          <Field label="Date received"><input name="receivedOn" type="date" required defaultValue={today} className={INPUT} /></Field>
-                        </div>
-                        <Field label="Bank reference (optional)"><input name="bankReference" maxLength={120} className={INPUT} /></Field>
-                        <Field label="Note (optional)"><input name="note" maxLength={300} className={INPUT} /></Field>
-                        <button type="submit" className="portal-btn">Confirm payment</button>
-                      </form>
-                    ) : (
-                      <p className="text-sm text-portal-muted">Your role can review but not confirm payments.</p>
-                    )}
-                    <form action={rejectPaymentAction} className="space-y-3">
-                      <input type="hidden" name="paymentId" value={p.payment_id} />
-                      <input type="hidden" name="from" value="queue" />
-                      <p className="text-xs font-semibold text-portal-text">Reject or mark duplicate</p>
-                      <Field label="Outcome">
-                        <select name="outcome" className={INPUT} defaultValue="rejected">
-                          <option value="rejected">Rejected (funds not received)</option>
-                          <option value="duplicate">Duplicate report</option>
-                        </select>
-                      </Field>
-                      <Field label="Reason (required, kept in the history)"><input name="note" required maxLength={300} className={INPUT} /></Field>
-                      <button type="submit" className="portal-btn-quiet">Reject</button>
-                    </form>
-                  </div>
-                )}
-              </PortalCard>
-            );
-          })}
+      <Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500"><Link href="/hq-x7k4/invoices" className="hover:text-slate-900">Invoices & Payments</Link><ChevronRight aria-hidden="true" className="h-3.5 w-3.5" /><span className="text-slate-700">Payment reconciliation</span></nav>
+        <h1 className="mt-3 font-portal-heading text-[34px] font-extrabold leading-tight tracking-tight text-slate-900">Payment reconciliation</h1>
+        <p className="text-[15px] text-slate-500">Match reported payments against bank and Zelle statements.</p>
+          </div>
+          {canConfirm && unpaid.length > 0 && (
+            <DialogButton key={unpaid.reduce((n, i) => n + i.paid_cents, unpaid.length)} label="Record external payment" icon={<PlusCircle aria-hidden="true" className="h-4 w-4" />} title="Record external payment" description="For money you received that the customer did not report. It is saved as confirmed and cannot be edited or deleted." className={primary}>
+              <form action={recordPaymentAction} className="space-y-3">
+                <input type="hidden" name="from" value="queue" /><input type="hidden" name="idempotencyKey" value={formKey} />
+                <label className="block"><span className={lab}>Invoice</span><Select name="invoiceId" required defaultValue="" className={input}><option value="" disabled>Choose an unpaid invoice</option>{unpaid.map((i) => <option key={i.invoice_id} value={i.invoice_id}>{i.invoice_number} · {i.organization_name} · {formatCents(i.total_cents - i.paid_cents)} owed{i.pending_payments > 0 ? ' · has a payment to review' : ''}</option>)}</Select></label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label><span className={lab}>Amount received (USD)</span><input name="amount" required inputMode="decimal" className={input} /></label>
+                  <div><span className={lab}>Date received</span><DateField name="receivedOn" label="Date received" defaultValue={today} max={today} /></div>
+                </div>
+                <label className="block"><span className={lab}>Method</span><Select name="method" required defaultValue="" className={input}><option value="" disabled>Choose a method</option>{PAYMENT_METHODS.map((m) => <option key={m} value={m}>{PAYMENT_METHOD_LABELS[m]}</option>)}</Select></label>
+                <label className="block"><span className={lab}>Bank reference (optional)</span><input name="bankReference" maxLength={120} className={input} /></label>
+                <label className="block"><span className={lab}>Note (required)</span><input name="note" required maxLength={300} className={input} /></label>
+                <label className="flex items-start gap-2 text-xs text-slate-600"><input type="checkbox" name="confirmed" value="yes" required className="mt-0.5" />I checked that this money was received and was not already reported. I understand this entry is permanent.</label>
+                <button type="submit" className={`w-full ${primary}`}>Save payment</button>
+              </form>
+            </DialogButton>
+          )}
         </div>
-      )}
-    </>
+      </Reveal>
+      {failed && !failed.ok && <p role="alert" className="text-sm text-rose-600">{billingMessageFor(failed.code)}</p>}
+      <ReconciliationBoard
+        rows={rows}
+        initial={isPaymentStatus(raw) ? raw : raw === 'all' ? 'all' : 'reported'}
+        canConfirm={canConfirm}
+        today={today}
+        capped={results.some((r) => r.ok && r.data.payments.length >= 200)}
+      />
+    </div>
   );
 }

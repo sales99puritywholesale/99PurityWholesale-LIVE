@@ -6,16 +6,16 @@ import { ADMIN_NAV, CLIENT_NAV, isNavActive } from '@/lib/portal/nav';
 const routeFile = (href: string) => join(process.cwd(), 'src', 'app', '(portal)', ...href.split('/').filter(Boolean), 'page.tsx');
 
 describe('customer navigation', () => {
-  it('has the observed 12 items in the observed order', () => {
+  it('has the 13 items in their three groups, in order', () => {
     expect(CLIENT_NAV.map((i) => i.label)).toEqual([
-      'Overview', 'Shop', 'Orders', 'Invoices & Payments', 'Billing', 'Account',
-      'Certificates', 'Inventory', 'Commissions', 'Fulfillment Setup', 'API Keys', 'API Docs',
+      'Dashboard', 'Shop Products', 'Orders', 'Invoices & Payments', 'Inventory',
+      'My Organization', 'Team Members', 'Commissions & Referrals', 'Certificates', 'Fulfillment Setup', 'API Keys', 'API Docs',
     ]);
   });
   it('uses the documented slugs and unique keys/hrefs', () => {
     expect(CLIENT_NAV.map((i) => i.href)).toEqual([
-      '/client', '/client/shop', '/client/orders', '/client/purchases', '/client/billing', '/client/account',
-      '/client/certificates', '/client/stock', '/client/commissions', '/client/fulfillment/setup', '/client/api-keys', '/client/docs',
+      '/client', '/client/shop', '/client/orders', '/client/purchases', '/client/stock',
+      '/client/account', '/client/team', '/client/commissions', '/client/certificates', '/client/fulfillment/setup', '/client/api-keys', '/client/docs',
     ]);
     expect(new Set(CLIENT_NAV.map((i) => i.key)).size).toBe(12);
     expect(new Set(CLIENT_NAV.map((i) => i.href)).size).toBe(12);

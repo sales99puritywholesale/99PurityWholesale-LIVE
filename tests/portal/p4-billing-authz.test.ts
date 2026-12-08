@@ -12,12 +12,15 @@ const h = vi.hoisted(() => ({
   ctx: null as unknown,
   rpc: {
     adminPaymentConfirm: vi.fn(async () => ({ ok: true, data: {} })),
+    emailInvoiceReminder: vi.fn(async () => 'sent'),
+    adminPaymentRecord: vi.fn(async () => ({ ok: true, data: {} })),
     adminPaymentReject: vi.fn(async () => ({ ok: true, data: {} })),
     adminInvoiceVoid: vi.fn(async () => ({ ok: true, data: {} })),
     paymentReport: vi.fn(async (_i: unknown) => ({ ok: true, data: {} })),
   },
 }));
 
+vi.mock('@/lib/portal/billing/invoice-email', () => ({ emailInvoiceReminder: h.rpc.emailInvoiceReminder, emailNewInvoices: vi.fn() }));
 vi.mock('next/navigation', () => ({
   redirect: (to: string) => {
     throw new Error(`REDIRECT:${to}`);
@@ -64,6 +67,8 @@ const MONEY_ROLES = ['finance', 'admin'];
 
 const ACTIONS: { name: string; allowed: string[]; form: Record<string, string>; rpc: keyof typeof h.rpc }[] = [
   { name: 'confirmPaymentAction', allowed: MONEY_ROLES, form: { paymentId: ID, amount: '10.00', receivedOn: '2026-11-10', from: 'queue' }, rpc: 'adminPaymentConfirm' },
+  { name: 'recordPaymentAction', allowed: MONEY_ROLES, form: { invoiceId: ID, amount: '10.00', method: 'wire', receivedOn: '2026-11-10', note: 'seen on statement', idempotencyKey: ID, confirmed: 'yes', from: 'invoice' }, rpc: 'adminPaymentRecord' },
+  { name: 'sendInvoiceReminderAction', allowed: MONEY_ROLES, form: { invoiceId: ID, from: 'invoice' }, rpc: 'emailInvoiceReminder' },
   { name: 'rejectPaymentAction', allowed: MONEY_ROLES, form: { paymentId: ID, outcome: 'rejected', note: 'not received', from: 'queue' }, rpc: 'adminPaymentReject' },
   { name: 'voidInvoiceAction', allowed: MONEY_ROLES, form: { invoiceId: ID, reason: 'duplicate order', from: 'invoice' }, rpc: 'adminInvoiceVoid' },
 ];
@@ -121,6 +126,9 @@ describe('P4 staff actions: the staff context and capability are checked BEFORE 
       [a.rejectPaymentAction, { paymentId: ID, outcome: 'rejected', note: '' }],
       [a.rejectPaymentAction, { paymentId: ID, outcome: 'confirmed', note: 'x' }],
       [a.voidInvoiceAction, { invoiceId: ID, reason: '' }],
+      [a.recordPaymentAction, { invoiceId: ID, amount: '10', method: 'wire', receivedOn: '2026-11-10', note: '', idempotencyKey: ID, confirmed: 'yes' }],
+      [a.recordPaymentAction, { invoiceId: ID, amount: '10', method: 'cash', receivedOn: '2026-11-10', note: 'x', idempotencyKey: ID, confirmed: 'yes' }],
+      [a.recordPaymentAction, { invoiceId: ID, amount: '10', method: 'wire', receivedOn: '2026-11-10', note: 'x', idempotencyKey: ID }],
     ];
     for (const [fn, form] of bad) {
       await expect(fn(fd(form))).rejects.toThrow(/e=invalid_response/);

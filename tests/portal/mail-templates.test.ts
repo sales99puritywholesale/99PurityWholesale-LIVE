@@ -28,3 +28,13 @@ describe('application e-mails', () => {
   });
   it('esc handles quotes', () => { expect(esc(`"'<>&`)).toBe('&quot;&#39;&lt;&gt;&amp;'); });
 });
+
+describe('staff-edited wording', () => {
+  it('fills known placeholders, drops unknown ones and escapes the result', async () => {
+    const { editedNotice } = await import('@/lib/mail/templates');
+    const m = editedNotice({ subject: 'Invoice {{invoice_number}}{{nope}}', body: 'Hello\n\nFile: {{title}}' }, { invoice_number: 'INV-1\r\nBcc: x', title: '<b>x</b>' }, { label: 'Open', url: 'https://example.test/a' });
+    expect(m.subject).toBe('Invoice INV-1 Bcc: x');
+    expect(m.html).not.toContain('<b>x</b>');
+    expect(m.text).toContain('File: <b>x</b>');
+  });
+});

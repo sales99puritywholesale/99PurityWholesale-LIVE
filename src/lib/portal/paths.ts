@@ -7,7 +7,7 @@
 export const PORTAL_PREFIXES = ['/client', '/hq-x7k4', '/login', '/signup', '/auth'] as const;
 
 /** Paths reachable WITHOUT a session (sign-in page, create-account page and the auth callback). Everything else needs one. */
-export const PORTAL_PUBLIC_PATHS = ['/login', '/signup', '/auth/callback'] as const;
+export const PORTAL_PUBLIC_PATHS = ['/login', '/login/forgot', '/signup', '/auth/callback'] as const;
 
 /** MFA pages (authenticator setup and code challenge): reachable only with a session (an aal1 password session is enough: the page is where aal2 is reached). */
 export const PORTAL_MFA_PATHS = ['/login/mfa', '/login/mfa/setup'] as const;
@@ -27,3 +27,5 @@ export const isPortalPublicPath = (pathname: string) => (PORTAL_PUBLIC_PATHS as 
 export const PORTAL_HOME = '/client';
 export const PORTAL_LOGIN = '/login';
 export const PORTAL_SIGNUP = '/signup';
+/** Where the link in the password-reset e-mail ends up (needs the session that link creates). */
+export const PORTAL_RESET = '/login/reset';
