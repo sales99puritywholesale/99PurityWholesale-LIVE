@@ -66,7 +66,7 @@ export default function GlobalCTA({
               href={primaryCtaHref}
               className="flex items-center gap-3 px-10 py-5 bg-white text-black rounded-full font-bold text-sm md:text-base uppercase tracking-widest hover:bg-gray-100 transition-all shadow-2xl active:scale-95 group"
             >
-              {primaryCtaText || t('letsTalk')}
+              {primaryCtaText || t('footer.letsTalk')}
               <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
           </StaggerItem>
