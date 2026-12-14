@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, X, Command, ArrowRight, FlaskConical, Activity, TrendingUp, Box, Microscope, Sparkles, AlertCircle } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/routing';
-import productsData from '@/data/products.json';
+import { listedProducts } from '@/lib/catalog';
 import { useTranslations } from 'next-intl';
 import { getSearchEngine } from '@/lib/search';
 import { useNestedSmoothScroll } from '@/hooks/useNestedSmoothScroll';
@@ -23,7 +23,7 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
   const searchScrollRef = useNestedSmoothScroll<HTMLDivElement>({ enabled: isOpen });
 
   // Memoize search engine to avoid recreating on every render
-  const searchEngine = useMemo(() => getSearchEngine(productsData), []);
+  const searchEngine = useMemo(() => getSearchEngine(listedProducts), []);
 
   // Handle keyboard shortcut (Ctrl/Cmd + K)
   useEffect(() => {

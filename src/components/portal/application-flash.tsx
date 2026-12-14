@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { messageFor } from '@/lib/portal/commerce/messages';
 import { FlashToast } from './flash-toast';
 
-/** Shows the result of the application form (the layout cannot read the address bar on the server, so this reads it in the browser). Codes map to fixed copy only. */
+/** Shows the result of opening an account (the layout cannot read the address bar on the server, so this reads it in the browser). Codes map to fixed copy only. */
 export function ApplicationFlash() {
   const sp = useSearchParams();
   const e = sp?.get('e');

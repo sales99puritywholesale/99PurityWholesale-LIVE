@@ -2070,6 +2070,10 @@
       "vials": "viales",
       "moqLabel": "MOQ: {count} unidades mínimo por especificación"
     },
+    "LoginToBuy": {
+      "label": "Inicia sesión para comprar",
+      "contact": "Contáctenos para pedir"
+    },
     "AddToInquiry": {
       "add": "+ Añadir a la Consulta",
       "added": "✓ ¡Añadido!",

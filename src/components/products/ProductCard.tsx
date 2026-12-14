@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight, FlaskConical } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import AddToInquiryButton from '@/components/products/AddToInquiryButton';
+import LoginToBuyButton from '@/components/products/LoginToBuyButton';
 import { productImageSrc } from '@/components/products/product-images';
 
 interface ProductCardProps {
@@ -52,14 +52,7 @@ export default function ProductCard({ product, description, imageSrc, sizes = '(
       </Link>
 
       <div className="mt-auto flex flex-col gap-3 px-2.5 pb-2.5 pt-3 sm:px-3">
-        <AddToInquiryButton
-          productId={product.slug}
-          productName={product.name}
-          category={product.category}
-          spec={spec}
-          kitSize={kitSize}
-          categoryPage={`/products/${product.category}`}
-        />
+        <LoginToBuyButton slug={product.slug} />
         <div className="flex items-center justify-between border-t border-[#E6EAF1] pt-3 font-dm-mono text-[10px] uppercase tracking-[0.14em] text-[#0B0F14]/50">
           <span>{product.specs.length} Specs</span>
           <Link href={`/products/${product.slug}`} className="flex items-center gap-1.5 text-[#0B0F14] hover:text-[#0B6F7B]">

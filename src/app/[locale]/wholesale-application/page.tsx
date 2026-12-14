@@ -109,9 +109,9 @@ export default async function WholesaleApplicationPage({ params: { locale } }: {
         <div className="mx-auto max-w-3xl">
           {process.env.PORTAL_ENABLED === 'true' && (
             <div className="mb-6 rounded-2xl border border-[#E6EAF1] bg-[#F3F5FA] p-5 text-[14px] leading-relaxed text-[#0B0F14]/75">
-              <p className="font-medium text-[#0B0F14]">Prefer to apply online with your own login?</p>
+              <p className="font-medium text-[#0B0F14]">Want to order online right away?</p>
               <p className="mt-1">
-                Create an account, send your application from your dashboard and follow its progress.{' '}
+                Create an account and start ordering. No approval needed.{' '}
                 <a href="/signup" className="font-medium text-[#0B6F7B] underline">Create an account</a> or <a href="/login" className="font-medium text-[#0B6F7B] underline">sign in</a>.
               </p>
             </div>

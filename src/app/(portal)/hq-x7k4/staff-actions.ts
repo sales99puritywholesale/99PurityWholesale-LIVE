@@ -1,6 +1,8 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { notifyStaffAdded } from '@/lib/portal/notify';
+import { STAFF_ROLE_LABELS } from '@/lib/portal/admin-ops/model';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { enrolmentWindowSchema, staffAddSchema, staffLookupSchema, staffRoleSchema, staffStatusSchema } from '@/lib/portal/admin-ops/schemas';
 import { staffAddMember, staffAuthorizeWindow, staffGrantRole, staffLookup, staffRevokeRole, staffSetStatus } from '@/lib/portal/admin-ops/server';
@@ -30,7 +32,9 @@ export async function addStaffAction(f: FormData): Promise<void> {
   if (!u.email_confirmed) return go({ ok: false, code: 'target_not_eligible' });
   if (u.is_staff) return go({ ok: false, code: 'already_staff' });
   if (u.is_organization_member) return go({ ok: false, code: 'organization_member_conflict' });
-  return go(await staffAddMember(u.user_id, role.data));
+  const added = await staffAddMember(u.user_id, role.data);
+  if (added.ok) await notifyStaffAdded(lookup.data.email, STAFF_ROLE_LABELS[role.data] ?? role.data);
+  return go(added);
 }
 
 export async function grantRoleAction(f: FormData): Promise<void> {

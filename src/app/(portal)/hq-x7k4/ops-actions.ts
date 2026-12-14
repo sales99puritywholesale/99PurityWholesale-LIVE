@@ -1,6 +1,6 @@
 'use server';
 
-import { notifyMemberAdded, notifyMemberChanged, memberEmail } from '@/lib/portal/notify';
+import { notifyMemberAdded, notifyOrganizationStatus, notifyMemberChanged, memberEmail } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { parseDollarsToCents } from '@/lib/portal/billing/schemas';
@@ -32,7 +32,9 @@ export async function setOrgStatusAction(f: FormData): Promise<void> {
   await requireStaffCapability(path, 'org.manage');
   const p = orgStatusSchema.safeParse({ organizationId: org, status: str(f, 'status'), reason: str(f, 'reason') });
   if (!p.success) return bad(path);
-  return go(path, await adminOrgSetStatus(org, p.data.status, p.data.reason));
+  const r = await adminOrgSetStatus(org, p.data.status, p.data.reason);
+  if (r.ok && r.data.code !== 'no_change') await notifyOrganizationStatus(org, p.data.status === 'active');
+  return go(path, r);
 }
 
 export async function setOrgTermsAction(f: FormData): Promise<void> {

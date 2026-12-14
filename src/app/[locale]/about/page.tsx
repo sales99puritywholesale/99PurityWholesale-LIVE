@@ -57,7 +57,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
             </div>
             <div className="relative">
               <Parallax className="aspect-[4/5] rounded-[1.25rem] border border-[#E6EAF1] bg-white">
-                <Photo src="/product-images/glow-hair-skin-nail-blend.jpg" alt="Certified 99 Purity Peptide Vial Kit" sizes="(max-width: 1024px) 100vw, 40vw" />
+                <Photo src="/product-images/glow-70mg-research-vial-99-purity-peptides.webp" alt="Certified 99 Purity Peptide Vial Kit" sizes="(max-width: 1024px) 100vw, 40vw" />
               </Parallax>
             </div>
           </div>

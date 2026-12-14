@@ -116,7 +116,6 @@ export function StaffDirectory({ rows, roles, canManage, aside }: { rows: StaffR
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-60">
                           <DropdownMenuItem onSelect={() => setModal({ kind: 'roles', userId: s.user_id })}><UserCog aria-hidden="true" />Manage roles</DropdownMenuItem>
-                          {s.status === 'active' && <DropdownMenuItem onSelect={() => setModal({ kind: 'window', userId: s.user_id })}><KeyRound aria-hidden="true" />Open authenticator setup</DropdownMenuItem>}
                           <DropdownMenuSeparator />
                           <DropdownMenuItem destructive={s.status === 'active'} onSelect={() => setModal({ kind: 'status', userId: s.user_id })}>
                             {s.status === 'active' ? <ShieldOff aria-hidden="true" /> : <ShieldCheck aria-hidden="true" />}

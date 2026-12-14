@@ -107,11 +107,11 @@ export default function FloatingWhatsApp() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-[100] print:hidden" ref={phoneContainerRef}>
+    <div className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[100] print:hidden" ref={phoneContainerRef}>
       
       {/* --- ATTRACTIVE TOOLTIP --- */}
       <div 
-        className={`absolute bottom-[calc(100%+12px)] right-0 sm:right-2 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`hidden sm:block absolute bottom-[calc(100%+12px)] right-0 sm:right-2 transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           showTooltip && !isOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 translate-y-4 invisible'
         }`}
       >
@@ -205,7 +205,7 @@ export default function FloatingWhatsApp() {
       {/* --- TRIGGER BUTTON --- */}
       <button
         onClick={handleTriggerClick}
-        className={`group relative w-14 h-14 sm:w-20 sm:h-20 rounded-full flex items-center justify-center transition-all duration-700 shadow-[0_20px_80px_rgba(0,0,0,0.4)] border-2 ${
+        className={`group relative w-12 h-12 sm:w-20 sm:h-20 rounded-full flex items-center justify-center transition-all duration-700 shadow-[0_20px_80px_rgba(0,0,0,0.4)] border-2 ${
           isOpen ? 'bg-black text-white border-black rotate-180 scale-110' : 'bg-white text-black border-black/5 hover:scale-110 hover:border-black/30'
         }`}
         aria-label="Connect with Concierge"

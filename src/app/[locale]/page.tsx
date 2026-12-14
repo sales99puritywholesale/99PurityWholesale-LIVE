@@ -2,7 +2,7 @@ import React from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Plus, ArrowUpRight, Download } from 'lucide-react';
-import productsData from '@/data/products.json';
+import { listedProducts } from '@/lib/catalog';
 import FaqSchema from '@/components/seo/FaqSchema';
 import HomeHero from '@/components/home/HomeHero';
 import Parallax from '@/components/home/Parallax';
@@ -37,7 +37,7 @@ const BEST_SELLER_IMAGES: Record<string, string> = {
   'bpc-157': '/product-images/BPC-157 5mg-5.webp',
   'tb-500': '/product-images/TB-500  5mg-2.webp',
   ipamorelin: '/product-images/IPAMORELIN 5mg-2.webp',
-  'cjc-1295-ipam': '/product-images/CJC 1295 IPAMORELIN 5mg 5mg-2.webp',
+  'cjc-1295-ipam': '/product-images/cjc-1295-ipamorelin-5mg-5mg-research-vial-99-purity-peptides.webp',
   nad: '/product-images/nad-plus-500mg-1.webp',
   epithalon: '/product-images/EPITHALON 10mg.webp',
 };
@@ -260,7 +260,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </div>
             <div className="max-w-sm">
               <p className="mb-6 text-[13px] leading-relaxed text-[#0B0F14]/60">{t('BestSellers.subtitle')}</p>
-              <PillButton href="/products">{t('BestSellers.browseAll', { count: productsData.length })}</PillButton>
+              <PillButton href="/products">{t('BestSellers.browseAll', { count: listedProducts.length })}</PillButton>
             </div>
           </div>
 

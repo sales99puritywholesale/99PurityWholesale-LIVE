@@ -137,12 +137,12 @@ function getRelatedImages(slug: string, title: string): { images: string[], comp
     );
   } else if (normSlug.includes('private-label') || normSlug.includes('start-peptide') || normSlug.includes('launch') || normSlug.includes('business')) {
     compounds.push(
-      { name: 'Custom Peptide Kit', slug: 'klow-blend', img: '/product-images/klow-custom-peptide-kit.jpg', desc: 'Private label kit customization.' },
-      { name: 'Hair, Skin & Nail Blend', slug: 'glow-blend', img: '/product-images/glow-hair-skin-nail-blend.jpg', desc: 'GHK-Cu dynamic skin formulation.' },
+      { name: 'Custom Peptide Kit', slug: 'klow-blend', img: '/product-images/klow-80mg-research-vial-99-purity-peptides.webp', desc: 'Private label kit customization.' },
+      { name: 'Hair, Skin & Nail Blend', slug: 'glow-blend', img: '/product-images/glow-70mg-research-vial-99-purity-peptides.webp', desc: 'GHK-Cu dynamic skin formulation.' },
       { name: 'BPC-157 5mg', slug: 'bpc-157', img: '/product-images/BPC-157 5mg-5.webp', desc: 'High-demand clinic starter stock.' }
     );
     images.push(
-      '/product-images/glow-hair-skin-nail-blend.jpg',
+      '/product-images/glow-70mg-research-vial-99-purity-peptides.webp',
       '/product-images/mic-lipo-c-b12-10mg.webp',
       '/lab_quality_bg_1778896760027.png',
       '/product-images/SEMAGLUTIDE 5mg-2.webp'

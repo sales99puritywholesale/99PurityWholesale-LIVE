@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Zap, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
-import productsData from '@/data/products.json';
+import { listedProducts } from '@/lib/catalog';
 import ProductCard from '@/components/products/ProductCard';
 import ProductFaq from '@/components/products/ProductFaq';
 import ProductsCta from '@/components/products/ProductsCta';
@@ -134,7 +134,7 @@ export default async function CategoryPage({ params }: { params: { locale: strin
   
   if (!categoryKeys.includes(params.category)) notFound();
 
-  const products = productsData.filter(p => p.category === params.category);
+  const products = listedProducts.filter(p => p.category === params.category);
 
   // Fetch category FAQs and dynamic list expansion to at least 8 FAQs
   const categoryFaqs = (t.raw(`categories.${params.category}.faqs`) as {q: string, a: string}[]) || [];

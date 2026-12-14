@@ -23,7 +23,7 @@ export async function welcomeNewAccount(supabase: ReturnType<typeof createPortal
     const origin = siteOrigin();
     await Promise.all([
       sendMail(user.email, accountCreatedCustomer({ name, method }, `${origin}/client`), undefined, 'accounts'),
-      sendMail(teamRecipients(), accountCreatedTeam({ name, email: user.email, method }, `${origin}/hq-x7k4/applications`), user.email),
+      sendMail(teamRecipients(), accountCreatedTeam({ name, email: user.email, method }, `${origin}/hq-x7k4/organizations`), user.email),
     ]);
   } catch {
     console.error('[mail] account-created mails were not sent');

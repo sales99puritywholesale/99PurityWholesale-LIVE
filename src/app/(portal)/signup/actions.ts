@@ -18,7 +18,7 @@ function back(code: SignupErrorCode): never {
  * Self-service account creation (Supabase Auth sign-up). Server Action, so Next.js enforces same-origin.
  * - Input is validated with zod. A hidden honeypot field turns away the simplest bots (they are told it worked, so they learn nothing).
  * - Whether the address is already registered is never revealed: the visitor always sees "check your inbox".
- * - The account has NO access to anything until staff approve a wholesale application: a new user belongs to no organization, and every database function checks that.
+ * - No approval: after confirming the e-mail the person opens their own customer account on first sign-in (rpc_my_account_open).
  * - Volume limits come from Supabase Auth (e-mail confirmation, rate limits); a CAPTCHA and a wider limit are P10 items.
  */
 export async function signUpAction(formData: FormData): Promise<void> {

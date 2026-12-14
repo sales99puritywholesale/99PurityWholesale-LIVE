@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { PortalNavItem } from '@/lib/portal/nav';
 import { portalCopy } from '@/lib/portal/copy';
@@ -47,12 +49,13 @@ export function PortalMobileNav({ items, area }: Props) {
         </svg>
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={portalCopy.common.primaryNav} id="portal-mobile-nav">
+      {/* rendered on <body>: inside the blurred top bar, "fixed" would be measured against the bar, not the screen */}
+      {open && createPortal(
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={portalCopy.common.primaryNav} id="portal-mobile-nav">
           <button type="button" aria-hidden="true" tabIndex={-1} className="absolute inset-0 bg-portal-sidebar/60" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-portal-sidebar">
             <div className="flex items-center justify-between px-5 pb-4 pt-6">
-              <span className="font-portal-heading text-lg font-bold text-white">{portalCopy.brand.name}</span>
+              <Link href={root} prefetch={false} onClick={() => setOpen(false)} className="font-portal-heading text-lg font-bold text-white">{portalCopy.brand.name}</Link>
               <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-portal-sidebar-text hover:bg-portal-sidebar-hover hover:text-white">
                 <span className="sr-only">{portalCopy.common.closeMenu}</span>
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -65,7 +68,8 @@ export function PortalMobileNav({ items, area }: Props) {
             </div>
             <p className="border-t border-white/10 px-5 py-4 text-xs text-portal-sidebar-text">{portalCopy.common.sidebarFooter}</p>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

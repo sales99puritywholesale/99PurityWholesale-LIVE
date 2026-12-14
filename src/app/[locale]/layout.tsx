@@ -146,7 +146,6 @@ export async function generateMetadata(props: any) {
 import { CartProvider } from '@/context/CartContext';
 import { PlanProvider } from '@/components/plan/PlanContext';
 import PlanModal from '@/components/plan/PlanModal';
-import CartDrawer from '@/components/cart/CartDrawer';
 
 import { setRequestLocale } from 'next-intl/server';
 
@@ -283,7 +282,6 @@ export default async function RootLayout(props: any) {
               </MainContentWrapper>
               <Footer />
               <FloatingWhatsApp />
-              <CartDrawer />
             </CartProvider>
             <PlanModal locale={currentLocale} />
             </PlanProvider>

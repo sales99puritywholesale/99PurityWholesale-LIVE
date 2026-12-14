@@ -2277,6 +2277,10 @@
       "vials": "vials",
       "moqLabel": "MOQ: {count} units minimum per spec"
     },
+    "LoginToBuy": {
+      "label": "Login to Buy",
+      "contact": "Contact Us to Order"
+    },
     "AddToInquiry": {
       "add": "+ Add to Inquiry",
       "added": "✓ Added!",

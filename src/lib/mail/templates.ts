@@ -184,10 +184,21 @@ export const fulfillmentCancelledTeam = (d: { company: string; number: string },
 export const memberAddedCustomer = (d: { company: string }, url: string) =>
   notice({ subject: `You have access to ${d.company}`, preheader: 'Your portal access is ready.', title: 'You were added to an account', intro: `You now have access to ${oneLine(d.company, 100)} in the 99 Purity Wholesale portal.`, ...view('Sign in', url) });
 
+export const staffAddedMember = (d: { role: string }, url: string) =>
+  notice({ subject: 'You now have staff access', preheader: 'Your staff access is ready.', title: 'You were added to the team', intro: 'You now have staff access to the 99 Purity Wholesale operations portal. If you did not expect this, tell an administrator.', rows: [['Role', d.role]], ...view('Sign in', url) });
+export const staffAddedTeam = (d: { email: string; role: string }, url: string) =>
+  notice({ subject: `Staff access given to ${d.email}`, preheader: d.role, title: 'A staff member was added', intro: 'Staff access was given to an account. If this was not expected, disable it on the staff page.', rows: [['E-mail', d.email], ['Role', d.role]], ...view('Open staff', url) });
+export const organizationStatusCustomer = (d: { company: string; active: boolean }, url: string) =>
+  notice({ subject: d.active ? `${d.company}: your account is active` : `${d.company}: your account is on hold`, preheader: d.active ? 'Your account is active.' : 'Your account is on hold.',
+    title: d.active ? 'Your account is active' : 'Your account is on hold',
+    intro: d.active ? `The account for ${oneLine(d.company, 100)} is active again.` : `The account for ${oneLine(d.company, 100)} is not active at the moment. Reply to this email if you have a question.`, ...view('Open your portal', url) });
+
 // ---- inventory
 export const inboundAnnouncedTeam = (d: { company: string; reference: string; units: string }, url: string) =>
   notice({ subject: `Inbound shipment announced by ${d.company}`, preheader: d.reference, title: 'An inbound shipment is on the way', intro: 'A customer announced a shipment to the warehouse.',
     rows: [['Company', d.company], ['Reference', d.reference], ['Units expected', d.units]], ...view('Open inventory', url) });
+export const inboundCancelledTeam = (d: { company: string }, url: string) =>
+  notice({ subject: `Inbound shipment cancelled by ${d.company}`, preheader: d.company, title: 'An announced shipment was cancelled', intro: 'A customer cancelled a shipment they had announced. Do not expect it at the warehouse.', rows: [['Company', d.company]], ...view('Open inventory', url) });
 export const inboundReceivedCustomer = (d: { reference: string; units: string }, url: string) =>
   notice({ subject: `We received your shipment ${d.reference}`, preheader: `${d.units} units received.`, title: 'Your shipment arrived', intro: 'We received your inbound shipment and added it to your stock. Compare the units with what you sent.',
     rows: [['Reference', d.reference], ['Units received', d.units]], ...view('View stock', url) });
@@ -260,7 +271,7 @@ export function accountCreatedCustomer(d: { name: string; method: string }, port
     title: 'Welcome to 99 Purity Wholesale',
     intro: `Hello ${oneLine(d.name, 80) || 'there'}, your portal login has been created.`,
     rows: [['Sign-in method', d.method]],
-    paragraphs: ['If you have not applied for a wholesale account yet, sign in and complete the application. Our team reviews every application before pricing and ordering are opened. If you were invited by your company, your access is already waiting.'],
+    paragraphs: ['Sign in, confirm your details once and you can order straight away. If you were invited by your company, your access is already waiting.'],
     button: { label: 'Open the portal', url: portalUrl },
     footnote: 'If you did not create this login, please reply to this email.',
   });
@@ -272,9 +283,9 @@ export function accountCreatedTeam(d: { name: string; email: string; method: str
   const l = layout({
     preheader: `New portal sign-up: ${oneLine(d.email, 80)}`,
     title: 'New portal sign-up',
-    intro: 'Someone created a portal login. It has no access to pricing or orders until an application is approved or an invitation applies.',
+    intro: 'Someone created a portal login. They can open their account and order without approval.',
     rows: [['Name', d.name], ['Email', d.email], ['Sign-in method', d.method]],
-    button: { label: 'Open applications', url: adminUrl },
+    button: { label: 'Open organizations', url: adminUrl },
   });
   return { subject: `New portal sign-up: ${oneLine(d.email, 100)}`, ...l };
 }

@@ -138,6 +138,25 @@ export const notifyMemberAdded = (organizationId: string, email: string) => run(
 export const notifyInboundAnnounced = (organizationId: string, reference: string, units: number) => run('fulfillment', { organizationId }, (c, send) =>
   send.team(t.inboundAnnouncedTeam({ company: c.organization_name, reference, units: units.toLocaleString('en-US') }, send.url('/hq-x7k4/inventory'))));
 
+export const notifyInboundCancelled = (organizationId: string) => run('fulfillment', { organizationId }, (c, send) =>
+  send.team(t.inboundCancelledTeam({ company: c.organization_name }, send.url('/hq-x7k4/inventory'))));
+
+export const notifyOrganizationStatus = (organizationId: string, active: boolean) => run('accounts', { organizationId }, (c, send) =>
+  send.customer(t.organizationStatusCustomer({ company: c.organization_name, active }, send.url(client(c, '/client')))));
+
+/** Not tied to a customer organization, so it does not go through run(). */
+export async function notifyStaffAdded(email: string, role: string): Promise<void> {
+  try {
+    const origin = siteOrigin();
+    await Promise.all([
+      sendMail(email, t.staffAddedMember({ role }, `${origin}/hq-x7k4`), undefined, 'accounts'),
+      sendMail(teamRecipients(), t.staffAddedTeam({ email, role }, `${origin}/hq-x7k4/staff`)),
+    ]);
+  } catch (e) {
+    console.error(`[mail] notification failed: ${String((e as Error)?.message ?? e).slice(0, 300)}`);
+  }
+}
+
 /** The warehouse screens know a customer by code; the id is looked up here so a failure only costs the e-mail. */
 async function forOrgCode(code: string, build: (c: Context, send: Send) => Promise<unknown>, optional?: Category): Promise<void> {
   const orgs = await adminOrgsList();

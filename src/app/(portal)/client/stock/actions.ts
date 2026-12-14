@@ -1,6 +1,6 @@
 'use server';
 
-import { notifyInboundAnnounced } from '@/lib/portal/notify';
+import { notifyInboundAnnounced, notifyInboundCancelled } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/lib/portal/auth';
 import { inboundCreateSchema, orgIdSchema } from '@/lib/portal/inventory/schemas';
@@ -36,5 +36,6 @@ export async function cancelInboundAction(f: FormData): Promise<void> {
   const p = orgIdSchema.safeParse({ organizationId: org, id: str(f, 'id') });
   if (!p.success) redirect(back(PATH, { org }, { ok: false, code: 'invalid_response' }));
   const r = await inboundCancel(p.data.organizationId, p.data.id);
+  if (r.ok) await notifyInboundCancelled(p.data.organizationId);
   redirect(back(PATH, { org }, r.ok ? { ok: true } : r));
 }

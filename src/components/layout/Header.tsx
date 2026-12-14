@@ -5,7 +5,6 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Link, useRouter, usePathname } from '@/i18n/routing';
 import { Menu, X, Search, Globe, ChevronDown, Check, Command, FlaskConical, ShieldCheck, Newspaper, Info, Phone, LayoutGrid, ArrowRight, LogIn, FileText } from 'lucide-react';
 import GlobalSearch from '@/components/search/GlobalSearch';
-import CartIcon from '@/components/cart/CartIcon';
 import { useNestedSmoothScroll } from '@/hooks/useNestedSmoothScroll';
 import { usePlan } from '@/components/plan/PlanContext';
 import { CALCULATOR_ENABLED } from '@/lib/site-flags';
@@ -282,8 +281,6 @@ export default function Header() {
                 <div className="absolute -top-[6px] right-6 w-3 h-3 bg-[#0F0F0F] border-l border-t border-white/10 rotate-45"></div>
               </div>
             </div>
-
-            <CartIcon />
 
             <button
               type="button"

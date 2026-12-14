@@ -11,7 +11,10 @@ import { back } from '@/components/portal/commerce-ui';
 export async function putCartItemAction(formData: FormData): Promise<void> {
   await requireUser('/client/shop');
   const raw = { organizationId: formData.get('organizationId'), variantId: formData.get('variantId'), quantity: Number(formData.get('quantity')) };
-  const target = String(formData.get('returnTo') ?? '') === 'cart' ? '/client/cart' : '/client/shop';
+  const from = String(formData.get('returnTo') ?? '');
+  const slug = String(formData.get('slug') ?? '');
+  // only our own three pages; the slug is checked, so it can never point anywhere else
+  const target = from === 'cart' ? '/client/cart' : from === 'product' && /^[a-z0-9-]{1,100}$/.test(slug) ? `/client/shop/${slug}` : '/client/shop';
   const parsed = cartSetItemSchema.safeParse(raw);
   if (!parsed.success) redirect(back(target, {}, { ok: false, code: 'not_available' }));
   const r = await cartPutItem(parsed.data.organizationId, parsed.data.variantId, parsed.data.quantity);

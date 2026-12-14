@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ShieldCheck, FileText, Check, X, Search, Beaker, FlaskConical, Microscope, Award, Globe } from 'lucide-react';
-import productsData from '@/data/products.json';
+import { listedProducts } from '@/lib/catalog';
 import FaqSection from '@/components/shared/FaqSection';
 import Parallax from '@/components/home/Parallax';
 import { Photo } from '@/components/home/ui';
@@ -18,7 +18,7 @@ export default function COAPage() {
   const desktopLibraryRef = useNestedSmoothScroll<HTMLDivElement>();
   const mobileLibraryRef = useNestedSmoothScroll<HTMLDivElement>();
 
-  const filteredProducts = productsData.filter(p =>
+  const filteredProducts = listedProducts.filter(p =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     p.category.toLowerCase().includes(searchTerm.toLowerCase())
   );

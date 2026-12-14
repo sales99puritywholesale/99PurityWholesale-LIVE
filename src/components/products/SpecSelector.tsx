@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import AddToInquiryButton from './AddToInquiryButton';
+import LoginToBuyButton from './LoginToBuyButton';
 
 interface SpecSelectorProps {
   productId: string;
@@ -99,15 +99,7 @@ export default function SpecSelector({
         </div>
         
         <div className="w-full md:w-auto md:min-w-[260px]">
-          <AddToInquiryButton
-            productId={productId}
-            productName={productName}
-            category={category}
-            spec={selectedSpec}
-            kitSize={selectedKitSize}
-            categoryPage={categoryPage}
-            moq={10}
-          />
+          <LoginToBuyButton slug={productId} />
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ import {
   Star, 
   FlaskConical 
 } from 'lucide-react';
-import productsData from '@/data/products.json';
+import { listedProducts } from '@/lib/catalog';
 import ProductDirectory from '@/components/products/ProductDirectory';
 import ProductsCta from '@/components/products/ProductsCta';
 import ProductFaq from '@/components/products/ProductFaq';
@@ -111,7 +111,7 @@ export default async function ProductsPage({ params: { locale } }: { params: { l
               <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#4FC3D0]/20 border-t-[#4FC3D0]"></div>
             </div>
           }>
-            <ProductDirectory products={productsData} categories={categoriesForDirectory} />
+            <ProductDirectory products={listedProducts} categories={categoriesForDirectory} />
           </React.Suspense>
         </div>
       </section>

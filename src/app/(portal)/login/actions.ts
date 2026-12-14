@@ -11,8 +11,6 @@ import { cookies } from 'next/headers';
 import { siteOrigin } from '@/lib/portal/site-origin';
 import { googleSignInEnabled } from '@/lib/portal/google-sign-in';
 import { welcomeNewAccount } from '@/lib/portal/welcome';
-import { createMfaApi } from '@/lib/portal/mfa/adapter';
-import { loginDestination } from '@/lib/portal/mfa/service';
 import { DEMO_COOKIE, isDemoMode, personaById } from '@/lib/portal/demo/config';
 
 function back(code: LoginErrorCode, next: string): never {
@@ -40,13 +38,11 @@ export async function signInAction(formData: FormData): Promise<void> {
 
   await welcomeNewAccount(supabase);
 
-  // Second factor: a verified authenticator means a challenge; an active staff member without one is sent to setup. Customers without a factor continue unchanged.
-  const { data: staff } = await supabase.rpc('rpc_my_staff_context');
-  const s = (staff as { staff_status?: unknown } | null)?.staff_status;
-  redirect(await loginDestination({ api: createMfaApi(supabase.auth), staffStatus: s === 'active' || s === 'disabled' ? s : 'none', next }));
+  // no second factor at sign-in (owner decision 2026-12-09); staff access is still checked by the database on every page and action
+  redirect(next);
 }
 
-/** Hands the visitor to Google through the auth provider (sign-in and sign-up are the same step); it comes back to /auth/callback, which exchanges the one-time code. Staff pages still require their own second factor. */
+/** Hands the visitor to Google through the auth provider (sign-in and sign-up are the same step); it comes back to /auth/callback, which exchanges the one-time code.  */
 export async function googleSignInAction(formData: FormData): Promise<void> {
   assertPortalEnabled();
   const next = safeRedirectPath(formData.get('next'));

@@ -53,10 +53,10 @@ function getPostCardImage(slug: string, index: number, meta?: any): string {
     return '/images/hplc_reference_graph.png';
   }
   if (normSlug.includes('pharmacy') || normSlug.includes('spas') || normSlug.includes('med-spa')) {
-    return '/product-images/glow-hair-skin-nail-blend.jpg';
+    return '/product-images/glow-70mg-research-vial-99-purity-peptides.webp';
   }
   if (normSlug.includes('private-label') || normSlug.includes('product-line') || normSlug.includes('dropship') || normSlug.includes('business') || normSlug.includes('start')) {
-    return '/product-images/klow-custom-peptide-kit.jpg';
+    return '/product-images/klow-80mg-research-vial-99-purity-peptides.webp';
   }
   if (normSlug.includes('fluorescence') || normSlug.includes('luminescence')) {
     return '/images/fluorescence-spectrofluorometer-lab.jpg';
