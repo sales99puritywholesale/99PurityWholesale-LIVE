@@ -2,12 +2,24 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Link, useRouter, usePathname } from '@/i18n/routing';
-import { Menu, X, Search, Globe, ChevronDown, Check, Command, FlaskConical, ShieldCheck, Newspaper, Info, Phone, LayoutGrid, ArrowRight, LogIn, FileText } from 'lucide-react';
+import { Menu, X, Search, Globe, ChevronDown, Check, Command, FlaskConical, ShieldCheck, Newspaper, Info, Phone, LayoutGrid, ArrowRight, LogIn, LayoutDashboard } from 'lucide-react';
 import GlobalSearch from '@/components/search/GlobalSearch';
 import { useNestedSmoothScroll } from '@/hooks/useNestedSmoothScroll';
 import { usePlan } from '@/components/plan/PlanContext';
 import { CALCULATOR_ENABLED } from '@/lib/site-flags';
+
+/** The navbar buttons: a small spring on arrival, a lift on hover, a press on click. */
+const BUTTON_MOTION = {
+  initial: { scale: 0.85 },
+  animate: { scale: 1 },
+  whileHover: 'hover',
+  whileTap: { scale: 0.94 },
+  variants: { hover: { scale: 1.05, y: -2 } },
+  transition: { type: 'spring', stiffness: 420, damping: 22 },
+} as const;
+const ICON_NUDGE = { hover: { x: 3 } } as const;
 
 export default function Header() {
   const t = useTranslations('Layout');
@@ -19,6 +31,15 @@ export default function Header() {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [email, setEmail] = useState<string | null>(null);
+
+  // signed in already? then the navbar shows the account instead of "Login"
+  useEffect(() => {
+    fetch('/auth/me', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setEmail(typeof d?.email === 'string' ? d.email : null))
+      .catch(() => {});
+  }, []);
 
   const mobileMenuScrollRef = useNestedSmoothScroll<HTMLDivElement>({ enabled: isMobileMenuOpen });
 
@@ -65,7 +86,7 @@ export default function Header() {
   ];
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <header 
         className={`fixed top-0 left-0 w-full z-[60] px-3 md:px-6 py-2.5 md:py-3 print:hidden transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'translate-y-0' : '-translate-y-[120%]'}`}
       >
@@ -184,14 +205,6 @@ export default function Header() {
               {t('nav.contact')}
               <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-black transition-all duration-300 group-hover:w-full"></span>
             </Link>
-
-            <Link
-              href="/wholesale-application"
-              className="text-[10px] font-bold text-[#0B6F7B] hover:text-black transition-colors relative group py-1 uppercase tracking-[0.12em] whitespace-nowrap"
-            >
-              {t('nav.apply')}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-black transition-all duration-300 group-hover:w-full"></span>
-            </Link>
           </nav>
 
           {/* Right Actions Section */}
@@ -282,22 +295,35 @@ export default function Header() {
               </div>
             </div>
 
-            <button
+            <motion.button
+              {...BUTTON_MOTION}
               type="button"
               onClick={() => openPlan()}
-              className="hidden xl:flex items-center justify-center px-4 min-[1440px]:px-5 self-stretch bg-[#4FC3D0] text-[#090C11] rounded-full text-[11px] font-bold hover:bg-[#6fd2dd] transition-all active:scale-95 uppercase tracking-[0.12em] whitespace-nowrap"
+              className="hidden xl:flex items-center justify-center px-4 min-[1440px]:px-5 self-stretch bg-[#4FC3D0] text-[#090C11] rounded-full text-[11px] font-bold hover:bg-[#6fd2dd] transition-colors uppercase tracking-[0.12em] whitespace-nowrap"
             >
               {tp('cta')}
-            </button>
+            </motion.button>
 
-            {/* The portal lives outside the locale routes, so this is a plain link (an i18n Link would prefix /es). */}
-            <a
-              href="/login"
-              rel="nofollow"
-              className="hidden xl:flex items-center justify-center px-4 min-[1440px]:px-5 self-stretch bg-[#090C11] text-white rounded-full text-[11px] font-bold hover:bg-black transition-all active:scale-95 uppercase tracking-[0.12em]"
-            >
-              {t('nav.login')}
-            </a>
+            {/* The portal lives outside the locale routes, so these are plain links (an i18n Link would prefix /es). */}
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.a
+                key={email ? 'dashboard' : 'signin'}
+                {...BUTTON_MOTION}
+                exit={{ scale: 0.85, opacity: 0 }}
+                href={email ? '/client' : '/login'}
+                rel="nofollow"
+                title={email ?? undefined}
+                className={`${email ? 'hidden sm:flex py-2.5 xl:py-0' : 'hidden xl:flex'} items-center justify-center gap-2 px-4 min-[1440px]:px-5 self-center xl:self-stretch bg-[#090C11] text-white rounded-full text-[11px] font-bold hover:bg-black transition-colors uppercase tracking-[0.12em] whitespace-nowrap`}
+              >
+                {email && <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />}
+                {email ? t('nav.dashboard') : t('nav.login')}
+                {!email && (
+                  <motion.span variants={ICON_NUDGE} className="flex" aria-hidden="true">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </motion.span>
+                )}
+              </motion.a>
+            </AnimatePresence>
 
             {/* Mobile Toggle */}
             <button 
@@ -383,8 +409,7 @@ export default function Header() {
                 { href: '/services', label: t('nav.services'), icon: LayoutGrid, desc: 'Wholesale Solutions' },
                 { href: '/blog', label: t('nav.blog'), icon: Newspaper, desc: 'Research Updates & Insights' },
                 { href: '/about', label: t('nav.about'), icon: Info, desc: 'Our Laboratory Mission' },
-                { href: '/contact', label: t('nav.contact'), icon: Phone, desc: 'Talk to our team' },
-                { href: '/wholesale-application', label: t('nav.apply'), icon: FileText, desc: 'Open a wholesale account' }
+                { href: '/contact', label: t('nav.contact'), icon: Phone, desc: 'Talk to our team' }
               ].map((link) => (
                 <Link 
                   key={link.href}
@@ -418,13 +443,13 @@ export default function Header() {
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
-              href="/login"
+              href={email ? '/client' : '/login'}
               rel="nofollow"
               className="flex items-center justify-center gap-3 w-full p-5 bg-black text-white rounded-2xl font-bold text-sm uppercase tracking-widest shadow-xl active:scale-95 transition-all mb-8"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <LogIn className="w-4 h-4" />
-              {t('nav.login')}
+              {email ? <LayoutDashboard className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
+              {email ? t('nav.dashboard') : t('nav.login')}
             </a>
 
             <div className="flex flex-col items-center gap-4 py-4 bg-black/[0.02] rounded-2xl">
@@ -448,6 +473,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-    </>
+    </MotionConfig>
   );
 }

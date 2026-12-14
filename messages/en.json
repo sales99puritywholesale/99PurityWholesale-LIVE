@@ -666,8 +666,8 @@
       "about": "About",
       "contact": "Contact",
       "search": "Search",
-      "apply": "Apply",
-      "login": "Login"
+      "dashboard": "Dashboard",
+      "login": "Sign In"
     },
     "whatsapp": {
       "mockupTitle": "99 Purity Wholesale",
@@ -2279,7 +2279,7 @@
       "moqLabel": "MOQ: {count} units minimum per spec"
     },
     "LoginToBuy": {
-      "label": "Login to Buy",
+      "label": "Sign In to Buy",
       "contact": "Contact Us to Order"
     },
     "AddToInquiry": {

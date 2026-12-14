@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Globe } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { PortalNavItem } from '@/lib/portal/nav';
 import { buildAdminNavTree, type AdminNavNode } from '@/lib/portal/admin-nav-groups';
@@ -29,6 +29,10 @@ export function AdminShell({ items, email, children, tree = buildAdminNavTree(it
           <PortalMobileNav items={items} area={brand?.root === '/client' ? 'client' : 'admin'} />
           <div className="min-w-0 flex-1"><PortalSearch items={items} /></div>
           <div className="flex items-center gap-2 sm:gap-4">
+            {/* a plain link: the website lives outside the portal and loads its own styles */}
+            <a href="/" title="Back to website" aria-label="Back to website" className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-2.5 text-sm font-semibold text-slate-600 transition-all hover:bg-white hover:text-cyan-700 hover:shadow-sm xl:px-3.5">
+              <Globe aria-hidden="true" className="h-5 w-5" /><span className="hidden xl:inline">Back to website</span>
+            </a>
             {actions}
             <PortalNotifications />
             <details className="group relative">

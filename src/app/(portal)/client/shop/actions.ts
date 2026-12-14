@@ -6,20 +6,17 @@ import { requireUser } from '@/lib/portal/auth';
 import { cartSetItemSchema } from '@/lib/portal/commerce/schemas';
 import { cartEmpty, cartPutItem } from '@/lib/portal/commerce/server';
 import { back } from '@/components/portal/commerce-ui';
+import type { CartResult } from '@/components/portal/client/use-cart-action';
 
 /** Customer cart actions. The client sends ONLY an organization id, a variant id and a quantity; the database prices everything and re-checks membership. */
-export async function putCartItemAction(formData: FormData): Promise<void> {
+export async function putCartItemAction(formData: FormData): Promise<CartResult> {
   await requireUser('/client/shop');
-  const raw = { organizationId: formData.get('organizationId'), variantId: formData.get('variantId'), quantity: Number(formData.get('quantity')) };
-  const from = String(formData.get('returnTo') ?? '');
-  const slug = String(formData.get('slug') ?? '');
-  // only our own three pages; the slug is checked, so it can never point anywhere else
-  const target = from === 'cart' ? '/client/cart' : from === 'product' && /^[a-z0-9-]{1,100}$/.test(slug) ? `/client/shop/${slug}` : '/client/shop';
-  const parsed = cartSetItemSchema.safeParse(raw);
-  if (!parsed.success) redirect(back(target, {}, { ok: false, code: 'not_available' }));
+  const parsed = cartSetItemSchema.safeParse({ organizationId: formData.get('organizationId'), variantId: formData.get('variantId'), quantity: Number(formData.get('quantity')) });
+  if (!parsed.success) return { ok: false, code: 'not_available' };
   const r = await cartPutItem(parsed.data.organizationId, parsed.data.variantId, parsed.data.quantity);
-  revalidatePath('/client', 'layout'); // the cart count in the header
-  redirect(back(target, { org: parsed.data.organizationId }, r.ok ? { ok: true } : r));
+  // re-renders the page and the cart count where they are: no navigation, so nothing reloads or scrolls away
+  revalidatePath('/client', 'layout');
+  return r.ok ? { ok: true } : { ok: false, code: r.code };
 }
 
 export async function emptyCartAction(formData: FormData): Promise<void> {

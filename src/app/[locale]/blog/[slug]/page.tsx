@@ -143,7 +143,7 @@ function getRelatedImages(slug: string, title: string): { images: string[], comp
     );
     images.push(
       '/product-images/glow-70mg-research-vial-99-purity-peptides.webp',
-      '/product-images/mic-lipo-c-b12-10mg.webp',
+      '/product-images/LIPO-C.webp',
       '/lab_quality_bg_1778896760027.png',
       '/product-images/SEMAGLUTIDE 5mg-2.webp'
     );
@@ -157,7 +157,7 @@ function getRelatedImages(slug: string, title: string): { images: string[], comp
       '/images/vial_kit_luxury.png',
       '/images/chromatography_lab.png',
       '/images/analytical_verification.png',
-      '/product-images/bpc-157-tb-500-10-10mg.jpg'
+      '/product-images/bpc-157-tb-500-10mg-10mg-research-vial-99-purity-peptides.webp'
     );
   }
 

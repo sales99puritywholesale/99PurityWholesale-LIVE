@@ -10,9 +10,9 @@ import { formatUsd } from '@/lib/portal/commerce/pricing';
 import { cn } from '@/lib/portal/utils';
 import { Select } from '../ui/select';
 import { Vial } from './vial';
+import { useCartAction, type CartAction } from './use-cart-action';
 
 const PAGE = 24;
-type Action = (data: FormData) => Promise<void>;
 type Sort = 'name' | 'low' | 'high';
 type View = 'grid' | 'list';
 const VIEW_KEY = '99pw:shop-view';
@@ -32,8 +32,9 @@ export function AddButton({ inCart, iconOnly = false }: { inCart: boolean; iconO
   );
 }
 
-function Card({ product: p, organizationId, image, cart, action, index, list }: { list: boolean; product: CatalogItem; organizationId: string; image: string | undefined; cart: Readonly<Record<string, number>>; action: Action; index: number }) {
+function Card({ product: p, organizationId, image, cart, action, index, list }: { list: boolean; product: CatalogItem; organizationId: string; image: string | undefined; cart: Readonly<Record<string, number>>; action: CartAction; index: number }) {
   const reduce = useReducedMotion();
+  const { submit, toast } = useCartAction(action);
   const [chosen, setChosen] = useState(() => (p.variants.find((v) => v.unit_cents !== null) ?? p.variants[0])?.variant_id);
   const v = p.variants.find((x) => x.variant_id === chosen) ?? p.variants[0];
   const inCart = v ? (cart[v.variant_id] ?? 0) : 0;
@@ -70,7 +71,7 @@ function Card({ product: p, organizationId, image, cart, action, index, list }: 
         <div className={cn('mt-auto pt-4', list && 'lg:mt-0 lg:w-72 lg:shrink-0 lg:pt-0')}>
           <p className={cn('font-portal-heading font-extrabold text-slate-900 sm:text-2xl', list ? 'text-2xl' : 'text-xl')}>{!v || v.unit_cents === null ? 'Price on request' : formatUsd(v.unit_cents)}</p>
           {sellable ? (
-            <form action={action} className="mt-3 flex items-center gap-1.5 sm:gap-2">
+            <form action={submit} className="mt-3 flex items-center gap-1.5 sm:gap-2">
               <input type="hidden" name="organizationId" value={organizationId} />
               <input type="hidden" name="variantId" value={v.variant_id} />
               <div className="flex h-11 min-w-0 flex-1 items-center justify-between rounded-full border border-slate-200 max-sm:h-9">
@@ -84,6 +85,7 @@ function Card({ product: p, organizationId, image, cart, action, index, list }: 
           ) : <p className="mt-3 flex h-11 items-center justify-center rounded-full bg-slate-100 text-sm text-slate-500">Not available to order</p>}
           <Link href={`/client/shop/${p.slug}?org=${organizationId}`} className="mt-2 flex h-10 items-center justify-center gap-2 rounded-full border border-slate-200 text-[13px] font-semibold text-slate-700 transition-colors hover:border-cyan-300 hover:text-cyan-700 max-sm:h-9"><Eye aria-hidden="true" className="h-4 w-4" />View details</Link>
           <p className="mt-3 text-[11px] text-slate-400">For laboratory research use only.</p>
+          {toast}
         </div>
       </div>
     </motion.article>
@@ -92,7 +94,7 @@ function Card({ product: p, organizationId, image, cart, action, index, list }: 
 
 /** The catalog as a grid or a list (the choice is remembered in this browser): search and sort happen in the browser over the organization's own products; prices come from the database and are never calculated here. */
 export function ShopGrid({ products, organizationId, images, cart, action, initialQuery }: {
-  products: readonly CatalogItem[]; organizationId: string; images: Readonly<Record<string, string>>; cart: Readonly<Record<string, number>>; action: Action; initialQuery: string;
+  products: readonly CatalogItem[]; organizationId: string; images: Readonly<Record<string, string>>; cart: Readonly<Record<string, number>>; action: CartAction; initialQuery: string;
 }) {
   const [q, setQ] = useState(initialQuery);
   const [sort, setSort] = useState<Sort>('name');

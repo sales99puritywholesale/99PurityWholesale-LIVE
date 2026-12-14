@@ -8,12 +8,13 @@ import { cn } from '@/lib/portal/utils';
 import { AddButton } from './shop-grid';
 import { CARD } from './kit';
 import { Vial } from './vial';
+import { useCartAction, type CartAction } from './use-cart-action';
 
 const BADGES = [['HPLC Purity Verified', CircleCheck], ['LC-MS Mass Checked', BarChart3], ['Nitrogen Purged Stability', ShieldCheck]] as const;
 
 /** Photo, sizes, price and add-to-cart of one product. The price shown is the database's price for the chosen size; nothing is calculated here. */
 export function ProductView({ product: p, organizationId, images, cart, action, badges }: {
-  product: CatalogItem; organizationId: string; images: Readonly<Record<string, string>>; cart: Readonly<Record<string, number>>; action: (data: FormData) => Promise<void>; badges: boolean;
+  product: CatalogItem; organizationId: string; images: Readonly<Record<string, string>>; cart: Readonly<Record<string, number>>; action: CartAction; badges: boolean;
 }) {
   const [chosen, setChosen] = useState(() => (p.variants.find((v) => v.unit_cents !== null) ?? p.variants[0])?.variant_id);
   const v = p.variants.find((x) => x.variant_id === chosen) ?? p.variants[0];
@@ -21,6 +22,7 @@ export function ProductView({ product: p, organizationId, images, cart, action, 
   const [qty, setQty] = useState<string | null>(null);
   const [broken, setBroken] = useState<string | null>(null);
   const value = qty ?? String(inCart || 1);
+  const { submit, toast } = useCartAction(action);
   const step = (d: number) => setQty(String(Math.min(10000, Math.max(1, (Number(value) || 0) + d))));
   const image = v ? images[v.variant_id] : undefined;
   const sellable = !!v && v.unit_cents !== null && p.available;
@@ -57,11 +59,9 @@ export function ProductView({ product: p, organizationId, images, cart, action, 
         </div>
         <p className="mt-5 font-portal-heading text-3xl font-extrabold text-slate-900">{!v || v.unit_cents === null ? 'Price on request' : formatUsd(v.unit_cents)}</p>
         {sellable ? (
-          <form action={action} className="mt-3 flex flex-wrap items-center gap-3">
+          <form action={submit} className="mt-3 flex flex-wrap items-center gap-3">
             <input type="hidden" name="organizationId" value={organizationId} />
             <input type="hidden" name="variantId" value={v.variant_id} />
-            <input type="hidden" name="returnTo" value="product" />
-            <input type="hidden" name="slug" value={p.slug} />
             <div className="flex h-11 items-center rounded-xl border border-slate-200 bg-white">
               <button type="button" onClick={() => step(-1)} aria-label={`Less of ${p.name}`} className="flex h-full w-11 items-center justify-center text-slate-500 hover:text-cyan-700"><Minus aria-hidden="true" className="h-4 w-4" /></button>
               <input name="quantity" type="number" min={1} max={10000} value={value} onChange={(e) => setQty(e.target.value)} aria-label={`Quantity for ${p.name} ${v.spec}`}
@@ -72,6 +72,7 @@ export function ProductView({ product: p, organizationId, images, cart, action, 
           </form>
         ) : <p className="mt-3 flex h-11 items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-500">Not available to order</p>}
         <p className="mt-4 flex items-center gap-3 rounded-xl bg-cyan-50 px-4 py-3 text-sm text-slate-700"><FlaskConical aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-700" />For laboratory research use only.</p>
+        {toast}
       </div>
     </div>
   );

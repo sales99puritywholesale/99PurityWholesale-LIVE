@@ -215,24 +215,14 @@
     "1 Kit": "pathway-genetic-optimization-test.webp"
   },
   "adamax": {
-    "5mg": "adamax-5mg.webp",
     "10mg": "adamax-10mg-research-vial-99-purity-peptides.webp"
-  },
-  "adipotide-fttp": {
-    "2mg": "adipotide-fttp-2mg.webp",
-    "5mg": "adipotide-fttp-5mg.webp",
-    "10mg": "adipotide-fttp-10mg.webp"
   },
   "aod9604": {
     "5mg": "aod9604-5mg-research-vial-99-purity-peptides.webp",
-    "10mg": "aod9604-10mg.webp"
+    "10mg": "aod9604-10mg-research-vial-99-purity-peptides.webp"
   },
   "b12": {
     "10mg": "vitamin-b12-10mg-research-vial-99-purity-peptides.webp"
-  },
-  "b7-33": {
-    "2mg": "b7-33-2mg.webp",
-    "10mg": "b7-33-10mg.webp"
   },
   "bac-water": {
     "10mg": "BAC WATER 3ML.webp"
@@ -244,13 +234,10 @@
     "10mg": "BPC-157 TB-500 MIX 5mg 5mg-2.webp"
   },
   "bpc-10mg-tb-10mg": {
-    "20mg": "bpc-157-tb-500-10-10mg.jpg"
+    "20mg": "bpc-157-tb-500-10mg-10mg-research-vial-99-purity-peptides.webp"
   },
   "cagrilintide": {
     "10mg": "CAGRILINTIDE 10mg.webp"
-  },
-  "cagrisema": {
-    "5mg": "cagrisema-2-5-2-5-5mg.webp"
   },
   "cjc-1295-dac": {
     "5mg": "cjc-1295-dac-5mg-research-vial-99-purity-peptides.webp"
@@ -260,28 +247,14 @@
     "10mg": "CJC-1295 No DAC  10mg.webp"
   },
   "cjc-1295-ipam": {
-    "10mg": "cjc-1295-ipamorelin-10-10mg.jpg"
-  },
-  "dihexa": {
-    "10mg": "dihexa-10mg.webp"
+    "10mg": "cjc-1295-ipamorelin-10mg-10mg-research-vial-99-purity-peptides.webp"
   },
   "dsip": {
     "5mg": "dsip-5mg-research-vial-99-purity-peptides.webp",
     "10mg": "DSIP 10mg.webp"
   },
-  "dulaglutide": {
-    "5mg": "dulaglutide-5mg.webp",
-    "10mg": "dulaglutide-10mg.webp"
-  },
   "epithalon": {
     "10mg": "EPITHALON 10mg.webp"
-  },
-  "foxo4": {
-    "2mg": "foxo4-2mg.webp",
-    "10mg": "fox04-10mg.jpg"
-  },
-  "foxo4-dri": {
-    "10mg": "foxo4-dri-10mg.webp"
   },
   "ghk-cu": {
     "10mg": "GHK-CU 50mg-1.webp"
@@ -294,16 +267,13 @@
   },
   "glutathione": {
     "600mg": "glutathione-600mg-research-vial-99-purity-peptides.webp",
-    "1500mg": "glutathione-1500mg.webp"
+    "1500mg": "glutathione-1500mg-research-vial-99-purity-peptides.webp"
   },
   "ipamorelin": {
     "10mg": "IPAMORELIN 5mg-2.webp"
   },
   "kpv": {
     "10mg": "KPV 10mg.webp"
-  },
-  "l-carnitine": {
-    "1200mg": "l-carnitine-1200mg.webp"
   },
   "lipo-c": {
     "10mg": "LIPO-C.webp"
@@ -312,7 +282,7 @@
     "5mg": "ll-37-5mg-research-vial-99-purity-peptides.webp"
   },
   "mic-blend": {
-    "10mg": "mic-lipo-c-b12-10mg.webp"
+    "10mg": "LIPO-C.webp"
   },
   "mots-c": {
     "10mg": "MOTS-C 10mg-1.webp"
@@ -333,7 +303,7 @@
     "10mg": "SEMAX 10mg.webp"
   },
   "sermorelin-acetate": {
-    "5mg": "semorelin-acetate-5mg.webp",
+    "5mg": "sermorelin-5mg-research-vial-99-purity-peptides.webp",
     "10mg": "SERMORELIN 10mg.webp"
   },
   "snap-8": {
@@ -341,16 +311,13 @@
   },
   "ss-31": {
     "10mg": "ss-31-10mg-research-vial-99-purity-peptides.webp",
-    "50mg": "ss-31-50mg.jpg"
+    "50mg": "ss-31-50mg-research-vial-99-purity-peptides.webp"
   },
   "tb-500": {
     "10mg": "TB-500  5mg-2.webp"
   },
   "tesamorelin": {
     "10mg": "TESAMORELIN 10mg-1.webp"
-  },
-  "thymalin-thymulin": {
-    "10mg": "thymalin-thymylin-10mg.webp"
   },
   "thymosin-alpha-1": {
     "10mg": "Thymosin Alpha 1mg.webp"

@@ -82,7 +82,7 @@ export default function ProductDirectory({ products, categories }: ProductDirect
   return (
     <div className="w-full">
       {/* Search and filter bar */}
-      <div className="relative z-30 md:sticky md:top-[90px] mb-10 border-y border-[#E6EAF1] bg-[#F3F5FA]/90 py-4 backdrop-blur-xl">
+      <div className="relative z-30 mb-10 border-y border-[#E6EAF1] bg-[#F3F5FA]/90 py-4 backdrop-blur-xl">
         <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
             <div className="group relative w-full lg:max-w-md lg:shrink-0">

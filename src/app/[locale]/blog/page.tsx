@@ -73,8 +73,8 @@ function getPostCardImage(slug: string, index: number, meta?: any): string {
     '/product-images/BPC-157 5mg-5.webp',
     '/product-images/TIRZEPATIDE 10mg-3.webp',
     '/product-images/RETATRUTIDE 10mg-6.webp',
-    '/product-images/cjc-1295-ipamorelin-10-10mg.jpg',
-    '/product-images/bpc-157-tb-500-10-10mg.jpg'
+    '/product-images/cjc-1295-ipamorelin-10mg-10mg-research-vial-99-purity-peptides.webp',
+    '/product-images/bpc-157-tb-500-10mg-10mg-research-vial-99-purity-peptides.webp'
   ];
   return defaults[index % defaults.length];
 }
