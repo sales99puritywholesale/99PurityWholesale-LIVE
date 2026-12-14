@@ -1955,9 +1955,9 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Maryland — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Maryland | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Maryland. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Maryland's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Maryland, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides for Maryland laboratories. Minimum, dispatch and transit stated up front, B2B accounts, in vitro laboratory research use only.",
+    "intro": "99 Purity Wholesale supplies wholesale peptides to Maryland businesses doing in vitro laboratory research. Accounts open after review, and every compound ships for research use only. What a buyer can check before contacting us sits further down this page. Minimum order, dispatch and transit, what the batch paperwork covers, and who is eligible to open an account.",
+    "introEs": "99 Purity Wholesale suministra péptidos al por mayor a empresas de Maryland dedicadas a investigación de laboratorio in vitro. Las cuentas se abren tras una revisión y cada compuesto se envía únicamente para uso en investigación. Lo que un comprador puede comprobar antes de contactarnos aparece más abajo en esta página. Pedido mínimo, despacho y tránsito, qué cubre la documentación del lote y quién puede abrir una cuenta.",
     "popularProducts": [
       "Tirzepatide",
       "Retatrutide",
@@ -1969,38 +1969,90 @@
       "bulk research peptides Maryland",
       "GLP-1 peptides wholesale Maryland"
     ],
-    "bodyP1": "Maryland hosts the National Institutes of Health headquarters in Bethesda, the FDA's primary campus in White Oak, and leading state universities and Hospital in Baltimore — arguably the single most regulatory-sophisticated research market in the country, and the market where our documentation standard matters more than almost anywhere else we ship.",
-    "bodyP2": "99 Purity Wholesale supplies biotech firms, CROs, and university and hospital-affiliated research labs across the Baltimore–Washington corridor with compounds synthesized domestically to a strict ≥99% purity threshold and independently verified by third-party U.S. laboratories via HPLC and mass spectrometry — never internally certified. Every shipment includes the batch-specific Certificate of Analysis, and institutional accounts can request the underlying analytical data behind it.",
-    "bodyP3": "Maryland-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 2 to 3 business days to Baltimore, Bethesda, and communities statewide, with orders processed within 1 to 2 business days of payment confirmation. Wholesale pricing is tiered by volume, and Net-30 terms are available to established institutional accounts.",
+    "bodyP1": "Maryland buyers are spread across a short drive. Baltimore, Bethesda, Rockville, Gaithersburg, Columbia, Frederick and Annapolis sit within about ninety minutes of each other, which means most of the state receives on the same carrier schedule.",
+    "bodyP2": "Compounds are produced to a 99% purity specification by HPLC, measured per batch rather than promised in advance. High-performance liquid chromatography reports purity as a share of integrated peak area under a stated method, and mass spectrometry supports identity confirmation. Identity, purity and content are three separate measurements, recorded against the batch they describe with the method, the test date and the lot identifier. None of them establishes sterility, biological activity or suitability for use in a person or an animal.",
+    "bodyP3": "Orders to Maryland addresses move 2 to 4 business days in transit once dispatched. Dispatch runs 1 to 2 business days after payment confirmation, so a typical order lands inside roughly a week. Wholesale accounts open to verified businesses after an application review, and pricing is quoted rather than published, because it depends on compound and volume.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Maryland",
-      "Tiered wholesale pricing for B2B buyers"
+      "Domestic shipping with no customs step. Orders ship from within the United States to any Maryland address, from Baltimore and the Washington suburbs out to Frederick and the Eastern Shore.",
+      "What the minimum actually counts. Ten units per product. Ask whether a supplier’s minimum is per product, per SKU or per order, because the same number means three different things.",
+      "Dispatch and transit stated separately. Dispatch runs 1 to 2 business days after payment confirmation, and Maryland transit runs 2 to 4 business days after that. A single combined figure usually hides which half is being promised.",
+      "What the batch paperwork covers. Identity, purity and content are three separate measurements, and a document can report one without the others. Ask which the supplier provides and for which lot.",
+      "Who is eligible, and how that is checked. Accounts are for verified businesses doing in vitro laboratory research, analytical testing and academic work. Review confirms the business and the intended use before the account opens."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Maryland.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Maryland, completely bypassing international customs delays.",
+    "logisticsDetails": "Orders ship from our U.S. facility to any Maryland address, from Baltimore and the Washington suburbs out to Frederick and the Eastern Shore, with priority-carrier transit of 2 to 4 business days after dispatch. Transit is carrier time after dispatch, not total time from order. Shipping is domestic only, so no customs step applies. Compounds ship as sealed lyophilized powder, which is generally stable at ambient temperature during domestic transit, and each product’s own storage instructions take priority over any general rule.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Maryland?",
-        "a": "Orders shipped to Maryland typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does delivery to Maryland take?",
+        "a": "Maryland orders move 2 to 4 business days in transit after dispatch, and dispatch takes 1 to 2 business days after payment confirmation. Those are separate clocks. Ask any supplier which half a quoted figure refers to, because a single number usually hides one of them.",
+        "qEs": "¿Cuánto tarda la entrega en Maryland?",
+        "aEs": "Los pedidos a Maryland tardan de 2 a 4 días hábiles en tránsito tras el despacho, y el despacho lleva de 1 a 2 días hábiles después de la confirmación del pago. Son plazos distintos. Pregunte a cualquier proveedor a qué mitad se refiere una cifra citada, porque un solo número suele ocultar una de ellas."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "How do I check a batch when it arrives?",
+        "a": "Match the lot number on the vial label to the lot number on the batch paperwork, then check that the method, test date and compound name correspond to what you ordered. Confirm whether testing covered the bulk material or the finished vials. If anything does not match, contact us before using the material.",
+        "qEs": "¿Cómo compruebo un lote cuando llega?",
+        "aEs": "Compare el número de lote de la etiqueta del vial con el número de lote de la documentación del lote y verifique que el método, la fecha del ensayo y el nombre del compuesto se correspondan con lo que pidió. Confirme si el ensayo cubrió el material a granel o los viales terminados. Si algo no coincide, contáctenos antes de usar el material."
       },
       {
-        "q": "Is it legal to buy bulk research peptides in Maryland?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "q": "Who can open a wholesale account?",
+        "a": "Verified businesses doing in vitro laboratory research, analytical testing or academic work. Applications ask for a business EIN, account details and a research-use declaration, reviewed within one business day. We do not sell to the general public.",
+        "qEs": "¿Quién puede abrir una cuenta mayorista?",
+        "aEs": "Empresas verificadas dedicadas a investigación de laboratorio in vitro, ensayo analítico o trabajo académico. La solicitud pide el EIN de la empresa, los datos de la cuenta y una declaración de uso en investigación, y se revisa en un día hábil. No vendemos al público general."
+      },
+      {
+        "q": "Do these compounds need refrigerated shipping?",
+        "a": "Not for standard orders. Compounds ship as sealed lyophilized powder, stable at ambient temperature during domestic transit. Each product’s own storage instructions take priority, and a reconstituted preparation does not inherit the dry product’s stability.",
+        "qEs": "¿Estos compuestos necesitan envío refrigerado?",
+        "aEs": "No para los pedidos estándar. Los compuestos se envían como polvo liofilizado sellado, estable a temperatura ambiente durante el tránsito nacional. Las instrucciones de almacenamiento de cada producto prevalecen, y una preparación reconstituida no hereda la estabilidad del producto seco."
+      },
+      {
+        "q": "How does peptide wholesale in Maryland work if I have not bought this way before?",
+        "a": "Apply for an account, then request pricing for the compounds and volumes you need. There is no public price list and no retail checkout, because pricing depends on compound and quantity. The minimum is ten units per product. Institutional buyers should budget time for their own procurement process, which is usually the slowest step.",
+        "qEs": "¿Cómo funciona la compra mayorista de péptidos en Maryland si nunca he comprado así?",
+        "aEs": "Solicite una cuenta y después pida precio para los compuestos y volúmenes que necesite. No hay lista de precios pública ni compra minorista, porque el precio depende del compuesto y de la cantidad. El mínimo es de diez unidades por producto. Los compradores institucionales deben prever tiempo para su propio procedimiento de adquisiciones, que suele ser el paso más lento."
+      },
+      {
+        "q": "What does a purity result actually tell me?",
+        "a": "It tells you what share of the detected material was the target peptide under the stated method, usually by HPLC peak area. It does not tell you how many milligrams of peptide are in the vial, which is a separate content measurement. It also does not establish sterility or biological activity.",
+        "qEs": "¿Qué indica realmente un resultado de pureza?",
+        "aEs": "Indica qué proporción del material detectado era el péptido objetivo bajo el método declarado, normalmente por área de pico en HPLC. No indica cuántos miligramos de péptido hay en el vial, que es una medida de contenido distinta. Tampoco acredita esterilidad ni actividad biológica."
+      },
+      {
+        "q": "Can you supply GLP-1 compounds in bulk?",
+        "a": "Yes, within the research-use terms above. Semaglutide, Tirzepatide and Retatrutide are in the catalog. Availability for a given compound and volume is confirmed at quoting, because stock moves.",
+        "qEs": "¿Pueden suministrar compuestos GLP-1 a granel?",
+        "aEs": "Sí, dentro de las condiciones de uso en investigación indicadas arriba. Semaglutide, Tirzepatide y Retatrutide están en el catálogo. La disponibilidad de un compuesto y volumen concretos se confirma al cotizar, porque el stock varía."
+      },
+      {
+        "q": "What is the turnaround on a bulk order?",
+        "a": "Dispatch runs 1 to 2 business days after payment confirmation, and Maryland transit runs 2 to 4 business days after that. Very large orders take longer, and that timeline is confirmed when the order is quoted.",
+        "qEs": "¿Cuál es el plazo de un pedido a granel?",
+        "aEs": "El despacho lleva de 1 a 2 días hábiles tras la confirmación del pago, y el tránsito a Maryland es de 2 a 4 días hábiles después. Los pedidos muy grandes tardan más, y ese plazo se confirma al cotizar el pedido."
       }
     ],
-    "researchInstitutions": "Maryland hosts the National Institutes of Health (NIH) headquarters in Bethesda, the FDA's primary campus in White Oak, and leading state universities and Hospital in Baltimore — together representing one of the most significant concentrations of biomedical research and regulatory infrastructure in the world.",
-    "universities": "leading state universities and the leading state universities lead the state's academic research output, both maintaining biomedical research programs among the most well-funded and internationally recognized in the country.",
-    "biotechOverview": "Maryland's biotech corridor, anchored by the NIH, FDA, and Johns Hopkins, is among the most research-dense regions in the United States, supporting a substantial base of biotech companies, CROs, and independent research organizations across the Baltimore–Washington corridor.",
-    "industriesWeSupply": "We supply biotech firms, CROs, university and hospital-affiliated research labs, and compounding pharmacies across Maryland, concentrated in the Baltimore–Washington research corridor."
+    "researchInstitutions": "Maryland research activity concentrates along the Baltimore to Washington corridor, from Baltimore through Bethesda, Rockville and Columbia. Accounts are open to research organizations and laboratories buying on a business account. Eligibility is decided at application review, not by the type of organization.",
+    "universities": "Academic and institutional buyers in Maryland open an account on the same basis as any other business. Purchasing usually runs through an institution’s own procurement process, which is slower than a card payment and worth starting early if a project has a date attached.",
+    "biotechOverview": "Maryland’s life-sciences activity is concentrated along the Baltimore to Washington corridor, with biotechnology companies, contract research organizations and independent laboratories across it. Accounts for research businesses in those areas follow the same application and review process as every other account.",
+    "industriesWeSupply": "99 Purity Wholesale supplies wholesale research peptides in bulk to verified businesses across Maryland. Accounts cover laboratories running in vitro and analytical work, academic and institutional research buyers, analytical testing facilities, and independent research organizations, served statewide from Baltimore and the Washington suburbs out to Frederick and the Eastern Shore. Every account is supplied on one basis, which is in vitro laboratory research, analytical testing and academic use.",
+    "metaDescEs": "Péptidos al por mayor para laboratorios de Maryland. Mínimo, despacho y tránsito indicados de antemano, cuentas B2B, solo para investigación de laboratorio in vitro.",
+    "bodyP1Es": "Los compradores de Maryland se reparten a poca distancia unos de otros. Baltimore, Bethesda, Rockville, Gaithersburg, Columbia, Frederick y Annapolis están a unos noventa minutos entre sí, de modo que la mayor parte del estado recibe con el mismo calendario de transportista.",
+    "bodyP2Es": "Los compuestos se producen conforme a una especificación de pureza del 99% por HPLC, medida por lote en lugar de prometerse de antemano. La cromatografía líquida de alta resolución informa la pureza como proporción del área de pico integrada bajo un método declarado, y la espectrometría de masas respalda la confirmación de identidad. Identidad, pureza y contenido son tres medidas distintas, registradas frente al lote que describen junto con el método, la fecha del ensayo y el identificador de lote. Ninguna de ellas acredita esterilidad, actividad biológica ni idoneidad para su uso en una persona o un animal.",
+    "bodyP3Es": "Los pedidos a direcciones de Maryland tardan de 2 a 4 días hábiles en tránsito una vez despachados. El despacho lleva de 1 a 2 días hábiles tras la confirmación del pago, por lo que un pedido típico llega en aproximadamente una semana. Las cuentas mayoristas se abren a empresas verificadas después de una revisión de la solicitud, y el precio se cotiza en lugar de publicarse, porque depende del compuesto y del volumen.",
+    "whyUsEs": [
+      "Envío nacional sin trámite aduanero. Los pedidos salen desde Estados Unidos hacia cualquier dirección de Maryland, desde Baltimore y los suburbios de Washington hasta Frederick y la Eastern Shore.",
+      "Qué cuenta realmente el mínimo. Diez unidades por producto. Pregunte si el mínimo de un proveedor es por producto, por SKU o por pedido, porque la misma cifra significa tres cosas distintas.",
+      "Despacho y tránsito indicados por separado. El despacho lleva de 1 a 2 días hábiles tras la confirmación del pago, y el tránsito a Maryland es de 2 a 4 días hábiles después. Una sola cifra combinada suele ocultar cuál de las dos mitades se está prometiendo.",
+      "Qué cubre la documentación del lote. Identidad, pureza y contenido son tres medidas distintas, y un documento puede informar una sin las otras. Pregunte cuál aporta el proveedor y para qué lote.",
+      "Quién puede abrir cuenta, y cómo se comprueba. Las cuentas son para empresas verificadas dedicadas a investigación de laboratorio in vitro, ensayo analítico y trabajo académico. La revisión confirma la empresa y el uso previsto antes de abrir la cuenta."
+    ],
+    "researchInstitutionsEs": "La actividad investigadora de Maryland se concentra a lo largo del corredor Baltimore-Washington, desde Baltimore hasta Bethesda, Rockville y Columbia. Las cuentas están abiertas a organizaciones de investigación y laboratorios que compran con una cuenta de empresa. La elegibilidad se decide en la revisión de la solicitud, no por el tipo de organización.",
+    "universitiesEs": "Los compradores académicos e institucionales de Maryland abren cuenta en las mismas condiciones que cualquier otra empresa. Las compras suelen tramitarse por el procedimiento de adquisiciones de la propia institución, que es más lento que un pago con tarjeta y conviene iniciar con antelación si el proyecto tiene una fecha.",
+    "biotechOverviewEs": "La actividad de ciencias de la vida de Maryland se concentra a lo largo del corredor Baltimore-Washington, con empresas de biotecnología, organizaciones de investigación por contrato y laboratorios independientes repartidos por él. Las cuentas de empresas de investigación de esas zonas siguen el mismo proceso de solicitud y revisión que cualquier otra cuenta.",
+    "industriesWeSupplyEs": "99 Purity Wholesale suministra péptidos de investigación al por mayor a granel a empresas verificadas de todo Maryland. Las cuentas incluyen laboratorios que realizan trabajo in vitro y analítico, compradores académicos e institucionales, instalaciones de ensayo analítico y organizaciones de investigación independientes, atendidos en todo el estado desde Baltimore y los suburbios de Washington hasta Frederick y la Eastern Shore. Cada cuenta se suministra sobre una única base, que es investigación de laboratorio in vitro, ensayo analítico y uso académico.",
+    "logisticsDetailsEs": "Los pedidos salen de nuestra instalación en EE. UU. hacia cualquier dirección de Maryland, desde Baltimore y los suburbios de Washington hasta Frederick y la Eastern Shore, con un tránsito por transportista prioritario de 2 a 4 días hábiles tras el despacho. El tránsito es el tiempo del transportista después del despacho, no el tiempo total desde el pedido. El envío es solo nacional, por lo que no hay trámite aduanero. Los compuestos se envían como polvo liofilizado sellado, que por lo general es estable a temperatura ambiente durante el tránsito nacional, y las instrucciones de almacenamiento de cada producto prevalecen sobre cualquier regla general."
   },
   {
     "slug": "massachusetts",
@@ -2009,9 +2061,9 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Massachusetts — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Massachusetts | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Massachusetts. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Massachusetts's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Massachusetts, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Massachusetts for verified businesses. U.S. made, third-party tested by HPLC, in vitro research use only. Request pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Massachusetts. We sell wholesale peptides in Massachusetts to laboratories, companies and institutions that buy research compounds as a business. Every product is made in the United States and sold for in vitro research only. Accounts are open to verified businesses, not to the general public. You can see the catalog before you apply, and request pricing for the volumes you actually order.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Massachusetts. Vendemos péptidos al por mayor en Massachusetts a laboratorios, empresas e instituciones que compran compuestos de investigación como empresa. Cada producto se fabrica en Estados Unidos y se vende únicamente para investigación in vitro. Las cuentas están abiertas a empresas verificadas, no al público general. Puede ver el catálogo antes de solicitar la cuenta y pedir precio para los volúmenes que realmente va a pedir.",
     "popularProducts": [
       "Retatrutide",
       "Semax",
@@ -2023,38 +2075,110 @@
       "bulk research peptides Massachusetts",
       "GLP-1 peptides wholesale Massachusetts"
     ],
-    "bodyP1": "Massachusetts is home to the world's most concentrated biotech hub — Kendall Square in Cambridge — anchored by MIT, leading state universities, and the prominent research institutes, making it the single most research-dense market we serve and the one where our documentation standard faces the highest scrutiny.",
-    "bodyP2": "Every compound distributed to Massachusetts-based accounts is synthesized domestically to a strict ≥99% purity threshold and independently verified by third-party U.S. laboratories via HPLC and mass spectrometry, with a batch-matched Certificate of Analysis included in every shipment — not a manufacturer datasheet, but underlying analytical data available on request. Biotech startups, CROs, and university-affiliated labs across the Cambridge–Boston corridor rely on this documentation to defend their own published results.",
-    "bodyP3": "Massachusetts-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 2 to 3 business days statewide, and orders are processed within 1 to 2 business days of payment confirmation. Given the volume this corridor generates, we extend our most competitive tiered pricing here, and established biotech and CRO accounts frequently qualify for Net-30 terms.",
+    "bodyP1": "Cambridge and Boston hold one of the densest concentrations of life-sciences work in the United States, with Kendall Square in Cambridge at the centre of it. Massachusetts supports a large public and private university research base, with funded biomedical and pharmaceutical-sciences programs across the state. That is a description of the state rather than a statement about who holds an account with us.",
+    "bodyP2": "Every batch is tested by a third-party laboratory in the United States. Purity is measured by reversed-phase HPLC and reported as a share of total peak area. Molecular mass is confirmed by mass spectrometry, which checks identity. Those two results answer two different questions. Purity is how much of the material is the target compound. Identity is whether the target compound is the one you ordered. Neither result establishes sterility, endotoxin levels, content per vial, or suitability for any use in a person. A purity figure is a measurement, not a safety finding.",
+    "bodyP3": "Peptide wholesale in Massachusetts runs in four steps. Apply with your business EIN or international equivalent and a description of your research use, and most applications are reviewed within one business day. Once verified, request pricing for the volumes you expect, because pricing is quoted rather than published. Orders dispatch 1 to 2 business days after payment clears, and transit to Massachusetts then takes 2 to 4 business days with a domestic carrier. Every shipment carries documentation for the batch supplied.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Massachusetts",
-      "Tiered wholesale pricing for B2B buyers"
+      "Ask for the certificate that matches your actual lot. Not a sample document and not a product page figure. The lot number on the paperwork should match the lot number on the vial you receive.",
+      "Ask which test produced the purity number. HPLC measures purity as a share of peak area. Mass spectrometry confirms molecular mass, which is identity. They answer different questions, and neither one establishes sterility, content per vial, or fitness for any use in a person.",
+      "Ask for the dispatch rule and the transit time separately. One is how long the supplier takes to hand the parcel over. The other is how long the carrier takes. A single combined number hides which part is the supplier’s responsibility.",
+      "Ask what the minimum actually counts. Minimums are quoted per product, per SKU, per order, or against a monthly total. Those are four different commitments. Get the basis in writing, not just the number.",
+      "Ask for the payment terms before you negotiate price. Which methods are accepted, and if terms are offered, what starts the clock and what qualifies an account for them.",
+      "Ask what the research-use restriction means for your organization. A supplier selling for in vitro research only is not supplying material for human use, whatever the compound is. If your intended use does not fit that, the supplier is wrong for you, and a disclaimer does not change it."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Massachusetts.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Massachusetts, completely bypassing international customs delays.",
+    "logisticsDetails": "Shipping from inside the United States means no customs step and no import delay. Orders route to Massachusetts through the Northeast lane, with transit of 2 to 4 business days after dispatch. Peptides ship lyophilized, which means freeze-dried to a solid powder, and removing water slows the chemical processes that degrade peptides in solution. Lyophilized material is more tolerant of transit conditions than material in solution, which is not the same as being indifferent to heat, and stability varies between compounds. Storage and handling instructions ship with the order.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Massachusetts?",
-        "a": "Orders shipped to Massachusetts typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does delivery to Massachusetts take?",
+        "a": "Dispatch takes 1 to 2 business days after payment clears. Transit to Massachusetts then takes 2 to 4 business days. Those are two separate clocks and we quote them separately so you know which part is ours.",
+        "qEs": "¿Cuánto tarda la entrega en Massachusetts?",
+        "aEs": "El despacho lleva de 1 a 2 días hábiles tras la confirmación del pago. El tránsito a Massachusetts tarda luego de 2 a 4 días hábiles. Son dos plazos distintos y los indicamos por separado para que sepa qué parte nos corresponde."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "How do I verify the batch I am actually receiving?",
+        "a": "Ask sales for the certificate matching the lot you are quoted, before you order. When the parcel arrives, check the lot number on the document against the lot number on the vial. If they do not match, tell us before you use the material.",
+        "qEs": "¿Cómo verifico el lote que voy a recibir?",
+        "aEs": "Pida a ventas el certificado correspondiente al lote que le cotizan, antes de pedir. Cuando llegue el paquete, compruebe el número de lote del documento con el del vial. Si no coinciden, avísenos antes de usar el material."
       },
       {
-        "q": "Is it legal to buy bulk research peptides in Massachusetts?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "q": "Where do your products come from?",
+        "a": "They are synthesized in the United States by solid-phase peptide synthesis, then tested for purity and identity by a third-party U.S. laboratory before release.",
+        "qEs": "¿De dónde provienen sus productos?",
+        "aEs": "Se sintetizan en Estados Unidos mediante síntesis de péptidos en fase sólida y después se analizan su pureza e identidad en un laboratorio independiente estadounidense antes de su liberación."
+      },
+      {
+        "q": "What do I need to open a wholesale account?",
+        "a": "A business EIN or international equivalent, a completed application describing your research use, and confirmation that the use is in vitro only. We do not sell to the general public. Most applications are reviewed within one business day.",
+        "qEs": "¿Qué necesito para abrir una cuenta mayorista?",
+        "aEs": "El EIN de la empresa o su equivalente internacional, una solicitud completa que describa su uso en investigación y la confirmación de que el uso es exclusivamente in vitro. No vendemos al público general. La mayoría de las solicitudes se revisan en un día hábil."
+      },
+      {
+        "q": "How do I buy wholesale peptides in Massachusetts without an account?",
+        "a": "You cannot. Every order runs through an approved business account, which is how the in vitro only restriction is enforced. Applications take about a day, so it is rarely the thing that delays an order.",
+        "qEs": "¿Cómo compro péptidos al por mayor en Massachusetts sin una cuenta?",
+        "aEs": "No es posible. Todo pedido se tramita mediante una cuenta de empresa aprobada, que es la forma de hacer cumplir la restricción de uso exclusivamente in vitro. Las solicitudes tardan en torno a un día, por lo que rara vez es lo que retrasa un pedido."
+      },
+      {
+        "q": "How should I tell a legitimate peptide supplier from a bad one?",
+        "a": "Ask for a lot-matched certificate before you buy, and check it names the testing laboratory and the method. Ask for the minimum, the payment terms and the dispatch rule in writing. Ask what the purity figure does not establish. A supplier who answers all four plainly is showing you how to check them, which is different from asking you to trust them.",
+        "qEs": "¿Cómo distingo a un proveedor de péptidos legítimo de uno que no lo es?",
+        "aEs": "Pida un certificado vinculado al lote antes de comprar y compruebe que nombra el laboratorio de ensayo y el método. Pida por escrito el mínimo, las condiciones de pago y la regla de despacho. Pregunte qué no acredita la cifra de pureza. Un proveedor que responde con claridad a las cuatro cosas le está mostrando cómo comprobarlo, lo que no es lo mismo que pedirle que confíe."
+      },
+      {
+        "q": "What is the minimum order?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment. Pricing is quoted against the volume you actually expect to order, so tell us the real number rather than the minimum.",
+        "qEs": "¿Cuál es el pedido mínimo?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual. El precio se cotiza contra el volumen que realmente prevé pedir, así que indíquenos la cifra real en lugar del mínimo."
+      },
+      {
+        "q": "Which payment methods do you accept?",
+        "a": "Accepted payment methods are confirmed during account review and named on your quote, because they vary by account type. Raise any requirement your finance team has during the application rather than at the first order.",
+        "qEs": "¿Qué métodos de pago aceptan?",
+        "aEs": "Los métodos de pago aceptados se confirman durante la revisión de la cuenta y se indican en su cotización, porque varían según el tipo de cuenta. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido."
+      },
+      {
+        "q": "What does research use only mean for my order?",
+        "a": "It means the material is sold for in vitro laboratory research, analytical testing and educational use, and for nothing else. It is not for human or veterinary use, diagnosis or treatment. The restriction applies to every compound we sell, including the metabolic ones.",
+        "qEs": "¿Qué significa uso exclusivo en investigación para mi pedido?",
+        "aEs": "Significa que el material se vende para investigación de laboratorio in vitro, ensayo analítico y uso educativo, y para nada más. No es para uso humano ni veterinario, ni para diagnóstico o tratamiento. La restricción se aplica a todos los compuestos que vendemos, incluidos los metabólicos."
+      },
+      {
+        "q": "Do you ship to Boston and Cambridge specifically?",
+        "a": "Yes, and to anywhere else in Massachusetts on the same terms. No part of the state is priced or routed differently. Every Massachusetts address runs through the Northeast lane.",
+        "qEs": "¿Envían específicamente a Boston y Cambridge?",
+        "aEs": "Sí, y a cualquier otro punto de Massachusetts en las mismas condiciones. Ninguna parte del estado tiene precio ni ruta distintos. Todas las direcciones de Massachusetts se encaminan por la ruta del Noreste."
+      },
+      {
+        "q": "What happens if a shipment is delayed?",
+        "a": "Contact your account manager with the order number. We can tell you whether the delay is on our side before dispatch or with the carrier in transit, which determines what can be done about it.",
+        "qEs": "¿Qué ocurre si un envío se retrasa?",
+        "aEs": "Contacte a su gestor de cuenta con el número de pedido. Podemos decirle si el retraso está de nuestro lado antes del despacho o con el transportista en tránsito, lo que determina qué puede hacerse."
       }
     ],
-    "researchInstitutions": "Kendall Square in Cambridge is widely regarded as the most concentrated biotech research district in the world, home to the prominent research institutes of MIT and Harvard, dozens of major pharmaceutical R&D campuses, and hundreds of biotech startups and CROs.",
-    "universities": "leading state universities and the prominent research institutes of Technology anchor the state's academic research output, jointly operating the prominent research institutes alongside deeply funded biomedical and pharmaceutical-sciences programs across both campuses.",
-    "biotechOverview": "The Cambridge–Boston biotech corridor is the largest and most mature life-sciences cluster in the world by concentration, combining elite academic research, dense venture capital, and the highest concentration of pharmaceutical company R&D campuses of any U.S. metro area.",
-    "industriesWeSupply": "We supply biotech startups, CROs, university and hospital-affiliated research labs, and compounding pharmacies across Massachusetts, with the heaviest concentration of demand in the Cambridge–Boston corridor."
+    "researchInstitutions": "Cambridge and Boston hold one of the densest concentrations of life-sciences work in the United States. Kendall Square in Cambridge sits at the centre of it. Accounts are open to research organizations and laboratories buying on a business account, and eligibility is decided at application review rather than by the type of organization.",
+    "universities": "Massachusetts supports a large public and private university research base, with funded biomedical and pharmaceutical-sciences programs across the state. Laboratory groups attached to that base buy research compounds the same way any other verified business does, through an approved wholesale account.",
+    "biotechOverview": "Massachusetts life-sciences work spans biotechnology companies, contract research organizations and independent laboratories, concentrated in the Cambridge and Boston corridor and extending out to Worcester, Springfield and Lowell. Accounts for research businesses in those areas follow the same application and review process as every other account.",
+    "industriesWeSupply": "As a wholesale peptide supplier in Massachusetts, we open accounts to businesses and institutions that buy research compounds for in vitro work. That covers laboratories running in vitro and analytical work, biotechnology companies, contract research organizations and university-affiliated research groups, where the buyer is a verified business and the use is in vitro only. Buyers anywhere in Massachusetts order on the same terms, and wholesale peptide buyers in Boston, Cambridge, Worcester, Springfield and Lowell all route through the same Northeast lane.",
+    "metaDescEs": "Péptidos al por mayor en Massachusetts para empresas verificadas. Fabricados en EE. UU., analizados por HPLC en laboratorios independientes, solo para investigación in vitro.",
+    "bodyP1Es": "Cambridge y Boston concentran una de las mayores densidades de trabajo en ciencias de la vida de Estados Unidos, con Kendall Square, en Cambridge, en su centro. Massachusetts sostiene una amplia base de investigación universitaria pública y privada, con programas financiados de ciencia biomédica y farmacéutica por todo el estado. Esto describe el estado, no quién tiene una cuenta con nosotros.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos. La pureza se mide por HPLC en fase reversa y se informa como proporción del área total de pico. La masa molecular se confirma por espectrometría de masas, que verifica la identidad. Esos dos resultados responden preguntas distintas. La pureza es cuánto del material es el compuesto objetivo. La identidad es si el compuesto objetivo es el que usted pidió. Ninguno de los dos acredita esterilidad, niveles de endotoxinas, contenido por vial ni idoneidad para ningún uso en una persona. Una cifra de pureza es una medida, no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Massachusetts se desarrolla en cuatro pasos. Solicite la cuenta con el EIN de su empresa o su equivalente internacional y una descripción de su uso en investigación; la mayoría de las solicitudes se revisan en un día hábil. Una vez verificado, pida precio para los volúmenes que prevea, porque el precio se cotiza en lugar de publicarse. Los pedidos se despachan de 1 a 2 días hábiles después de que se confirme el pago, y el tránsito a Massachusetts tarda luego de 2 a 4 días hábiles con un transportista nacional. Cada envío lleva la documentación del lote suministrado.",
+    "whyUsEs": [
+      "Pida el certificado que corresponde a su lote real. No un documento de muestra ni una cifra de la página de producto. El número de lote de la documentación debe coincidir con el del vial que recibe.",
+      "Pregunte qué ensayo produjo la cifra de pureza. El HPLC mide la pureza como proporción del área de pico. La espectrometría de masas confirma la masa molecular, que es la identidad. Responden preguntas distintas, y ninguno acredita esterilidad, contenido por vial ni aptitud para ningún uso en una persona.",
+      "Pida la regla de despacho y el tiempo de tránsito por separado. Uno es cuánto tarda el proveedor en entregar el paquete. El otro es cuánto tarda el transportista. Un único número combinado oculta qué parte es responsabilidad del proveedor.",
+      "Pregunte qué cuenta realmente el mínimo. Los mínimos se fijan por producto, por SKU, por pedido o contra un total mensual. Son cuatro compromisos distintos. Consiga la base por escrito, no solo la cifra.",
+      "Pida las condiciones de pago antes de negociar el precio. Qué métodos se aceptan y, si se ofrecen plazos, qué inicia el cómputo y qué hace que una cuenta pueda acogerse a ellos.",
+      "Pregunte qué implica la restricción de uso en investigación para su organización. Un proveedor que vende solo para investigación in vitro no suministra material para uso humano, sea cual sea el compuesto. Si su uso previsto no encaja en eso, el proveedor no le sirve, y un descargo de responsabilidad no lo cambia."
+    ],
+    "researchInstitutionsEs": "Cambridge y Boston concentran una de las mayores densidades de trabajo en ciencias de la vida de Estados Unidos. Kendall Square, en Cambridge, está en su centro. Las cuentas están abiertas a organizaciones de investigación y laboratorios que compran con una cuenta de empresa, y la elegibilidad se decide en la revisión de la solicitud, no por el tipo de organización.",
+    "universitiesEs": "Massachusetts sostiene una amplia base de investigación universitaria pública y privada, con programas financiados de ciencia biomédica y farmacéutica por todo el estado. Los grupos de laboratorio vinculados a esa base compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada.",
+    "biotechOverviewEs": "El trabajo en ciencias de la vida de Massachusetts abarca empresas de biotecnología, organizaciones de investigación por contrato y laboratorios independientes, concentrados en el corredor de Cambridge y Boston y extendiéndose hasta Worcester, Springfield y Lowell. Las cuentas de empresas de investigación de esas zonas siguen el mismo proceso de solicitud y revisión que cualquier otra cuenta.",
+    "industriesWeSupplyEs": "Como proveedor mayorista de péptidos en Massachusetts, abrimos cuentas a empresas e instituciones que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, empresas de biotecnología, organizaciones de investigación por contrato y grupos de investigación vinculados a universidades, siempre que el comprador sea una empresa verificada y el uso sea exclusivamente in vitro. Los compradores de cualquier punto de Massachusetts piden en las mismas condiciones, y los compradores mayoristas de Boston, Cambridge, Worcester, Springfield y Lowell se encaminan todos por la misma ruta del Noreste.",
+    "logisticsDetailsEs": "Enviar desde dentro de Estados Unidos significa que no hay trámite aduanero ni retraso de importación. Los pedidos se encaminan a Massachusetts por la ruta del Noreste, con un tránsito de 2 a 4 días hábiles tras el despacho. Los péptidos se envían liofilizados, es decir, secados por congelación hasta polvo sólido, y quitar el agua ralentiza los procesos químicos que degradan los péptidos en solución. El material liofilizado tolera mejor las condiciones de transporte que el material en solución, lo cual no es lo mismo que ser indiferente al calor, y la estabilidad varía entre compuestos. Las instrucciones de almacenamiento y manipulación se envían con el pedido."
   },
   {
     "slug": "michigan",
@@ -2063,9 +2187,9 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Michigan — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Michigan | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Michigan. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Michigan's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Michigan, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Michigan for research laboratories and businesses. U.S. made, third-party HPLC tested, in vitro research use only. Request pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Michigan, selling wholesale peptides in Michigan to laboratories, companies and research organizations that buy research compounds as a business. Everything is made in the United States and sold for in vitro research only. Accounts are open to verified businesses, not to the general public. You can browse the catalog before applying, and ask for pricing against the volumes you actually order.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Michigan y vende péptidos al por mayor en Michigan a laboratorios, empresas y organizaciones de investigación que compran compuestos de investigación como empresa. Todo se fabrica en Estados Unidos y se vende únicamente para investigación in vitro. Las cuentas están abiertas a empresas verificadas, no al público general. Puede consultar el catálogo antes de solicitar la cuenta y pedir precio para los volúmenes que realmente va a pedir.",
     "popularProducts": [
       "BPC-157",
       "CJC-1295",
@@ -2077,38 +2201,104 @@
       "bulk research peptides Michigan",
       "GLP-1 peptides wholesale Michigan"
     ],
-    "bodyP1": "Michigan's research base is led by the leading state universities's biomedical research programs in Ann Arbor and the prominent research institutes in Grand Rapids, alongside leading state universities's veterinary and agricultural research strength, giving 99 Purity Wholesale a dual customer base spanning academic biomedical research and veterinary-adjacent agricultural science.",
-    "bodyP2": "Every compound we distribute to Michigan-based accounts, regardless of end use, is synthesized domestically to a ≥99% purity threshold and independently verified by third-party U.S. laboratories, with the batch-specific Certificate of Analysis included in every shipment. We guarantee longitudinal batch consistency for research accounts running multi-year studies, eliminating the supply variability that comes from fragmented international brokers.",
-    "bodyP3": "Michigan-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 3 to 4 business days to Ann Arbor, Detroit, and Grand Rapids. Wholesale pricing scales in volume tiers, and B2B onboarding requires a valid Business EIN, a completed wholesale application, and a signed research-use declaration. Frequently requested compounds among our Michigan institutional partners include BPC-157 and NAD+.",
+    "bodyP1": "Michigan’s research work clusters around Ann Arbor, Detroit and Grand Rapids. We ship to all three, and to anywhere else in the state, on the same terms. BPC-157 and NAD+ are two of the compounds we are asked about most. That is a pattern in enquiries rather than a recommendation, and availability moves week to week.",
+    "bodyP2": "Every batch is tested by a third-party laboratory in the United States. Purity is measured by reversed-phase HPLC and reported as a share of total peak area. Molecular mass is confirmed by mass spectrometry, which checks identity. Those answer two different questions. Purity is how much of the material is the target compound. Identity is whether the target compound is the one you ordered. Neither establishes sterility, endotoxin levels, content per vial, or suitability for any use in a person. A purity figure is a measurement, not a safety finding.",
+    "bodyP3": "Peptide wholesale in Michigan runs through four steps. Apply with your business EIN or international equivalent and a description of your research use, and most applications are reviewed within one business day. Once verified, ask for pricing against the volumes you expect, because pricing is quoted rather than published. Orders dispatch 1 to 2 business days after payment clears, and transit to Michigan then takes 2 to 4 business days with a domestic carrier. Bulk research peptides ship with documentation for the batch supplied.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Michigan",
-      "Tiered wholesale pricing for B2B buyers"
+      "Ask for the certificate that matches your lot. Not a sample document, not a figure from a product page. The lot number on the paperwork should match the lot number on the vial that arrives.",
+      "Ask which test produced the purity number. HPLC measures purity as a share of peak area. Mass spectrometry confirms molecular mass, which is identity. They answer different questions, and neither establishes sterility, content per vial, or fitness for any use in a person.",
+      "Ask for the dispatch rule and the transit time separately. One is how long the supplier takes to hand the parcel over, the other is how long the carrier takes. A single combined number hides both.",
+      "Ask what the minimum counts. Minimums get quoted per product, per SKU, per order, or against a monthly total. Those are four different commitments. Get the basis in writing, not just the number.",
+      "Ask how terms are defined. If credit terms are offered, ask what qualifies an account and what event starts the clock, the invoice date or the delivery date.",
+      "Ask what the research-use restriction means for your organization. A supplier selling for in vitro research only is not supplying material for use in a person or an animal, whatever the compound is. If your intended use does not fit that, the supplier is wrong for you, and a disclaimer does not change it."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Michigan.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Michigan, completely bypassing international customs delays.",
+    "logisticsDetails": "Shipping from inside the United States means no customs step and no import delay. Michigan orders route through the Midwest lane, with transit of 2 to 4 business days after dispatch, whether you are in Detroit, Ann Arbor or Grand Rapids. Peptides ship lyophilized, meaning freeze-dried to a solid powder, and taking the water out slows the reactions that degrade peptides in solution. Lyophilized material tolerates transit better than material in solution, which is not the same as being indifferent to heat or cold, and stability varies between compounds. Storage and handling instructions ship with the order.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Michigan?",
-        "a": "Orders shipped to Michigan typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How do I find a legitimate wholesale peptide supplier in Michigan?",
+        "a": "Ask for four things in writing before you order. A lot-matched certificate that names the testing laboratory and the method. The minimum, and what it counts. The payment terms and what starts any credit clock. The dispatch rule, stated separately from transit. A supplier who answers all four plainly is showing you how to check them, which is different from asking you to trust them.",
+        "qEs": "¿Cómo encuentro un proveedor mayorista de péptidos legítimo en Michigan?",
+        "aEs": "Pida cuatro cosas por escrito antes de pedir. Un certificado vinculado al lote que nombre el laboratorio de ensayo y el método. El mínimo y qué cuenta. Las condiciones de pago y qué inicia cualquier cómputo de crédito. La regla de despacho, indicada por separado del tránsito. Un proveedor que responde con claridad a las cuatro le está mostrando cómo comprobarlo, lo que no es lo mismo que pedirle que confíe."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "Where can I buy wholesale peptides in Michigan?",
+        "a": "Through an approved business account. Apply with your business EIN or international equivalent and a statement of your research use, and most applications are reviewed within one business day. We do not sell to the general public, which is how the in vitro only restriction is enforced.",
+        "qEs": "¿Dónde puedo comprar péptidos al por mayor en Michigan?",
+        "aEs": "Mediante una cuenta de empresa aprobada. Solicítela con el EIN de su empresa o su equivalente internacional y una declaración de su uso en investigación; la mayoría de las solicitudes se revisan en un día hábil. No vendemos al público general, que es la forma de hacer cumplir la restricción de uso exclusivamente in vitro."
       },
       {
-        "q": "Is it legal to buy bulk research peptides in Michigan?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "q": "Where do your products come from?",
+        "a": "They are synthesized in the United States by solid-phase peptide synthesis, then tested for purity and identity by a third-party U.S. laboratory before release.",
+        "qEs": "¿De dónde provienen sus productos?",
+        "aEs": "Se sintetizan en Estados Unidos mediante síntesis de péptidos en fase sólida y después se analizan su pureza e identidad en un laboratorio independiente estadounidense antes de su liberación."
+      },
+      {
+        "q": "How do I check the batch and the COA for an order?",
+        "a": "Ask sales for the certificate matching the lot you are quoted, before you order. When the parcel arrives, check the lot number on the document against the lot number on the vial. If they do not match, tell us before using the material.",
+        "qEs": "¿Cómo compruebo el lote y el COA de un pedido?",
+        "aEs": "Pida a ventas el certificado correspondiente al lote que le cotizan, antes de pedir. Cuando llegue el paquete, compruebe el número de lote del documento con el del vial. Si no coinciden, avísenos antes de usar el material."
+      },
+      {
+        "q": "What is the total delivery time to Detroit, Ann Arbor or Grand Rapids?",
+        "a": "Two clocks, and we quote them separately so you know which part is ours. Dispatch takes 1 to 2 business days after payment clears. Transit then takes 2 to 4 business days. All three cities run on the same Midwest routing.",
+        "qEs": "¿Cuál es el plazo total de entrega a Detroit, Ann Arbor o Grand Rapids?",
+        "aEs": "Dos plazos, y los indicamos por separado para que sepa qué parte nos corresponde. El despacho lleva de 1 a 2 días hábiles tras la confirmación del pago. El tránsito tarda luego de 2 a 4 días hábiles. Las tres ciudades se encaminan por la misma ruta del Medio Oeste."
+      },
+      {
+        "q": "What is the minimum wholesale order, and what is it based on?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment, so a single-compound trial order is a real option. Pricing is quoted against the volume you actually expect, so tell us the real number rather than the minimum.",
+        "qEs": "¿Cuál es el pedido mayorista mínimo y en qué se basa?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual, así que un pedido de prueba de un solo compuesto es una opción real. El precio se cotiza contra el volumen que realmente prevé, así que indíquenos la cifra real en lugar del mínimo."
+      },
+      {
+        "q": "What payment methods apply to a Michigan account?",
+        "a": "Accepted payment methods are confirmed during account review and named on your quote, because they vary by account type. Raise anything your finance team requires during the application rather than at the first order.",
+        "qEs": "¿Qué métodos de pago se aplican a una cuenta de Michigan?",
+        "aEs": "Los métodos de pago aceptados se confirman durante la revisión de la cuenta y se indican en su cotización, porque varían según el tipo de cuenta. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido."
+      },
+      {
+        "q": "How are lyophilized peptides shipped through a Michigan winter?",
+        "a": "Compounds ship as a lyophilized dry powder, and the two things that harm dry peptide in transit are moisture and sustained heat. Dry powder tolerates cold better than sustained heat, so a January shipment is generally a smaller concern than a July one. Tolerance is not immunity and it varies between compounds. Handling instructions ship with every order, and if a parcel will sit outdoors at an unattended address, tell sales before you order.",
+        "qEs": "¿Cómo se envían los péptidos liofilizados durante el invierno de Michigan?",
+        "aEs": "Los compuestos se envían como polvo seco liofilizado, y las dos cosas que dañan un péptido seco en tránsito son la humedad y el calor sostenido. El polvo seco tolera el frío mejor que el calor sostenido, por lo que un envío de enero suele preocupar menos que uno de julio. La tolerancia no es inmunidad y varía entre compuestos. Las instrucciones de manipulación se envían con cada pedido y, si un paquete va a quedar a la intemperie en una dirección sin nadie que lo reciba, avise a ventas antes de pedir."
+      },
+      {
+        "q": "What does research use only mean for my order?",
+        "a": "It means the material is sold for in vitro laboratory research, analytical testing and educational use, and nothing else. Not for use in people or animals, not for diagnosis, not for treatment. The restriction covers every compound we sell, including the metabolic ones.",
+        "qEs": "¿Qué significa uso exclusivo en investigación para mi pedido?",
+        "aEs": "Significa que el material se vende para investigación de laboratorio in vitro, ensayo analítico y uso educativo, y para nada más. No para uso en personas o animales, ni para diagnóstico, ni para tratamiento. La restricción cubre todos los compuestos que vendemos, incluidos los metabólicos."
+      },
+      {
+        "q": "What happens if a shipment is delayed?",
+        "a": "Contact your account manager with the order number. We can tell you whether the delay sits with us before dispatch or with the carrier in transit, which decides what can be done about it.",
+        "qEs": "¿Qué ocurre si un envío se retrasa?",
+        "aEs": "Contacte a su gestor de cuenta con el número de pedido. Podemos decirle si el retraso está de nuestro lado antes del despacho o con el transportista en tránsito, lo que determina qué puede hacerse."
       }
     ],
-    "researchInstitutions": "The leading state universities's biomedical research programs in Ann Arbor and the prominent research institutes in Grand Rapids anchor the state's research infrastructure, complemented by leading state universities's leading state universities and leading state universities's programs in Detroit.",
-    "universities": "The leading state universities, leading state universities, and leading state universities collectively represent one of the Midwest's most substantial academic research bases, spanning biomedical science, veterinary medicine, and pharmaceutical sciences.",
-    "biotechOverview": "Michigan's life-sciences sector combines Ann Arbor's academic-research strength with the prominent research institutes's independent biomedical research program in Grand Rapids, giving the state a research profile that extends beyond its traditional automotive-industry identity.",
-    "industriesWeSupply": "We supply university and hospital-affiliated research labs, veterinary research organizations, compounding pharmacies, and wellness clinics across Michigan, from Ann Arbor and Detroit to Grand Rapids. Compounds frequently sourced by our Michigan accounts include BPC-157 and NAD+."
+    "researchInstitutions": "Michigan research activity clusters around Ann Arbor, Detroit and Grand Rapids. That geography is why Michigan buyers exist, and it says nothing about who holds an account with us. Accounts are open to research organizations and laboratories buying on a business account, and eligibility is decided at application review rather than by the type of organization.",
+    "universities": "Michigan supports a large public and private university research base, with funded programs across biomedical science, pharmaceutical science and engineering. Laboratory groups attached to that base buy research compounds the same way any other verified business does, through an approved wholesale account. No institution is named on this page, because naming one beside a supplier’s logo implies a relationship that would need evidence we do not have.",
+    "biotechOverview": "Michigan life-sciences work spans biotechnology companies, contract research organizations and independent laboratories, with activity concentrated between Ann Arbor, Detroit and Grand Rapids. Accounts for research businesses in those areas follow the same application and review process as every other account.",
+    "industriesWeSupply": "As a wholesale peptide supplier in Michigan, we open accounts to businesses and research organizations buying research compounds for in vitro work. That covers laboratories running in vitro and analytical work, biotechnology companies, contract research organizations and university-affiliated research groups, where the buyer is a verified business and the use is in vitro only. Wholesale peptides in Michigan are supplied on one basis, which is in vitro laboratory research, analytical testing and academic use.",
+    "metaDescEs": "Péptidos al por mayor en Michigan para laboratorios y empresas de investigación. Fabricados en EE. UU., analizados por HPLC en laboratorios independientes, solo para investigación in vitro.",
+    "bodyP1Es": "El trabajo de investigación de Michigan se agrupa en torno a Ann Arbor, Detroit y Grand Rapids. Enviamos a las tres ciudades, y a cualquier otro punto del estado, en las mismas condiciones. BPC-157 y NAD+ son dos de los compuestos por los que más nos preguntan. Es un patrón de las consultas, no una recomendación, y la disponibilidad varía de una semana a otra.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos. La pureza se mide por HPLC en fase reversa y se informa como proporción del área total de pico. La masa molecular se confirma por espectrometría de masas, que verifica la identidad. Eso responde dos preguntas distintas. La pureza es cuánto del material es el compuesto objetivo. La identidad es si el compuesto objetivo es el que usted pidió. Ninguno acredita esterilidad, niveles de endotoxinas, contenido por vial ni idoneidad para ningún uso en una persona. Una cifra de pureza es una medida, no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Michigan se desarrolla en cuatro pasos. Solicite la cuenta con el EIN de su empresa o su equivalente internacional y una descripción de su uso en investigación; la mayoría de las solicitudes se revisan en un día hábil. Una vez verificado, pida precio para los volúmenes que prevea, porque el precio se cotiza en lugar de publicarse. Los pedidos se despachan de 1 a 2 días hábiles después de que se confirme el pago, y el tránsito a Michigan tarda luego de 2 a 4 días hábiles con un transportista nacional. Los péptidos de investigación a granel se envían con la documentación del lote suministrado.",
+    "whyUsEs": [
+      "Pida el certificado que corresponde a su lote. No un documento de muestra ni una cifra de la página de producto. El número de lote de la documentación debe coincidir con el del vial que llega.",
+      "Pregunte qué ensayo produjo la cifra de pureza. El HPLC mide la pureza como proporción del área de pico. La espectrometría de masas confirma la masa molecular, que es la identidad. Responden preguntas distintas, y ninguno acredita esterilidad, contenido por vial ni aptitud para ningún uso en una persona.",
+      "Pida la regla de despacho y el tiempo de tránsito por separado. Uno es cuánto tarda el proveedor en entregar el paquete, el otro es cuánto tarda el transportista. Un único número combinado oculta los dos.",
+      "Pregunte qué cuenta el mínimo. Los mínimos se fijan por producto, por SKU, por pedido o contra un total mensual. Son cuatro compromisos distintos. Consiga la base por escrito, no solo la cifra.",
+      "Pregunte cómo se definen los plazos. Si se ofrecen condiciones de crédito, pregunte qué hace que una cuenta pueda acogerse a ellas y qué hecho inicia el cómputo, la fecha de factura o la de entrega.",
+      "Pregunte qué implica la restricción de uso en investigación para su organización. Un proveedor que vende solo para investigación in vitro no suministra material para uso en una persona o un animal, sea cual sea el compuesto. Si su uso previsto no encaja en eso, el proveedor no le sirve, y un descargo de responsabilidad no lo cambia."
+    ],
+    "researchInstitutionsEs": "La actividad investigadora de Michigan se agrupa en torno a Ann Arbor, Detroit y Grand Rapids. Esa geografía explica por qué existen compradores en Michigan y no dice nada sobre quién tiene una cuenta con nosotros. Las cuentas están abiertas a organizaciones de investigación y laboratorios que compran con una cuenta de empresa, y la elegibilidad se decide en la revisión de la solicitud, no por el tipo de organización.",
+    "universitiesEs": "Michigan sostiene una amplia base de investigación universitaria pública y privada, con programas financiados en ciencia biomédica, ciencia farmacéutica e ingeniería. Los grupos de laboratorio vinculados a esa base compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada. En esta página no se nombra ninguna institución, porque nombrar una junto al logotipo de un proveedor insinúa una relación que requeriría pruebas que no tenemos.",
+    "biotechOverviewEs": "El trabajo en ciencias de la vida de Michigan abarca empresas de biotecnología, organizaciones de investigación por contrato y laboratorios independientes, con la actividad concentrada entre Ann Arbor, Detroit y Grand Rapids. Las cuentas de empresas de investigación de esas zonas siguen el mismo proceso de solicitud y revisión que cualquier otra cuenta.",
+    "industriesWeSupplyEs": "Como proveedor mayorista de péptidos en Michigan, abrimos cuentas a empresas y organizaciones de investigación que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, empresas de biotecnología, organizaciones de investigación por contrato y grupos de investigación vinculados a universidades, siempre que el comprador sea una empresa verificada y el uso sea exclusivamente in vitro. Los péptidos al por mayor en Michigan se suministran sobre una única base, que es investigación de laboratorio in vitro, ensayo analítico y uso académico.",
+    "logisticsDetailsEs": "Enviar desde dentro de Estados Unidos significa que no hay trámite aduanero ni retraso de importación. Los pedidos de Michigan se encaminan por la ruta del Medio Oeste, con un tránsito de 2 a 4 días hábiles tras el despacho, tanto si está en Detroit como en Ann Arbor o Grand Rapids. Los péptidos se envían liofilizados, es decir, secados por congelación hasta polvo sólido, y quitar el agua ralentiza las reacciones que degradan los péptidos en solución. El material liofilizado tolera el transporte mejor que el material en solución, lo cual no es lo mismo que ser indiferente al calor o al frío, y la estabilidad varía entre compuestos. Las instrucciones de almacenamiento y manipulación se envían con el pedido."
   },
   {
     "slug": "minnesota",
@@ -2117,9 +2307,9 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Minnesota — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Minnesota | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Minnesota. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Minnesota's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Minnesota, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Minnesota for research laboratories and businesses. U.S. made, third-party HPLC tested, in vitro research use only. Get pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Minnesota, selling wholesale peptides in Minnesota to verified businesses and research organizations that buy research compounds in bulk. Every compound is synthesized in the United States and supplied for in vitro research only. Accounts are reviewed within one business day, and approved buyers see pricing against the volumes they actually order rather than a shelf price. You can browse the full catalog before you apply.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Minnesota y vende péptidos al por mayor en Minnesota a empresas verificadas y organizaciones de investigación que compran compuestos de investigación a granel. Cada compuesto se sintetiza en Estados Unidos y se suministra únicamente para investigación in vitro. Las cuentas se revisan en un día hábil, y los compradores aprobados ven precios ajustados a los volúmenes que realmente piden en lugar de un precio de catálogo. Puede consultar el catálogo completo antes de solicitar la cuenta.",
     "popularProducts": [
       "DSIP",
       "Ipamorelin",
@@ -2131,49 +2321,127 @@
       "bulk research peptides Minnesota",
       "GLP-1 peptides wholesale Minnesota"
     ],
-    "bodyP1": "Minnesota is home to major regional medical centers in Rochester and Minneapolis–St. Paul's 'Medical Alley' — one of the largest medical-device and life-sciences clusters in the country — and the medical-device companies, hospital-affiliated labs, and compounding pharmacies we supply here operate in an environment that treats documentation as non-negotiable, not optional.",
-    "bodyP2": "Every compound distributed to Minnesota-based accounts is backed by independent, third-party laboratory verification via HPLC and mass spectrometry, with a batch-matched Certificate of Analysis provided as standard practice. For a medical-device company whose downstream product depends on verifiable input-material purity, self-certified manufacturer claims are simply not an acceptable substitute.",
-    "bodyP3": "Minnesota-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 3 to 4 business days to the Twin Cities and Rochester, with orders processed within 1 to 2 business days of payment confirmation. Wholesale pricing is tiered by volume, and Net-30 terms are available to established institutional accounts.",
+    "bodyP1": "Minnesota’s research activity concentrates in two places. The Twin Cities hold one of the country’s denser medical-device and life-sciences clusters, known regionally as Medical Alley. Rochester is a major clinical-research centre in its own right, with activity that runs alongside the metro rather than inside it. That geography is why Minnesota buyers exist, and it is a description of the state rather than a statement about who holds an account with us.",
+    "bodyP2": "Every batch is tested by an independent third-party laboratory in the United States before it enters inventory. Reversed-phase HPLC separates the sample into its components and reports purity as a share of total peak area, at a 99% specification. Mass spectrometry measures molecular mass and confirms identity, because a sample can be highly pure and still be the wrong molecule. Neither test establishes sterility, endotoxin levels, net peptide content, or suitability for any use in a person. Purity, identity and content are three separate measurements, and a purity figure is a measurement rather than a safety finding.",
+    "bodyP3": "Peptide wholesale in Minnesota runs through four steps. Apply with your business EIN or international equivalent, proof of valid U.S. business registration, and a description of your intended in vitro research use. Once your account is approved, request pricing against the volumes you expect, because prices are not published and four volume bands run from one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Domestic orders ship within 1 to 2 business days after payment confirmation, and delivery to Minnesota then takes 2 to 4 business days by priority domestic carrier. Those are two separate clocks, and every shipment carries documentation for the batch supplied.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Minnesota",
-      "Tiered wholesale pricing for B2B buyers"
+      "Everything is made in the United States. Compounds are built by solid-phase peptide synthesis at a domestic facility. Nothing is imported and resold, so your order does not cross a border before it reaches you.",
+      "Purity is measured by a laboratory we do not own. Every batch goes to an independent third-party U.S. laboratory before it enters inventory. Reversed-phase HPLC reports purity at a 99% specification, and mass spectrometry confirms molecular identity separately. We treat in-house-only testing as a conflict of interest.",
+      "You can see the certificate before you buy. A certificate of analysis is available on request ahead of an order, so you are not asked to take the purity figure on trust.",
+      "The minimum is small and the basis is stated. Ten units, which is one kit, per product. Not per order and not against a monthly total. A single-product trial order is a real option.",
+      "Volume pricing is published as a structure, not a mystery. Four bands run from one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Rates come with account approval, because a quote reflects your actual volume rather than a list price.",
+      "Account review takes one business day. Not a week, and not an open-ended wait while someone decides whether you qualify."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Minnesota.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Minnesota, completely bypassing international customs delays.",
+    "logisticsDetails": "Every Minnesota address runs on the same Midwest routing, with transit of 2 to 4 business days after dispatch. Minneapolis, St. Paul, Rochester and Duluth are quoted on identical terms, and nothing is priced or routed differently by city. A rural address in the north of the state is served the same way as one in the metro. There is no Minnesota office, no Minnesota warehouse and no local inventory. Minnesota winters are worth a direct word. Lyophilized powder is more tolerant of cold than of heat, so a January delivery is generally a smaller concern than a July one. Tolerance is not indifference, and it varies between compounds, so if you are ordering to a rural Minnesota address in deep winter, ask sales and we will tell you what applies to that compound.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Minnesota?",
-        "a": "Orders shipped to Minnesota typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does wholesale peptide delivery to Minnesota take?",
+        "a": "Two clocks, quoted separately. Your order ships 1 to 2 business days after payment confirmation, then takes 2 to 4 business days in transit by priority domestic carrier. Counting from an approved account, a typical Minnesota order lands inside a week. If you need a firm date for a specific order, ask sales when you request pricing and we will confirm both figures for that shipment.",
+        "qEs": "¿Cuánto tarda la entrega mayorista de péptidos en Minnesota?",
+        "aEs": "Dos plazos, indicados por separado. Su pedido sale de 1 a 2 días hábiles tras la confirmación del pago y después tarda de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Contando desde una cuenta aprobada, un pedido típico de Minnesota llega en menos de una semana. Si necesita una fecha firme para un pedido concreto, consulte a ventas al pedir precio y le confirmaremos ambas cifras para ese envío."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "What is the minimum order for wholesale peptides in Minnesota?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment, so a single-compound trial order is a real option. Volume pricing starts above it in four bands: one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Tell sales the volume you actually expect rather than the minimum, because the quote is set against real volume.",
+        "qEs": "¿Cuál es el pedido mínimo de péptidos al por mayor en Minnesota?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual, así que un pedido de prueba de un solo compuesto es una opción real. El precio por volumen comienza por encima de ese mínimo en cuatro tramos: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Indique a ventas el volumen que realmente prevé en lugar del mínimo, porque la cotización se fija contra el volumen real."
       },
       {
         "q": "Is it legal to buy bulk research peptides in Minnesota?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "a": "We cannot answer that for your organization, and you should be wary of any supplier who does. What we can tell you is what we sell and on what terms. Everything here is supplied for in vitro laboratory research, analytical testing and educational use only. None of it is FDA-approved for use in humans or animals, and none of it may be resold to consumers. Whether your intended use is lawful for your organization depends on your licence, your jurisdiction and what you plan to do, which is a question for your own counsel rather than for us.",
+        "qEs": "¿Es legal comprar péptidos de investigación al por mayor en Minnesota?",
+        "aEs": "No podemos responder eso en nombre de su organización, y desconfíe de cualquier proveedor que lo haga. Lo que sí podemos decirle es qué vendemos y en qué condiciones. Todo lo de aquí se suministra solo para investigación de laboratorio in vitro, ensayo analítico y uso educativo. Nada está aprobado por la FDA para uso en humanos o animales, y nada puede revenderse a consumidores. Si su uso previsto es lícito para su organización depende de su licencia, su jurisdicción y lo que piense hacer, y esa es una pregunta para su propio asesor legal y no para nosotros."
+      },
+      {
+        "q": "How do I verify a batch COA before ordering?",
+        "a": "Ask sales for the certificate covering the lot you are being quoted, before you place the order. A certificate worth relying on names the testing laboratory, states the method used, and carries a lot number. When the parcel arrives, check that lot number against the number on the vial. If the two do not match, tell us before you use the material.",
+        "qEs": "¿Cómo verifico el COA de un lote antes de pedir?",
+        "aEs": "Pida a ventas el certificado que cubre el lote que le cotizan, antes de realizar el pedido. Un certificado en el que se pueda confiar nombra el laboratorio de ensayo, indica el método empleado y lleva un número de lote. Cuando llegue el paquete, compruebe ese número de lote con el del vial. Si no coinciden, avísenos antes de usar el material."
+      },
+      {
+        "q": "What payment methods does 99 Purity Wholesale accept for Minnesota orders?",
+        "a": "Accepted methods are confirmed with your quote once your account is approved, alongside pricing. Raise any requirement your finance team has during the application rather than at the first order, because it is easier to set up correctly at the start than to change later.",
+        "qEs": "¿Qué métodos de pago acepta 99 Purity Wholesale para pedidos de Minnesota?",
+        "aEs": "Los métodos aceptados se confirman con su cotización una vez aprobada la cuenta, junto con el precio. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido, porque es más fácil configurarlo bien al principio que cambiarlo después."
+      },
+      {
+        "q": "What are Net-30 terms for a Minnesota wholesale account?",
+        "a": "Any account terms that apply to you are named on your quote. We do not publish a standing credit offer here, because terms that are advertised without a definition tend to mean something different to the buyer and the seller. If payment terms matter to your purchasing process, raise them during the application and get the answer in writing before your first order.",
+        "qEs": "¿Qué son las condiciones Net-30 para una cuenta mayorista de Minnesota?",
+        "aEs": "Cualquier condición de cuenta que le aplique se indica en su cotización. No publicamos aquí una oferta de crédito permanente, porque las condiciones anunciadas sin definición suelen significar cosas distintas para el comprador y el vendedor. Si las condiciones de pago importan en su proceso de compra, plantéelas durante la solicitud y obtenga la respuesta por escrito antes de su primer pedido."
+      },
+      {
+        "q": "How are peptides shipped to Minnesota in winter?",
+        "a": "Compounds ship lyophilized, as a freeze-dried powder, which tolerates cold better than heat. A January delivery into Minnesota is generally less of a concern than a July one. That said, tolerance varies between compounds, and handling instructions ship with every order written for the compounds in that shipment. If you are ordering to a rural Minnesota address in deep winter, or want a specific compound confirmed before it ships, ask sales and we will answer for that compound rather than give you a blanket rule.",
+        "qEs": "¿Cómo se envían los péptidos a Minnesota en invierno?",
+        "aEs": "Los compuestos se envían liofilizados, como polvo secado por congelación, que tolera mejor el frío que el calor. Una entrega de enero en Minnesota suele preocupar menos que una de julio. Dicho eso, la tolerancia varía entre compuestos, y las instrucciones de manipulación se envían con cada pedido redactadas para los compuestos de ese envío. Si pide a una dirección rural de Minnesota en pleno invierno, o quiere que se confirme un compuesto concreto antes del envío, consulte a ventas y responderemos para ese compuesto en lugar de darle una regla general."
+      },
+      {
+        "q": "Which compounds are available for wholesale in Minnesota?",
+        "a": "This page lists 28 compounds in six groups: GLP-1 and metabolic, growth hormone, healing and recovery, cognitive and nootropic, longevity, and research actives. The full catalog is larger and stock changes, so browse it for current availability or ask sales to confirm a specific compound before you build an order around it.",
+        "qEs": "¿Qué compuestos están disponibles al por mayor en Minnesota?",
+        "aEs": "Esta página recoge 28 compuestos en seis grupos: GLP-1 y metabólicos, hormona del crecimiento, cicatrización y recuperación, cognitivos y nootrópicos, longevidad, y activos de investigación. El catálogo completo es más amplio y el stock cambia, así que consúltelo para ver la disponibilidad actual o pida a ventas que confirme un compuesto concreto antes de montar un pedido en torno a él."
+      },
+      {
+        "q": "What do I need to open a B2B wholesale account in Minnesota?",
+        "a": "A U.S.-based business with valid business registration, your EIN or international equivalent, a completed application describing your intended in vitro research use, and agreement to research-use-only terms. Our B2B team reviews applications within one business day, so this is rarely the step that delays a first order.",
+        "qEs": "¿Qué necesito para abrir una cuenta mayorista B2B en Minnesota?",
+        "aEs": "Una empresa con sede en EE. UU. y registro empresarial válido, su EIN o equivalente internacional, una solicitud completa que describa el uso en investigación in vitro previsto y la aceptación de las condiciones de uso exclusivo en investigación. Nuestro equipo B2B revisa las solicitudes en un día hábil, por lo que rara vez es el paso que retrasa un primer pedido."
+      },
+      {
+        "q": "Do you supply the Twin Cities and Rochester?",
+        "a": "Yes, and anywhere else in Minnesota on identical terms. Minneapolis, St. Paul, Rochester and Duluth all run on the same Midwest routing, with the same minimum and the same volume bands. Nothing is priced or routed differently by city, and a rural address is served the same way as a metro one. There is no Minnesota office, warehouse or local stock, and we would rather say so than imply a local presence we do not have.",
+        "qEs": "¿Suministran a las Ciudades Gemelas y a Rochester?",
+        "aEs": "Sí, y a cualquier otro punto de Minnesota en condiciones idénticas. Minneapolis, St. Paul, Rochester y Duluth se encaminan todos por la misma ruta del Medio Oeste, con el mismo mínimo y los mismos tramos de volumen. Nada tiene precio ni ruta distintos según la ciudad, y una dirección rural se atiende igual que una metropolitana. No hay oficina, almacén ni stock local en Minnesota, y preferimos decirlo antes que insinuar una presencia local que no tenemos."
+      },
+      {
+        "q": "What is the difference between wholesale peptides and research compounds?",
+        "a": "Research compounds is the wider category. It covers reagents, industrial chemicals and solvents as well as peptides, which is why a search for wholesale research compounds mostly returns chemical directories and distributors. Everything on this page is a research peptide, supplied in bulk for in vitro work. If you need reagents or chemicals outside these six groups, we are not the right supplier and will say so.",
+        "qEs": "¿Cuál es la diferencia entre péptidos al por mayor y compuestos de investigación?",
+        "aEs": "Compuestos de investigación es la categoría más amplia. Abarca reactivos, productos químicos industriales y disolventes además de péptidos, razón por la cual una búsqueda de compuestos de investigación al por mayor devuelve en su mayoría directorios químicos y distribuidores. Todo lo de esta página es un péptido de investigación suministrado a granel para trabajo in vitro. Si necesita reactivos o productos químicos fuera de estos seis grupos, no somos el proveedor adecuado y se lo diremos."
+      },
+      {
+        "q": "How do I find a legitimate peptide supplier in Minnesota?",
+        "a": "Work this list, which is written to be run on any supplier, including us. Ask for a certificate covering the exact lot you are being quoted, not a sample document. Check the certificate names the testing laboratory, not just the word independent. Check it states the method, and that purity and identity were measured separately. Check it carries a lot number, and that the number matches the vial on arrival. Ask what the purity figure does not establish, because sterility, net peptide content and fitness for use in a person are all separate questions. Ask for the minimum order and its basis. Ask for the dispatch time and the transit time as two separate numbers. Ask which payment methods are accepted and what terms apply before you negotiate price. Ask what the research-use restriction means, then check the supplier’s own pages do not contradict the answer. Finally, click the supplier’s documentation links and confirm they resolve to a real document.",
+        "qEs": "¿Cómo encuentro un proveedor de péptidos legítimo en Minnesota?",
+        "aEs": "Siga esta lista, escrita para aplicarse a cualquier proveedor, nosotros incluidos. Pida un certificado que cubra el lote exacto que le cotizan, no un documento de muestra. Compruebe que el certificado nombra el laboratorio de ensayo y no solo la palabra independiente. Compruebe que indica el método y que la pureza y la identidad se midieron por separado. Compruebe que lleva un número de lote y que coincide con el vial al llegar. Pregunte qué no acredita la cifra de pureza, porque la esterilidad, el contenido neto de péptido y la aptitud para uso en una persona son cuestiones distintas. Pida el pedido mínimo y su base. Pida el plazo de despacho y el de tránsito como dos cifras separadas. Pregunte qué métodos de pago se aceptan y qué condiciones aplican antes de negociar el precio. Pregunte qué implica la restricción de uso en investigación y luego compruebe que las páginas del propio proveedor no contradicen la respuesta. Por último, haga clic en los enlaces de documentación del proveedor y confirme que llevan a un documento real."
       }
     ],
-    "researchInstitutions": "major regional medical centers in Rochester is among the most internationally recognized medical research institutions in the world, complemented by the Medical Alley cluster of medical-device and biotech companies concentrated in the Minneapolis–St. Paul metro area.",
-    "universities": "The University of Minnesota maintains extensive biomedical, pharmaceutical, and medical-device research programs, closely tied to the Twin Cities' status as one of the country's leading medical-technology hubs.",
-    "biotechOverview": "Minnesota's life-sciences identity is built on 'Medical Alley,' a nationally recognized cluster of medical-device and health-technology companies headquartered in the Twin Cities, combined with major regional medical centers's globally significant clinical research program in Rochester.",
-    "industriesWeSupply": "We supply medical-device and biotech research organizations, university and hospital-affiliated labs, and compounding pharmacies across Minnesota, concentrated in the Twin Cities and Rochester."
+    "researchInstitutions": "Minnesota’s research activity concentrates in two places. The Twin Cities hold one of the country’s denser medical-device and life-sciences clusters, known regionally as Medical Alley, and Rochester is a major clinical-research centre in its own right. That geography is a description of the state, not a statement about who holds an account with us.",
+    "universities": "Minnesota supports a large public and private university research base, with funded programs across biomedical science, pharmaceutical science and medical-device development. Laboratory groups attached to that base buy research compounds the same way any other verified business does, through an approved wholesale account.",
+    "biotechOverview": "Medical Alley spans the Minneapolis and St. Paul metro and covers device development, diagnostics and life-sciences manufacturing. It is a cluster rather than a single campus, which is why demand for research compounds in Minnesota is spread across many small buyers rather than concentrated in a few large ones. For a wholesale supplier that matters in a practical way. It means a low minimum and fast account review are worth more to a Minnesota buyer than a deep volume discount that only a very large operation could reach.",
+    "industriesWeSupply": "As a wholesale peptide supplier in Minnesota, accounts are open to verified U.S.-based businesses with valid business registration that buy research compounds for in vitro work. That covers laboratories running in vitro and analytical work, academic and institutional research buyers, analytical testing facilities, and independent research organizations. Every account holder agrees to research-use-only terms, nothing supplied may be resold to end consumers or to the general public, and an application that cannot confirm in vitro use will not be approved.",
+    "metaDescEs": "Péptidos al por mayor en Minnesota para laboratorios y empresas de investigación. Fabricados en EE. UU., analizados por HPLC en laboratorios independientes, solo para investigación in vitro.",
+    "bodyP1Es": "La actividad investigadora de Minnesota se concentra en dos lugares. Las Ciudades Gemelas albergan uno de los clústeres de dispositivos médicos y ciencias de la vida más densos del país, conocido en la región como Medical Alley. Rochester es por sí mismo un importante centro de investigación clínica, con una actividad que discurre junto al área metropolitana y no dentro de ella. Esa geografía explica por qué existen compradores en Minnesota, y describe el estado en lugar de afirmar quién tiene una cuenta con nosotros.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos antes de entrar en inventario. El HPLC en fase reversa separa la muestra en sus componentes e informa la pureza como proporción del área total de pico, conforme a una especificación del 99%. La espectrometría de masas mide la masa molecular y confirma la identidad, porque una muestra puede ser muy pura y seguir siendo la molécula equivocada. Ninguno de los dos ensayos acredita esterilidad, niveles de endotoxinas, contenido neto de péptido ni idoneidad para ningún uso en una persona. Pureza, identidad y contenido son tres medidas distintas, y una cifra de pureza es una medida y no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Minnesota se desarrolla en cuatro pasos. Solicite la cuenta con el EIN de su empresa o su equivalente internacional, prueba de registro empresarial válido en EE. UU. y una descripción del uso en investigación in vitro previsto. Una vez aprobada su cuenta, pida precio para los volúmenes que prevea, porque los precios no se publican y hay cuatro tramos de volumen: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Los pedidos nacionales salen en 1 a 2 días hábiles tras la confirmación del pago, y la entrega en Minnesota tarda luego de 2 a 4 días hábiles por transportista nacional prioritario. Son dos plazos distintos, y cada envío lleva la documentación del lote suministrado.",
+    "whyUsEs": [
+      "Todo se fabrica en Estados Unidos. Los compuestos se construyen por síntesis de péptidos en fase sólida en una instalación nacional. Nada se importa para revenderlo, por lo que su pedido no cruza una frontera antes de llegarle.",
+      "La pureza la mide un laboratorio que no es nuestro. Cada lote pasa por un laboratorio independiente estadounidense antes de entrar en inventario. El HPLC en fase reversa informa la pureza conforme a una especificación del 99%, y la espectrometría de masas confirma la identidad molecular por separado. Consideramos que analizar solo internamente es un conflicto de interés.",
+      "Puede ver el certificado antes de comprar. El certificado de análisis está disponible a petición antes de un pedido, de modo que no se le pide aceptar la cifra de pureza por confianza.",
+      "El mínimo es pequeño y su base está declarada. Diez unidades, que es un kit, por producto. No por pedido ni contra un total mensual. Un pedido de prueba de un solo producto es una opción real.",
+      "Los precios por volumen se publican como estructura, no como misterio. Cuatro tramos: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Las tarifas llegan con la aprobación de la cuenta, porque una cotización refleja su volumen real y no un precio de lista.",
+      "La revisión de la cuenta tarda un día hábil. No una semana, ni una espera indefinida mientras alguien decide si cumple los requisitos."
+    ],
+    "researchInstitutionsEs": "La actividad investigadora de Minnesota se concentra en dos lugares. Las Ciudades Gemelas albergan uno de los clústeres de dispositivos médicos y ciencias de la vida más densos del país, conocido en la región como Medical Alley, y Rochester es por sí mismo un importante centro de investigación clínica. Esa geografía describe el estado, no afirma quién tiene una cuenta con nosotros.",
+    "universitiesEs": "Minnesota sostiene una amplia base de investigación universitaria pública y privada, con programas financiados en ciencia biomédica, ciencia farmacéutica y desarrollo de dispositivos médicos. Los grupos de laboratorio vinculados a esa base compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada.",
+    "biotechOverviewEs": "Medical Alley abarca el área metropolitana de Minneapolis y St. Paul y cubre el desarrollo de dispositivos, el diagnóstico y la fabricación en ciencias de la vida. Es un clúster y no un único campus, razón por la cual la demanda de compuestos de investigación en Minnesota se reparte entre muchos compradores pequeños en lugar de concentrarse en unos pocos grandes. Para un proveedor mayorista eso importa de forma práctica. Significa que un mínimo bajo y una revisión rápida de la cuenta valen más para un comprador de Minnesota que un descuento por volumen profundo que solo una operación muy grande podría alcanzar.",
+    "industriesWeSupplyEs": "Como proveedor mayorista de péptidos en Minnesota, las cuentas están abiertas a empresas verificadas con sede en EE. UU. y registro empresarial válido que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, compradores académicos e institucionales, instalaciones de ensayo analítico y organizaciones de investigación independientes. Cada titular de cuenta acepta las condiciones de uso exclusivo en investigación, nada de lo suministrado puede revenderse a consumidores finales ni al público general, y una solicitud que no pueda confirmar el uso in vitro no será aprobada.",
+    "logisticsDetailsEs": "Todas las direcciones de Minnesota se encaminan por la misma ruta del Medio Oeste, con un tránsito de 2 a 4 días hábiles tras el despacho. Minneapolis, St. Paul, Rochester y Duluth se cotizan en condiciones idénticas, y nada tiene precio ni ruta distintos según la ciudad. Una dirección rural del norte del estado se atiende igual que una del área metropolitana. No hay oficina en Minnesota, ni almacén en Minnesota, ni inventario local. Los inviernos de Minnesota merecen una palabra directa. El polvo liofilizado tolera mejor el frío que el calor, por lo que una entrega de enero suele preocupar menos que una de julio. La tolerancia no es indiferencia y varía entre compuestos, así que si pide a una dirección rural de Minnesota en pleno invierno, consulte a ventas y le diremos qué aplica a ese compuesto."
   },
   {
     "slug": "mississippi",
     "city": "Mississippi",
     "state": "United States",
     "region": "United States",
-    "h1": "Wholesale Peptide Supplier in Mississippi — Research-Grade Bulk Supply",
+    "h1": "Wholesale Peptide Supplier in Mississippi for Bulk Research Supply",
     "metaTitle": "Wholesale Peptides Mississippi | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Mississippi. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Mississippi's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Mississippi, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Mississippi for research businesses. U.S. synthesis, third-party HPLC testing, in vitro research use only. Request bulk pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Mississippi serving verified businesses and research organizations that buy research compounds in bulk. Everything is synthesized in the United States and supplied for in vitro research only. Most buyers arrive with the same three questions. What the testing actually proves, what an order will cost at the volume they need, and how long it takes to arrive in Jackson or on the Gulf Coast. This page answers all three in plain terms, including the parts where the honest answer is that you should ask us directly. Accounts are reviewed within one business day, and you can browse the full catalog before you apply.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Mississippi que atiende a empresas verificadas y organizaciones de investigación que compran compuestos de investigación a granel. Todo se sintetiza en Estados Unidos y se suministra únicamente para investigación in vitro. La mayoría de los compradores llegan con las mismas tres preguntas. Qué demuestra realmente el ensayo, cuánto costará un pedido al volumen que necesitan y cuánto tarda en llegar a Jackson o a la costa del Golfo. Esta página responde a las tres en términos claros, incluidas las partes en que la respuesta honesta es que nos pregunte directamente. Las cuentas se revisan en un día hábil y puede consultar el catálogo completo antes de solicitarla.",
     "popularProducts": [
       "Semaglutide",
       "BPC-157",
@@ -2185,38 +2453,116 @@
       "bulk research peptides Mississippi",
       "GLP-1 peptides wholesale Mississippi"
     ],
-    "bodyP1": "Mississippi's clinical research base is centered on the major regional medical centers in Jackson, the state's principal academic medical center, alongside a smaller but steady network of compounding pharmacies and wellness practices statewide — a market we treat with the same fulfillment priority as any larger state.",
-    "bodyP2": "Every batch we ship to Mississippi-based accounts carries the same ≥99% purity guarantee, verified independently by third-party U.S. laboratories via HPLC and mass spectrometry, with the Certificate of Analysis for that specific batch included in every shipment. Compounding pharmacies operating under Mississippi State Board of Pharmacy oversight rely on that documentation trail as the foundation of a defensible supply relationship.",
-    "bodyP3": "Mississippi-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 3 to 4 business days to Jackson and the Gulf Coast region. Wholesale pricing scales in tiers based on order volume, and B2B onboarding requires a valid Business EIN, a completed wholesale application, and a signed research-use declaration. Frequently requested compounds among our Mississippi institutional partners include Semaglutide and BPC-157.",
+    "bodyP1": "Mississippi’s research activity sits in a few recognisable places. Jackson holds the state’s largest concentration of medical and biomedical research. The university towns carry laboratory work of their own, and the Gulf Coast adds marine and environmental science. That is a description of the state. It is not a statement about who holds an account with us, and this page will not pretend otherwise.",
+    "bodyP2": "Every batch is tested by an independent third-party laboratory in the United States before it enters inventory, and two tests run because they answer two different questions. Reversed-phase HPLC separates the sample into its components and reports purity as a share of total peak area, at a 99% specification. Mass spectrometry measures molecular mass and confirms identity, because a sample can be highly pure and still be the wrong molecule. Neither test establishes sterility, endotoxin levels, net peptide content, or suitability for any use in a person. Purity, identity and content are three separate measurements, and a purity figure is a measurement rather than a safety finding.",
+    "bodyP3": "Peptide wholesale in Mississippi runs through four steps. Apply with your EIN or international equivalent, proof of valid U.S. business registration, and a short written description of your intended in vitro research use. Once approved, review the catalog and ask for pricing against the volumes you expect, because prices are not published and four volume bands tell you where the breaks fall. Bulk research peptides in Mississippi ship 1 to 2 business days after payment confirmation, then take 2 to 4 business days in transit by priority domestic carrier. Two clocks, quoted separately, and documentation for the batch supplied travels with the shipment.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Mississippi",
-      "Tiered wholesale pricing for B2B buyers"
+      "Ask where the compound was made. Ours are built by solid-phase peptide synthesis at a domestic facility. Nothing is imported and relabelled, so your order does not cross a border before it reaches Mississippi.",
+      "Ask who measured the purity. Every batch goes to an independent third-party laboratory in the United States before release. We treat a supplier grading its own work as no check at all.",
+      "Ask to see a certificate before you buy. A certificate of analysis is available on request ahead of an order. You should not have to place one to find out what the documentation looks like.",
+      "Ask what the minimum counts. Ten units, which is one kit, per product. Per product, not per order and not against a monthly total, so a single-compound trial is a real option.",
+      "Ask how volume pricing is structured. Four bands, running one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Rates come with account approval, because a quote set against your real volume beats a list price you then have to argue down.",
+      "Ask how long approval takes. One business day. Not a week, and not an open-ended wait."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Mississippi.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Mississippi, completely bypassing international customs delays.",
+    "logisticsDetails": "Every Mississippi address runs on the same Southeast routing, with transit of 2 to 4 business days after dispatch. Jackson, the Gulf Coast, the university towns and rural addresses are quoted on identical terms, with the same minimum and the same volume bands. There is no Mississippi office, no warehouse in the state and no local stock. Mississippi summers and Gulf Coast humidity are the obvious question for anyone shipping biological material, so here is the honest answer. Compounds ship lyophilized, as a freeze-dried powder, and dry powder is far more tolerant of transit than anything in solution and handles cold better than sustained heat. That makes a July delivery into Mississippi a more reasonable thing to ask about than a January one, which is the reverse of most states we ship to. Tolerance is not immunity and it varies between compounds, so if you are ordering in high summer or shipping to a coastal address, ask us before you order.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Mississippi?",
-        "a": "Orders shipped to Mississippi typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does a wholesale peptide order take to reach Mississippi?",
+        "a": "Two clocks. Your order ships 1 to 2 business days after payment confirmation, then takes 2 to 4 business days in transit by priority domestic carrier. From an approved account, a typical Mississippi order lands inside a week. Ask sales to confirm both figures for your specific shipment when you request pricing.",
+        "qEs": "¿Cuánto tarda un pedido mayorista de péptidos en llegar a Mississippi?",
+        "aEs": "Dos plazos. Su pedido sale de 1 a 2 días hábiles tras la confirmación del pago y después tarda de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Desde una cuenta aprobada, un pedido típico de Mississippi llega en menos de una semana. Pida a ventas que confirme ambas cifras para su envío concreto al solicitar precio."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "What is the minimum order, and what is it based on?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment, so you can trial a single compound. Volume bands start above it at one to nine kits, then ten to nineteen, twenty to thirty-nine, and forty or more. Tell sales the volume you actually expect, because the quote is built against real volume.",
+        "qEs": "¿Cuál es el pedido mínimo y en qué se basa?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual, así que puede probar un solo compuesto. Los tramos de volumen empiezan por encima: de uno a nueve kits, luego de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Indique a ventas el volumen que realmente prevé, porque la cotización se construye contra el volumen real."
       },
       {
         "q": "Is it legal to buy bulk research peptides in Mississippi?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "a": "We cannot answer that for your organization, and you should be cautious of any supplier who does. What we can tell you is what we sell and on what terms. Everything here is supplied for in vitro laboratory research, analytical testing and educational use. None of it is FDA-approved for use in humans or animals, and none may be resold to consumers. Your licence, your jurisdiction and your plans decide whether a given use is lawful, and that is a question for your own counsel.",
+        "qEs": "¿Es legal comprar péptidos de investigación al por mayor en Mississippi?",
+        "aEs": "No podemos responder eso en nombre de su organización, y desconfíe de cualquier proveedor que lo haga. Lo que sí podemos decirle es qué vendemos y en qué condiciones. Todo lo de aquí se suministra para investigación de laboratorio in vitro, ensayo analítico y uso educativo. Nada está aprobado por la FDA para uso en humanos o animales, y nada puede revenderse a consumidores. Su licencia, su jurisdicción y sus planes determinan si un uso concreto es lícito, y esa es una pregunta para su propio asesor legal."
+      },
+      {
+        "q": "How do I check a batch certificate before I order?",
+        "a": "Ask sales for the certificate covering the lot you are being quoted. A certificate worth relying on names the testing laboratory, states the method and carries a lot number. When the parcel arrives, check that number against the vial. If they do not match, tell us before you use the material.",
+        "qEs": "¿Cómo compruebo el certificado de un lote antes de pedir?",
+        "aEs": "Pida a ventas el certificado que cubre el lote que le cotizan. Un certificado en el que se pueda confiar nombra el laboratorio de ensayo, indica el método y lleva un número de lote. Cuando llegue el paquete, compruebe ese número con el del vial. Si no coinciden, avísenos antes de usar el material."
+      },
+      {
+        "q": "How are peptides shipped through a Mississippi summer?",
+        "a": "Compounds ship lyophilized, as a dry powder, which tolerates transit far better than anything in solution but handles cold better than sustained heat. Mississippi’s summer is therefore a more reasonable thing to ask about than its winter. Tolerance varies between compounds, and handling instructions ship with every order. If you are ordering in high summer or to a coastal address, ask sales and we will answer for your specific compounds.",
+        "qEs": "¿Cómo se envían los péptidos durante un verano de Mississippi?",
+        "aEs": "Los compuestos se envían liofilizados, como polvo seco, que tolera el transporte mucho mejor que cualquier cosa en solución pero aguanta mejor el frío que el calor sostenido. Por eso el verano de Mississippi es una pregunta más razonable que su invierno. La tolerancia varía entre compuestos, y las instrucciones de manipulación se envían con cada pedido. Si pide en pleno verano o a una dirección costera, consulte a ventas y responderemos para sus compuestos concretos."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Accepted methods are confirmed with your quote once your account is approved, alongside pricing. Raise any requirement your finance team has during the application rather than at the first order.",
+        "qEs": "¿Qué métodos de pago aceptan?",
+        "aEs": "Los métodos aceptados se confirman con su cotización una vez aprobada la cuenta, junto con el precio. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido."
+      },
+      {
+        "q": "Do you offer credit terms to Mississippi accounts?",
+        "a": "Any terms that apply to you are named on your quote. We do not advertise a standing credit offer on this page, because terms published without a definition tend to mean different things to buyer and seller. If payment terms matter to your process, raise them at application and get the answer in writing.",
+        "qEs": "¿Ofrecen condiciones de crédito a las cuentas de Mississippi?",
+        "aEs": "Cualquier condición que le aplique se indica en su cotización. No anunciamos una oferta de crédito permanente en esta página, porque las condiciones publicadas sin definición suelen significar cosas distintas para el comprador y el vendedor. Si las condiciones de pago importan en su proceso, plantéelas al solicitar la cuenta y obtenga la respuesta por escrito."
+      },
+      {
+        "q": "Which compounds can I buy wholesale in Mississippi?",
+        "a": "This page lists 28 compounds across six groups: GLP-1 and metabolic, growth hormone, healing and recovery, cognitive, longevity, and research actives. The full catalog is larger and stock changes, so browse it or ask sales to confirm a compound before you build an order around it.",
+        "qEs": "¿Qué compuestos puedo comprar al por mayor en Mississippi?",
+        "aEs": "Esta página recoge 28 compuestos en seis grupos: GLP-1 y metabólicos, hormona del crecimiento, cicatrización y recuperación, cognitivos, longevidad, y activos de investigación. El catálogo completo es más amplio y el stock cambia, así que consúltelo o pida a ventas que confirme un compuesto antes de montar un pedido en torno a él."
+      },
+      {
+        "q": "What do I need to open a wholesale account?",
+        "a": "A U.S.-based business with valid registration, your EIN or international equivalent, a completed application describing your intended in vitro research use, and agreement to research-use-only terms. Review takes one business day, so this is rarely what delays a first order.",
+        "qEs": "¿Qué necesito para abrir una cuenta mayorista?",
+        "aEs": "Una empresa con sede en EE. UU. y registro válido, su EIN o equivalente internacional, una solicitud completa que describa el uso en investigación in vitro previsto y la aceptación de las condiciones de uso exclusivo en investigación. La revisión tarda un día hábil, por lo que rara vez es lo que retrasa un primer pedido."
+      },
+      {
+        "q": "Do you ship to Jackson and the Gulf Coast?",
+        "a": "Yes, and to every other Mississippi address on identical terms. Jackson, the coast, the university towns and rural addresses all run on the same Southeast routing with the same minimum and the same volume bands. Nothing is priced differently by city. There is no Mississippi office, warehouse or local stock, and we would rather say so than imply a presence we do not have.",
+        "qEs": "¿Envían a Jackson y a la costa del Golfo?",
+        "aEs": "Sí, y a cualquier otra dirección de Mississippi en condiciones idénticas. Jackson, la costa, las ciudades universitarias y las direcciones rurales se encaminan todas por la misma ruta del Sureste con el mismo mínimo y los mismos tramos de volumen. Nada tiene precio distinto según la ciudad. No hay oficina, almacén ni stock local en Mississippi, y preferimos decirlo antes que insinuar una presencia que no tenemos."
+      },
+      {
+        "q": "What is the difference between wholesale peptides and research compounds?",
+        "a": "Research compounds is the wider category, covering reagents, industrial chemicals and solvents as well as peptides. That is why a search for the broader phrase returns chemical directories. Everything on this page is a research peptide supplied in bulk for in vitro work. If you need reagents outside these six groups, we are not the right supplier and will say so.",
+        "qEs": "¿Cuál es la diferencia entre péptidos al por mayor y compuestos de investigación?",
+        "aEs": "Compuestos de investigación es la categoría más amplia y abarca reactivos, productos químicos industriales y disolventes además de péptidos. Por eso una búsqueda de la expresión más amplia devuelve directorios químicos. Todo lo de esta página es un péptido de investigación suministrado a granel para trabajo in vitro. Si necesita reactivos fuera de estos seis grupos, no somos el proveedor adecuado y se lo diremos."
+      },
+      {
+        "q": "How do I tell a legitimate peptide supplier from a storefront?",
+        "a": "Work this list, which runs on any supplier, us included. Ask for a certificate covering the exact lot you are quoted, not a sample document. Check it names the testing laboratory rather than just the word independent. Check it states the method, and that purity and identity were measured separately. Check it carries a lot number, and that the number matches the vial on arrival. Ask what the purity figure does not establish. Ask for the minimum and its basis. Ask for dispatch time and transit time as two separate numbers. Ask which payment methods are accepted and what terms apply before discussing price. Ask what the research-use restriction means, then check the supplier’s own pages agree. Finally, click the supplier’s documentation links and confirm they reach a real document.",
+        "qEs": "¿Cómo distingo un proveedor de péptidos legítimo de una simple tienda?",
+        "aEs": "Siga esta lista, que se aplica a cualquier proveedor, nosotros incluidos. Pida un certificado que cubra el lote exacto que le cotizan, no un documento de muestra. Compruebe que nombra el laboratorio de ensayo y no solo la palabra independiente. Compruebe que indica el método y que la pureza y la identidad se midieron por separado. Compruebe que lleva un número de lote y que coincide con el vial al llegar. Pregunte qué no acredita la cifra de pureza. Pida el mínimo y su base. Pida el plazo de despacho y el de tránsito como dos cifras separadas. Pregunte qué métodos de pago se aceptan y qué condiciones aplican antes de hablar de precio. Pregunte qué implica la restricción de uso en investigación y luego compruebe que las páginas del proveedor coinciden. Por último, haga clic en los enlaces de documentación del proveedor y confirme que llevan a un documento real."
       }
     ],
-    "researchInstitutions": "The major regional medical centers in Jackson anchors the state's clinical and biomedical research activity, supported by a smaller network of independent research and testing laboratories serving the Gulf Coast and central Mississippi regions.",
-    "universities": "The major regional medical centers leads the state's biomedical research output, with leading state universities contributing additional research capacity in agricultural and veterinary sciences.",
-    "biotechOverview": "Mississippi's life-sciences sector is modest in scale relative to neighboring states, concentrated primarily around Jackson's academic medical center, with a smaller wellness and functional-medicine presence along the Gulf Coast.",
-    "industriesWeSupply": "We supply compounding pharmacies, wellness clinics, and independent research laboratories across Mississippi, from Jackson's medical district to the Gulf Coast region. Compounds frequently sourced by our Mississippi accounts include Semaglutide and BPC-157."
+    "researchInstitutions": "Mississippi research activity sits in a few recognisable places. Jackson holds the state’s largest concentration of medical and biomedical research, the university towns carry laboratory work of their own, and the Gulf Coast adds marine and environmental science. That is a description of the state rather than a statement about who holds an account with us.",
+    "universities": "Mississippi’s public universities run funded research programs across biomedical science, agricultural science and environmental work. Laboratory groups attached to those programs buy research compounds the same way any other verified business does, through an approved wholesale account. We name no institution on this page, because naming one next to a supplier’s logo implies a relationship that would need evidence we do not have.",
+    "biotechOverview": "Mississippi research demand is spread across many smaller buyers rather than concentrated in a few large ones. Jackson is the densest point, with the university towns and the coast behind it. For a wholesale supplier that has a practical consequence. A low minimum and a one-day account review are worth more to a Mississippi buyer than a deep discount band that only a very large operation would ever reach.",
+    "industriesWeSupply": "As a B2B peptide supplier in Mississippi, accounts are open to verified U.S.-based businesses holding valid business registration that buy research compounds for in vitro work. That covers laboratories running in vitro and analytical work, academic and institutional research buyers, analytical testing facilities, and independent research organizations. Every account holder agrees to research-use-only terms, nothing supplied may be resold to end consumers or to the general public, and an application that cannot confirm in vitro use will not be approved.",
+    "metaDescEs": "Péptidos al por mayor en Mississippi para empresas de investigación. Síntesis en EE. UU., ensayo HPLC independiente, solo para investigación in vitro.",
+    "bodyP1Es": "La actividad investigadora de Mississippi se sitúa en unos pocos lugares reconocibles. Jackson concentra la mayor densidad de investigación médica y biomédica del estado. Las ciudades universitarias tienen su propio trabajo de laboratorio, y la costa del Golfo añade ciencia marina y ambiental. Esto describe el estado. No afirma quién tiene una cuenta con nosotros, y esta página no va a pretender lo contrario.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos antes de entrar en inventario, y se realizan dos ensayos porque responden preguntas distintas. El HPLC en fase reversa separa la muestra en sus componentes e informa la pureza como proporción del área total de pico, conforme a una especificación del 99%. La espectrometría de masas mide la masa molecular y confirma la identidad, porque una muestra puede ser muy pura y seguir siendo la molécula equivocada. Ninguno de los dos ensayos acredita esterilidad, niveles de endotoxinas, contenido neto de péptido ni idoneidad para ningún uso en una persona. Pureza, identidad y contenido son tres medidas distintas, y una cifra de pureza es una medida y no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Mississippi se desarrolla en cuatro pasos. Solicite la cuenta con su EIN o equivalente internacional, prueba de registro empresarial válido en EE. UU. y una breve descripción escrita del uso en investigación in vitro previsto. Una vez aprobada, revise el catálogo y pida precio para los volúmenes que prevea, porque los precios no se publican y cuatro tramos de volumen indican dónde están los saltos. Los péptidos de investigación a granel en Mississippi salen de 1 a 2 días hábiles tras la confirmación del pago y después tardan de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Dos plazos, indicados por separado, y la documentación del lote suministrado viaja con el envío.",
+    "whyUsEs": [
+      "Pregunte dónde se fabricó el compuesto. Los nuestros se construyen por síntesis de péptidos en fase sólida en una instalación nacional. Nada se importa y reetiqueta, por lo que su pedido no cruza una frontera antes de llegar a Mississippi.",
+      "Pregunte quién midió la pureza. Cada lote pasa por un laboratorio independiente de Estados Unidos antes de su liberación. Consideramos que un proveedor que califica su propio trabajo no es ninguna comprobación.",
+      "Pida ver un certificado antes de comprar. El certificado de análisis está disponible a petición antes de un pedido. No debería tener que realizar uno para saber cómo es la documentación.",
+      "Pregunte qué cuenta el mínimo. Diez unidades, que es un kit, por producto. Por producto, no por pedido ni contra un total mensual, así que una prueba de un solo compuesto es una opción real.",
+      "Pregunte cómo se estructura el precio por volumen. Cuatro tramos: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Las tarifas llegan con la aprobación de la cuenta, porque una cotización ajustada a su volumen real supera a un precio de lista que luego hay que negociar a la baja.",
+      "Pregunte cuánto tarda la aprobación. Un día hábil. No una semana, ni una espera indefinida."
+    ],
+    "researchInstitutionsEs": "La actividad investigadora de Mississippi se sitúa en unos pocos lugares reconocibles. Jackson concentra la mayor densidad de investigación médica y biomédica del estado, las ciudades universitarias tienen su propio trabajo de laboratorio y la costa del Golfo añade ciencia marina y ambiental. Esto describe el estado y no afirma quién tiene una cuenta con nosotros.",
+    "universitiesEs": "Las universidades públicas de Mississippi desarrollan programas de investigación financiados en ciencia biomédica, ciencia agrícola y trabajo ambiental. Los grupos de laboratorio vinculados a esos programas compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada. En esta página no nombramos ninguna institución, porque nombrar una junto al logotipo de un proveedor insinúa una relación que requeriría pruebas que no tenemos.",
+    "biotechOverviewEs": "La demanda investigadora de Mississippi se reparte entre muchos compradores pequeños en lugar de concentrarse en unos pocos grandes. Jackson es el punto más denso, con las ciudades universitarias y la costa detrás. Para un proveedor mayorista eso tiene una consecuencia práctica. Un mínimo bajo y una revisión de cuenta de un día valen más para un comprador de Mississippi que un tramo de descuento profundo que solo una operación muy grande alcanzaría.",
+    "industriesWeSupplyEs": "Como proveedor mayorista B2B de péptidos en Mississippi, las cuentas están abiertas a empresas verificadas con sede en EE. UU. y registro empresarial válido que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, compradores académicos e institucionales, instalaciones de ensayo analítico y organizaciones de investigación independientes. Cada titular de cuenta acepta las condiciones de uso exclusivo en investigación, nada de lo suministrado puede revenderse a consumidores finales ni al público general, y una solicitud que no pueda confirmar el uso in vitro no será aprobada.",
+    "logisticsDetailsEs": "Todas las direcciones de Mississippi se encaminan por la misma ruta del Sureste, con un tránsito de 2 a 4 días hábiles tras el despacho. Jackson, la costa del Golfo, las ciudades universitarias y las direcciones rurales se cotizan en condiciones idénticas, con el mismo mínimo y los mismos tramos de volumen. No hay oficina en Mississippi, ni almacén en el estado, ni stock local. Los veranos de Mississippi y la humedad de la costa del Golfo son la pregunta obvia para cualquiera que envíe material biológico, así que esta es la respuesta honesta. Los compuestos se envían liofilizados, como polvo secado por congelación, y el polvo seco tolera el transporte mucho mejor que cualquier cosa en solución y aguanta mejor el frío que el calor sostenido. Eso hace que preguntar por una entrega de julio en Mississippi sea más razonable que por una de enero, al contrario que en la mayoría de los estados a los que enviamos. La tolerancia no es inmunidad y varía entre compuestos, así que si pide en pleno verano o envía a una dirección costera, consúltenos antes de pedir."
   },
   {
     "slug": "missouri",
@@ -2225,13 +2571,13 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Missouri — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Missouri | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Missouri. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Missouri's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Missouri, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Missouri for research businesses. U.S. synthesis, independent HPLC testing, in vitro research use only. Request bulk pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Missouri serving verified businesses and research organizations that buy research compounds in bulk. Everything is synthesized in the United States and supplied for in vitro research only. This page covers the paperwork. What the testing proves, what an order costs at volume, how long it takes to reach you, and the points where the honest answer is to ask us directly. Accounts are reviewed within one business day.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Misuri que atiende a empresas verificadas y organizaciones de investigación que compran compuestos de investigación a granel. Todo se sintetiza en Estados Unidos y se suministra únicamente para investigación in vitro. Esta página cubre la documentación. Qué demuestra el ensayo, cuánto cuesta un pedido por volumen, cuánto tarda en llegarle y en qué puntos la respuesta honesta es que nos pregunte directamente. Las cuentas se revisan en un día hábil.",
     "popularProducts": [
+      "Semaglutide",
       "BPC-157",
-      "TB-500",
-      "DSIP"
+      "Tirzepatide"
     ],
     "localKeywords": [
       "wholesale peptides Missouri",
@@ -2239,38 +2585,116 @@
       "bulk research peptides Missouri",
       "GLP-1 peptides wholesale Missouri"
     ],
-    "bodyP1": "Missouri's research base spans leading state universities in St. Louis — one of the country's leading biomedical research universities — and Kansas City's share of the Animal Health Corridor, one of the world's largest concentrations of animal-health companies, giving 99 Purity Wholesale two genuinely distinct customer bases within a single state.",
-    "bodyP2": "St. Louis's agricultural-biotech cluster around the Donald Danforth Plant Science Center drives real demand for regenerative and recovery-focused compounds distinct from the biomedical research moving through leading state universities's labs. Every compound distributed to Missouri-based accounts is synthesized domestically to a ≥99% purity threshold and independently verified by third-party U.S. laboratories, with a batch-matched Certificate of Analysis included in every shipment.",
-    "bodyP3": "Missouri-based accounts are fulfilled from our domestic distribution facility with standard priority-carrier transit of 3 to 4 business days to St. Louis and Kansas City. Wholesale pricing scales in volume tiers, and established accounts may qualify for Net-30 terms.",
+    "bodyP1": "Missouri is an unusual state to ship into. Most states have one research centre of gravity, and Missouri has two, doing different work. St. Louis carries the state’s biomedical research weight, alongside a plant science and agricultural biotechnology cluster that has few equivalents anywhere. Across the state, the Kansas City metro anchors an animal health cluster, and that corridor is bi-state by its own federal definition, spanning companies in both Kansas and Missouri, so Kansas City holds a share of it rather than the whole thing. Both descriptions are geography, and neither says anything about who holds an account with us.",
+    "bodyP2": "Every batch is tested by an independent third-party laboratory in the United States before it enters inventory, and two tests run because they answer two different questions. Reversed-phase HPLC separates the sample into its components and reports purity as a share of total peak area, at a 99% specification. Mass spectrometry measures molecular mass and confirms identity, because a sample can be highly pure and still be the wrong molecule. Neither test establishes sterility, endotoxin levels, net peptide content, or suitability for any use in a person. Purity, identity and content are three separate measurements, and a purity figure is a measurement rather than a safety finding.",
+    "bodyP3": "Peptide wholesale in Missouri runs through four steps. Apply with your EIN or international equivalent, proof of valid U.S. business registration, and a short written description of your intended in vitro research use. Once approved, review the catalog and ask for pricing against the volumes you expect, because prices are not published and four volume bands tell you where the breaks fall. Bulk research peptides in Missouri ship 1 to 2 business days after payment confirmation, then take 2 to 4 business days in transit by priority domestic carrier. Two clocks, quoted separately, and documentation for the batch supplied travels with the shipment.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Missouri",
-      "Tiered wholesale pricing for B2B buyers"
+      "Ask where it was made. Ours are built by solid-phase peptide synthesis at a domestic facility. Nothing is imported and relabelled, so your order does not cross a border before it reaches Missouri.",
+      "Ask who measured the purity. Every batch goes to an independent third-party laboratory in the United States before release. A supplier grading its own work is not a check.",
+      "Ask for a certificate before you buy. A certificate of analysis is available on request ahead of an order. You should not have to place one to see what the documentation looks like.",
+      "Ask what the minimum counts. Ten units, which is one kit, per product. Per product, not per order and not against a monthly total, so a single-compound trial is a real option.",
+      "Ask how volume pricing is built. Four bands, running one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Rates arrive with account approval, because a quote against real volume beats a list price you then argue down.",
+      "Ask how long approval takes. One business day."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Missouri.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Missouri, completely bypassing international customs delays.",
+    "logisticsDetails": "Every Missouri address runs on the same Midwest routing, with transit of 2 to 4 business days after dispatch. St. Louis, Kansas City, Springfield, Columbia and Jefferson City are quoted on identical terms, with the same minimum and the same volume bands, and a rural address in the Ozarks is served the same way as one inside either metro. There is no Missouri office, no warehouse in the state and no local stock. Missouri is harder to generalise about than most states, because it gets both ends, deep cold through January and February and humid heat from June through August. Compounds ship lyophilized, as a freeze-dried powder, which tolerates transit far better than anything in solution and handles cold better than sustained heat. In practice that makes a July shipment the one worth asking about rather than a January one, which surprises buyers who assume winter is the harder season.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Missouri?",
-        "a": "Orders shipped to Missouri typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does a wholesale peptide order take to reach Missouri?",
+        "a": "Two clocks. Your order ships 1 to 2 business days after payment confirmation, then takes 2 to 4 business days in transit by priority domestic carrier. From an approved account, a typical Missouri order lands inside a week. Ask sales to confirm both figures for your shipment when you request pricing.",
+        "qEs": "¿Cuánto tarda un pedido mayorista de péptidos en llegar a Misuri?",
+        "aEs": "Dos plazos. Su pedido sale de 1 a 2 días hábiles tras la confirmación del pago y después tarda de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Desde una cuenta aprobada, un pedido típico de Misuri llega en menos de una semana. Pida a ventas que confirme ambas cifras para su envío al solicitar precio."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "What is the minimum order, and what is it based on?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment, so you can trial a single compound. Volume bands run above it at one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Tell sales the volume you actually expect, because the quote is built against real volume.",
+        "qEs": "¿Cuál es el pedido mínimo y en qué se basa?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual, así que puede probar un solo compuesto. Los tramos de volumen van por encima: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Indique a ventas el volumen que realmente prevé, porque la cotización se construye contra el volumen real."
       },
       {
         "q": "Is it legal to buy bulk research peptides in Missouri?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "a": "We cannot answer that for your organization, and you should be wary of a supplier who does. What we can tell you is what we sell and on what terms. Everything here is supplied for in vitro laboratory research, analytical testing and educational use. None of it is FDA-approved for use in humans or animals, and none may be resold to consumers. Your licence, your jurisdiction and your intended work decide whether a given use is lawful, and that question belongs with your own counsel.",
+        "qEs": "¿Es legal comprar péptidos de investigación al por mayor en Misuri?",
+        "aEs": "No podemos responder eso en nombre de su organización, y desconfíe de un proveedor que lo haga. Lo que sí podemos decirle es qué vendemos y en qué condiciones. Todo lo de aquí se suministra para investigación de laboratorio in vitro, ensayo analítico y uso educativo. Nada está aprobado por la FDA para uso en humanos o animales, y nada puede revenderse a consumidores. Su licencia, su jurisdicción y el trabajo previsto determinan si un uso concreto es lícito, y esa pregunta corresponde a su propio asesor legal."
+      },
+      {
+        "q": "How do I check a batch certificate before ordering?",
+        "a": "Ask sales for the certificate covering the lot you are being quoted. A certificate worth relying on names the testing laboratory, states the method and carries a lot number. When the parcel arrives, check that number against the vial. If they do not match, tell us before you use the material.",
+        "qEs": "¿Cómo compruebo el certificado de un lote antes de pedir?",
+        "aEs": "Pida a ventas el certificado que cubre el lote que le cotizan. Un certificado en el que se pueda confiar nombra el laboratorio de ensayo, indica el método y lleva un número de lote. Cuando llegue el paquete, compruebe ese número con el del vial. Si no coinciden, avísenos antes de usar el material."
+      },
+      {
+        "q": "Does a Missouri winter or a Missouri summer affect shipping?",
+        "a": "Summer is the one worth asking about. Compounds ship as a lyophilized dry powder, which handles cold better than sustained heat, so January is usually the easier end of the year rather than the harder one. Tolerance varies between compounds, and handling instructions ship with every order. If you are ordering in July or working with a compound you know to be fragile, ask sales and we will answer for that compound.",
+        "qEs": "¿Afecta al envío un invierno o un verano de Misuri?",
+        "aEs": "El verano es el que conviene consultar. Los compuestos se envían como polvo seco liofilizado, que aguanta mejor el frío que el calor sostenido, por lo que enero suele ser el extremo más fácil del año y no el más difícil. La tolerancia varía entre compuestos, y las instrucciones de manipulación se envían con cada pedido. Si pide en julio o trabaja con un compuesto que sabe frágil, consulte a ventas y responderemos para ese compuesto."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Accepted methods are confirmed with your quote once your account is approved, alongside pricing. Raise anything your finance team requires during the application rather than at the first order.",
+        "qEs": "¿Qué métodos de pago aceptan?",
+        "aEs": "Los métodos aceptados se confirman con su cotización una vez aprobada la cuenta, junto con el precio. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido."
+      },
+      {
+        "q": "Do you offer credit terms?",
+        "a": "Any terms that apply to you are named on your quote. We do not advertise a standing credit offer here, because terms published without a definition tend to mean different things to buyer and seller. If payment terms matter to your process, raise them at application and get the answer in writing.",
+        "qEs": "¿Ofrecen condiciones de crédito?",
+        "aEs": "Cualquier condición que le aplique se indica en su cotización. No anunciamos aquí una oferta de crédito permanente, porque las condiciones publicadas sin definición suelen significar cosas distintas para el comprador y el vendedor. Si las condiciones de pago importan en su proceso, plantéelas al solicitar la cuenta y obtenga la respuesta por escrito."
+      },
+      {
+        "q": "Which compounds can I buy wholesale in Missouri?",
+        "a": "This page lists 28 compounds across six groups: GLP-1 and metabolic, growth hormone, healing and recovery, cognitive, longevity, and research actives. The catalog is larger and stock changes, so browse it or ask sales to confirm a compound before building an order around it.",
+        "qEs": "¿Qué compuestos puedo comprar al por mayor en Misuri?",
+        "aEs": "Esta página recoge 28 compuestos en seis grupos: GLP-1 y metabólicos, hormona del crecimiento, cicatrización y recuperación, cognitivos, longevidad, y activos de investigación. El catálogo es más amplio y el stock cambia, así que consúltelo o pida a ventas que confirme un compuesto antes de montar un pedido en torno a él."
+      },
+      {
+        "q": "What do I need to open a wholesale account?",
+        "a": "A U.S.-based business with valid registration, your EIN or international equivalent, a completed application describing your intended in vitro research use, and agreement to research-use-only terms. Review takes one business day, so this rarely delays a first order.",
+        "qEs": "¿Qué necesito para abrir una cuenta mayorista?",
+        "aEs": "Una empresa con sede en EE. UU. y registro válido, su EIN o equivalente internacional, una solicitud completa que describa el uso en investigación in vitro previsto y la aceptación de las condiciones de uso exclusivo en investigación. La revisión tarda un día hábil, por lo que rara vez retrasa un primer pedido."
+      },
+      {
+        "q": "Do you ship to St. Louis and Kansas City?",
+        "a": "Yes, and to every other Missouri address on identical terms. St. Louis, Kansas City, Springfield, Columbia and Jefferson City all run on the same Midwest routing, with the same minimum and the same volume bands. Rural addresses are served the same way. There is no Missouri office, warehouse or local stock, and we would rather say so than imply a presence we do not have.",
+        "qEs": "¿Envían a San Luis y Kansas City?",
+        "aEs": "Sí, y a cualquier otra dirección de Misuri en condiciones idénticas. San Luis, Kansas City, Springfield, Columbia y Jefferson City se encaminan todas por la misma ruta del Medio Oeste, con el mismo mínimo y los mismos tramos de volumen. Las direcciones rurales se atienden igual. No hay oficina, almacén ni stock local en Misuri, y preferimos decirlo antes que insinuar una presencia que no tenemos."
+      },
+      {
+        "q": "What is the difference between wholesale peptides and research compounds?",
+        "a": "Research compounds is the wider category, covering reagents, industrial chemicals and solvents as well as peptides. That is why the broader phrase returns chemical suppliers. Everything on this page is a research peptide supplied in bulk for in vitro work. If you need reagents outside these six groups, we are not the right supplier and will say so.",
+        "qEs": "¿Cuál es la diferencia entre péptidos al por mayor y compuestos de investigación?",
+        "aEs": "Compuestos de investigación es la categoría más amplia y abarca reactivos, productos químicos industriales y disolventes además de péptidos. Por eso la expresión más amplia devuelve proveedores químicos. Todo lo de esta página es un péptido de investigación suministrado a granel para trabajo in vitro. Si necesita reactivos fuera de estos seis grupos, no somos el proveedor adecuado y se lo diremos."
+      },
+      {
+        "q": "How do I tell a legitimate peptide supplier from a storefront?",
+        "a": "Work this list, which runs on any supplier, us included. Ask for a certificate covering the exact lot you are quoted, not a sample document. Check it names the testing laboratory rather than just the word independent. Check it states the method, and that purity and identity were measured separately. Check it carries a lot number, and that the number matches the vial on arrival. Ask what the purity figure does not establish. Ask for the minimum and its basis. Ask for dispatch time and transit time as two separate numbers. Ask which payment methods are accepted and what terms apply before discussing price. Ask what the research-use restriction means, then check the supplier’s own pages agree. Finally, click the supplier’s documentation links and confirm they reach a real document.",
+        "qEs": "¿Cómo distingo un proveedor de péptidos legítimo de una simple tienda?",
+        "aEs": "Siga esta lista, que se aplica a cualquier proveedor, nosotros incluidos. Pida un certificado que cubra el lote exacto que le cotizan, no un documento de muestra. Compruebe que nombra el laboratorio de ensayo y no solo la palabra independiente. Compruebe que indica el método y que la pureza y la identidad se midieron por separado. Compruebe que lleva un número de lote y que coincide con el vial al llegar. Pregunte qué no acredita la cifra de pureza. Pida el mínimo y su base. Pida el plazo de despacho y el de tránsito como dos cifras separadas. Pregunte qué métodos de pago se aceptan y qué condiciones aplican antes de hablar de precio. Pregunte qué implica la restricción de uso en investigación y luego compruebe que las páginas del proveedor coinciden. Por último, haga clic en los enlaces de documentación del proveedor y confirme que llevan a un documento real."
       }
     ],
-    "researchInstitutions": "leading state universities in St. Louis anchors the state's biomedical research activity, complemented by the Donald Danforth Plant Science Center and St. Louis's broader agricultural-biotech cluster, alongside Kansas City's participation in the cross-border Animal Health Corridor.",
-    "universities": "leading state universities in St. Louis and the leading state universities represent the state's principal centers of biomedical, plant-science, and veterinary research.",
-    "biotechOverview": "St. Louis has developed a genuine agricultural-biotech and plant-science research cluster around the Donald Danforth Plant Science Center, while Kansas City shares in the Animal Health Corridor's concentration of veterinary and animal-health companies.",
-    "industriesWeSupply": "We supply university research labs, veterinary and agricultural research organizations, compounding pharmacies, and wellness clinics across Missouri, concentrated in St. Louis and Kansas City."
+    "researchInstitutions": "Most states have one research centre of gravity. Missouri has two, and they do different work. St. Louis carries the state’s biomedical research weight, alongside a plant science and agricultural biotechnology cluster. Across the state, the Kansas City metro anchors an animal health cluster. Both descriptions are geography, and neither says anything about who holds an account with us.",
+    "universities": "Missouri’s public and private universities run funded research across biomedical science, plant science, veterinary science and agricultural work. Laboratory groups attached to those programs buy research compounds the way any other verified business does, through an approved wholesale account. No institution is named on this page, because naming one beside a supplier’s logo implies a relationship that would need evidence we do not have.",
+    "biotechOverview": "Plant science and animal health shape what Missouri buyers ask for, and they ask differently. Plant science and agricultural work tends toward smaller, more varied orders across more compounds. Animal health buyers tend toward fewer compounds in greater depth. Neither pattern changes our terms. It does change what a useful first conversation looks like, which is why the enquiry form asks for your compound list and expected volumes rather than just your name.",
+    "industriesWeSupply": "As a B2B peptide supplier in Missouri, accounts are open to verified U.S.-based businesses holding valid business registration that buy research compounds for in vitro work. That covers laboratories running in vitro and analytical work, academic and institutional research buyers, analytical testing facilities, and independent research organizations. Every account holder agrees to research-use-only terms, nothing supplied may be resold to end consumers or the general public, and an application that cannot confirm in vitro use will not be approved.",
+    "metaDescEs": "Péptidos al por mayor en Misuri para empresas de investigación. Síntesis en EE. UU., ensayo HPLC independiente, solo para investigación in vitro.",
+    "bodyP1Es": "Misuri es un estado atípico al que enviar. La mayoría de los estados tienen un único centro de gravedad investigador y Misuri tiene dos, que hacen trabajos distintos. San Luis concentra el peso de la investigación biomédica del estado, junto a un clúster de ciencia vegetal y biotecnología agrícola con pocos equivalentes en ningún sitio. Al otro extremo del estado, el área metropolitana de Kansas City ancla un clúster de sanidad animal, y ese corredor es bi-estatal según su propia definición federal, pues abarca empresas tanto de Kansas como de Misuri, de modo que Kansas City posee una parte y no el conjunto. Ambas descripciones son geografía, y ninguna dice nada sobre quién tiene una cuenta con nosotros.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos antes de entrar en inventario, y se realizan dos ensayos porque responden preguntas distintas. El HPLC en fase reversa separa la muestra en sus componentes e informa la pureza como proporción del área total de pico, conforme a una especificación del 99%. La espectrometría de masas mide la masa molecular y confirma la identidad, porque una muestra puede ser muy pura y seguir siendo la molécula equivocada. Ninguno de los dos ensayos acredita esterilidad, niveles de endotoxinas, contenido neto de péptido ni idoneidad para ningún uso en una persona. Pureza, identidad y contenido son tres medidas distintas, y una cifra de pureza es una medida y no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Misuri se desarrolla en cuatro pasos. Solicite la cuenta con su EIN o equivalente internacional, prueba de registro empresarial válido en EE. UU. y una breve descripción escrita del uso en investigación in vitro previsto. Una vez aprobada, revise el catálogo y pida precio para los volúmenes que prevea, porque los precios no se publican y cuatro tramos de volumen indican dónde están los saltos. Los péptidos de investigación a granel en Misuri salen de 1 a 2 días hábiles tras la confirmación del pago y después tardan de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Dos plazos, indicados por separado, y la documentación del lote suministrado viaja con el envío.",
+    "whyUsEs": [
+      "Pregunte dónde se fabricó. Los nuestros se construyen por síntesis de péptidos en fase sólida en una instalación nacional. Nada se importa y reetiqueta, por lo que su pedido no cruza una frontera antes de llegar a Misuri.",
+      "Pregunte quién midió la pureza. Cada lote pasa por un laboratorio independiente de Estados Unidos antes de su liberación. Un proveedor que califica su propio trabajo no es ninguna comprobación.",
+      "Pida un certificado antes de comprar. El certificado de análisis está disponible a petición antes de un pedido. No debería tener que realizar uno para ver cómo es la documentación.",
+      "Pregunte qué cuenta el mínimo. Diez unidades, que es un kit, por producto. Por producto, no por pedido ni contra un total mensual, así que una prueba de un solo compuesto es una opción real.",
+      "Pregunte cómo se construye el precio por volumen. Cuatro tramos: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Las tarifas llegan con la aprobación de la cuenta, porque una cotización ajustada al volumen real supera a un precio de lista que luego hay que negociar a la baja.",
+      "Pregunte cuánto tarda la aprobación. Un día hábil."
+    ],
+    "researchInstitutionsEs": "La mayoría de los estados tienen un único centro de gravedad investigador. Misuri tiene dos, y hacen trabajos distintos. San Luis concentra el peso de la investigación biomédica del estado, junto a un clúster de ciencia vegetal y biotecnología agrícola. Al otro extremo del estado, el área metropolitana de Kansas City ancla un clúster de sanidad animal. Ambas descripciones son geografía, y ninguna dice nada sobre quién tiene una cuenta con nosotros.",
+    "universitiesEs": "Las universidades públicas y privadas de Misuri desarrollan investigación financiada en ciencia biomédica, ciencia vegetal, ciencia veterinaria y trabajo agrícola. Los grupos de laboratorio vinculados a esos programas compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada. En esta página no se nombra ninguna institución, porque nombrar una junto al logotipo de un proveedor insinúa una relación que requeriría pruebas que no tenemos.",
+    "biotechOverviewEs": "La ciencia vegetal y la sanidad animal definen lo que piden los compradores de Misuri, y lo piden de forma distinta. La ciencia vegetal y el trabajo agrícola tienden a pedidos más pequeños y variados sobre más compuestos. Los compradores de sanidad animal tienden a menos compuestos en mayor profundidad. Ninguno de los dos patrones cambia nuestras condiciones. Sí cambia cómo es una primera conversación útil, razón por la cual el formulario de consulta pide su lista de compuestos y los volúmenes previstos en lugar de solo su nombre.",
+    "industriesWeSupplyEs": "Como proveedor mayorista B2B de péptidos en Misuri, las cuentas están abiertas a empresas verificadas con sede en EE. UU. y registro empresarial válido que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, compradores académicos e institucionales, instalaciones de ensayo analítico y organizaciones de investigación independientes. Cada titular de cuenta acepta las condiciones de uso exclusivo en investigación, nada de lo suministrado puede revenderse a consumidores finales ni al público general, y una solicitud que no pueda confirmar el uso in vitro no será aprobada.",
+    "logisticsDetailsEs": "Todas las direcciones de Misuri se encaminan por la misma ruta del Medio Oeste, con un tránsito de 2 a 4 días hábiles tras el despacho. San Luis, Kansas City, Springfield, Columbia y Jefferson City se cotizan en condiciones idénticas, con el mismo mínimo y los mismos tramos de volumen, y una dirección rural de los Ozarks se atiende igual que una de cualquiera de las dos áreas metropolitanas. No hay oficina en Misuri, ni almacén en el estado, ni stock local. Misuri es más difícil de generalizar que la mayoría de los estados, porque tiene los dos extremos: frío intenso en enero y febrero y calor húmedo de junio a agosto. Los compuestos se envían liofilizados, como polvo secado por congelación, que tolera el transporte mucho mejor que cualquier cosa en solución y aguanta mejor el frío que el calor sostenido. En la práctica eso hace que el envío de julio sea el que conviene consultar y no el de enero, lo que sorprende a los compradores que dan por hecho que el invierno es la estación más difícil."
   },
   {
     "slug": "montana",
@@ -2279,9 +2703,9 @@
     "region": "United States",
     "h1": "Wholesale Peptide Supplier in Montana — Research-Grade Bulk Supply",
     "metaTitle": "Wholesale Peptides Montana | Bulk Research-Grade Supply",
-    "metaDesc": "99 Purity Wholesale supplies bulk research-grade peptides to licensed professionals in Montana. ≥99% purity, batch COA verified, fast domestic shipping.",
-    "intro": "Montana's premier supplier for wholesale peptides, offering top-tier metabolic and regenerative compounds. We partner with licensed professionals to deliver domestic, COA-verified products.",
-    "introEs": "El proveedor principal de péptidos al por mayor de Montana, ofreciendo compuestos metabólicos y regenerativos de primer nivel. Colaboramos con profesionales para entregar productos verificados por COA.",
+    "metaDesc": "Wholesale peptides in Montana for research businesses. U.S. synthesis, independent HPLC testing, in vitro research use only. Request bulk pricing.",
+    "intro": "99 Purity Wholesale is a wholesale peptide supplier in Montana serving verified businesses and research organizations that buy research compounds in bulk. Everything is synthesized in the United States and supplied for in vitro research only. Montana buyers ask a question buyers elsewhere do not. How does anything survive being shipped here. The honest answer runs the other way from what most people expect. The rest of this page covers what the testing proves, what an order costs at volume, how long delivery takes, and the points where you should ask us directly instead of reading a number off a page. Accounts are reviewed within one business day.",
+    "introEs": "99 Purity Wholesale es un proveedor mayorista de péptidos en Montana que atiende a empresas verificadas y organizaciones de investigación que compran compuestos de investigación a granel. Todo se sintetiza en Estados Unidos y se suministra únicamente para investigación in vitro. Los compradores de Montana hacen una pregunta que no hacen los de otros lugares. Cómo sobrevive algo a un envío hasta aquí. La respuesta honesta va en sentido contrario a lo que la mayoría espera. El resto de esta página cubre qué demuestra el ensayo, cuánto cuesta un pedido por volumen, cuánto tarda la entrega y en qué puntos conviene preguntarnos directamente en lugar de leer una cifra en una página. Las cuentas se revisan en un día hábil.",
     "popularProducts": [
       "BPC-157",
       "TB-500",
@@ -2293,38 +2717,116 @@
       "bulk research peptides Montana",
       "GLP-1 peptides wholesale Montana"
     ],
-    "bodyP1": "Montana's research and wellness sector is concentrated around Missoula and the fast-growing Bozeman market, home to leading state universities's expanding biotechnology and agricultural research programs, alongside a well-established ranching economy that drives steady demand for veterinary and animal-model peptide research.",
-    "bodyP2": "Every compound we ship to Montana-based accounts carries the same ≥99% purity guarantee regardless of end use, verified independently by third-party U.S. laboratories, with the Certificate of Analysis for that specific batch included in every shipment. We do not treat Montana's smaller population as a reason to deprioritize fulfillment speed or documentation rigor.",
-    "bodyP3": "Montana-based accounts are fulfilled from our domestic distribution facility via priority carrier, with standard transit of 3 to 5 business days to Missoula, Bozeman, and the state's more rural communities. Wholesale pricing scales in volume tiers, and B2B onboarding requires a valid Business EIN, a completed wholesale application, and a signed research-use declaration. Frequently requested compounds among our Montana institutional partners include BPC-157 and TB-500.",
+    "bodyP1": "Montana’s research work concentrates in a short list of places. Missoula and Bozeman carry the state’s university research weight. Great Falls and Billings add biomedical and clinical research of their own. That is geography, and it explains why Montana buyers exist. It says nothing about who holds an account with us, and this page will not imply otherwise.",
+    "bodyP2": "Every batch is tested by an independent third-party laboratory in the United States before it enters inventory, and two tests run because they answer two different questions. Reversed-phase HPLC separates the sample into its components and reports purity as a share of total peak area, at a 99% specification. Mass spectrometry measures molecular mass and confirms identity, because a sample can be highly pure and still be the wrong molecule. Neither test establishes sterility, endotoxin levels, net peptide content, or suitability for any use in a person. Purity, identity and content are three separate measurements, and a purity figure is a measurement rather than a safety finding.",
+    "bodyP3": "Peptide wholesale in Montana runs through four steps. Apply with your EIN or international equivalent, proof of valid U.S. business registration, and a short written description of your intended in vitro research use. Once approved, review the catalog and ask for pricing against the volumes you expect, because prices are not published and four volume bands show where the breaks fall. Bulk research peptides in Montana ship 1 to 2 business days after payment confirmation, then take 2 to 4 business days in transit by priority domestic carrier. Two clocks, quoted separately, and documentation for the batch supplied travels with the shipment.",
     "bodyP4": "",
     "bodyP5": "",
     "whyUs": [
-      "U.S.-manufactured — synthesized domestically, not imported",
-      "≥99% purity on every compound, verified by independent U.S. labs",
-      "Batch-matched COA documentation with every shipment",
-      "Fast domestic fulfillment to Montana",
-      "Tiered wholesale pricing for B2B buyers"
+      "Ask where it was made. Ours are built by solid-phase peptide synthesis at a domestic facility. Nothing is imported and relabelled, so your order does not cross a border before it reaches Montana.",
+      "Ask who measured the purity. Every batch goes to an independent third-party laboratory in the United States before release. A supplier grading its own work is not a check.",
+      "Ask for a certificate before you buy. A certificate of analysis is available on request ahead of an order. You should not have to place one to see what the paperwork looks like.",
+      "Ask what the minimum counts. Ten units, which is one kit, per product. Per product, not per order and not against a monthly total, so a single-compound trial is a real option. That matters more in a small market, where a buyer may want one compound rather than a pallet.",
+      "Ask how volume pricing is built. Four bands, from one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Rates arrive with account approval, because a quote against real volume beats a list price you then negotiate down.",
+      "Ask how long approval takes. One business day."
     ],
     "institutionsServed": "We supply research peptides to licensed compounding pharmacies, functional medicine practices, medical spas, and independent research laboratories across Montana.",
-    "logisticsDetails": "Our domestic shipping network guarantees fast, priority delivery to Montana, completely bypassing international customs delays.",
+    "logisticsDetails": "Every Montana address runs on the same lane, with transit of 2 to 4 business days after dispatch. Missoula, Bozeman, Billings, Great Falls and Helena are quoted on identical terms, with the same minimum and the same volume bands. Distance is worth being straight about. Montana is one of the largest states by land area and one of the least densely populated, so a rural address can sit a long way from the nearest sorting facility, and the transit figure is the published range for domestic delivery rather than a guarantee for every address in the state. There is no Montana office, no warehouse in the state and no local stock. Buyers assume a Montana winter is the hard part, and for lyophilized material it is closer to the opposite. The two things that degrade a dry peptide in transit are moisture and sustained heat, and Montana is cold and dry, so on the chemistry alone a January shipment into Montana is a smaller concern than a July shipment into a humid state.",
     "localFaqs": [
       {
-        "q": "What is the standard delivery time for wholesale peptides to Montana?",
-        "a": "Orders shipped to Montana typically arrive within 2-4 business days via priority domestic carrier."
+        "q": "How long does a wholesale peptide order take to reach Montana?",
+        "a": "Two clocks. Your order ships 1 to 2 business days after payment confirmation, then takes 2 to 4 business days in transit by priority domestic carrier. From an approved account, a typical Montana order lands inside a week. Rural addresses sit at the longer end of that range, so ask sales to confirm your route if a date matters.",
+        "qEs": "¿Cuánto tarda un pedido mayorista de péptidos en llegar a Montana?",
+        "aEs": "Dos plazos. Su pedido sale de 1 a 2 días hábiles tras la confirmación del pago y después tarda de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Desde una cuenta aprobada, un pedido típico de Montana llega en menos de una semana. Las direcciones rurales quedan en el extremo largo de ese rango, así que pida a ventas que confirme su ruta si la fecha importa."
       },
       {
-        "q": "Are your research compounds verified by independent US-based labs?",
-        "a": "Every batch supplied includes a batch-matched Certificate of Analysis from an independent, third-party U.S. laboratory verifying ≥99% purity."
+        "q": "What is the minimum order, and what is it based on?",
+        "a": "Ten units, which is one kit, per product. The basis is per product, not per order and not a monthly commitment, so a single-compound trial is possible. Volume bands run above it at one to nine kits, ten to nineteen, twenty to thirty-nine, and forty or more. Tell sales the volume you actually expect, because the quote is built against real volume.",
+        "qEs": "¿Cuál es el pedido mínimo y en qué se basa?",
+        "aEs": "Diez unidades, que es un kit, por producto. La base es por producto, no por pedido ni un compromiso mensual, así que es posible una prueba de un solo compuesto. Los tramos de volumen van por encima: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Indique a ventas el volumen que realmente prevé, porque la cotización se construye contra el volumen real."
       },
       {
         "q": "Is it legal to buy bulk research peptides in Montana?",
-        "a": "Yes, provided the buyer is a licensed professional purchasing the compounds explicitly for in-vitro laboratory research and analytical testing, strictly avoiding human consumption."
+        "a": "We cannot answer that for your organization, and you should be wary of a supplier who does. What we can tell you is what we sell and on what terms. Everything here is supplied for in vitro laboratory research, analytical testing and educational use. None of it is FDA-approved for use in humans or animals, and none may be resold to consumers. Your licence, your jurisdiction and your intended work decide whether a given use is lawful, and that question belongs with your own counsel.",
+        "qEs": "¿Es legal comprar péptidos de investigación al por mayor en Montana?",
+        "aEs": "No podemos responder eso en nombre de su organización, y desconfíe de un proveedor que lo haga. Lo que sí podemos decirle es qué vendemos y en qué condiciones. Todo lo de aquí se suministra para investigación de laboratorio in vitro, ensayo analítico y uso educativo. Nada está aprobado por la FDA para uso en humanos o animales, y nada puede revenderse a consumidores. Su licencia, su jurisdicción y el trabajo previsto determinan si un uso concreto es lícito, y esa pregunta corresponde a su propio asesor legal."
+      },
+      {
+        "q": "How do I check a batch certificate before ordering?",
+        "a": "Ask sales for the certificate covering the lot you are being quoted. A certificate worth relying on names the testing laboratory, states the method and carries a lot number. When the parcel arrives, check that number against the vial. If they do not match, tell us before you use the material.",
+        "qEs": "¿Cómo compruebo el certificado de un lote antes de pedir?",
+        "aEs": "Pida a ventas el certificado que cubre el lote que le cotizan. Un certificado en el que se pueda confiar nombra el laboratorio de ensayo, indica el método y lleva un número de lote. Cuando llegue el paquete, compruebe ese número con el del vial. Si no coinciden, avísenos antes de usar el material."
+      },
+      {
+        "q": "Does a Montana winter affect shipping?",
+        "a": "Less than most buyers expect. Compounds ship as a lyophilized dry powder, and the two things that harm dry peptide in transit are moisture and sustained heat. Montana is cold and dry, which is a favourable combination rather than a hostile one. Tolerance still varies between compounds, and handling instructions ship with every order. If a parcel will sit outdoors at an unattended address, tell sales before you order.",
+        "qEs": "¿Afecta al envío el invierno de Montana?",
+        "aEs": "Menos de lo que esperan la mayoría de los compradores. Los compuestos se envían como polvo seco liofilizado, y las dos cosas que dañan un péptido seco en tránsito son la humedad y el calor sostenido. Montana es fría y seca, una combinación favorable y no hostil. La tolerancia sigue variando entre compuestos, y las instrucciones de manipulación se envían con cada pedido. Si un paquete va a quedar a la intemperie en una dirección sin nadie que lo reciba, avise a ventas antes de pedir."
+      },
+      {
+        "q": "What payment methods do you accept?",
+        "a": "Accepted methods are confirmed with your quote once your account is approved, alongside pricing. Raise anything your finance team requires during the application rather than at the first order.",
+        "qEs": "¿Qué métodos de pago aceptan?",
+        "aEs": "Los métodos aceptados se confirman con su cotización una vez aprobada la cuenta, junto con el precio. Plantee cualquier requisito de su departamento financiero durante la solicitud y no en el primer pedido."
+      },
+      {
+        "q": "Do you offer credit terms?",
+        "a": "Any terms that apply to you are named on your quote. We do not advertise a standing credit offer here, because terms published without a definition tend to mean different things to buyer and seller. If payment terms matter to your process, raise them at application and get the answer in writing.",
+        "qEs": "¿Ofrecen condiciones de crédito?",
+        "aEs": "Cualquier condición que le aplique se indica en su cotización. No anunciamos aquí una oferta de crédito permanente, porque las condiciones publicadas sin definición suelen significar cosas distintas para el comprador y el vendedor. Si las condiciones de pago importan en su proceso, plantéelas al solicitar la cuenta y obtenga la respuesta por escrito."
+      },
+      {
+        "q": "Which compounds can I buy wholesale in Montana?",
+        "a": "This page lists 28 compounds across six groups: GLP-1 and metabolic, growth hormone, healing and recovery, cognitive, longevity, and research actives. The catalog is larger and stock changes, so browse it or ask sales to confirm a compound before building an order around it.",
+        "qEs": "¿Qué compuestos puedo comprar al por mayor en Montana?",
+        "aEs": "Esta página recoge 28 compuestos en seis grupos: GLP-1 y metabólicos, hormona del crecimiento, cicatrización y recuperación, cognitivos, longevidad, y activos de investigación. El catálogo es más amplio y el stock cambia, así que consúltelo o pida a ventas que confirme un compuesto antes de montar un pedido en torno a él."
+      },
+      {
+        "q": "What do I need to open a wholesale account?",
+        "a": "A U.S.-based business with valid registration, your EIN or international equivalent, a completed application describing your intended in vitro research use, and agreement to research-use-only terms. Review takes one business day, so this rarely delays a first order.",
+        "qEs": "¿Qué necesito para abrir una cuenta mayorista?",
+        "aEs": "Una empresa con sede en EE. UU. y registro válido, su EIN o equivalente internacional, una solicitud completa que describa el uso en investigación in vitro previsto y la aceptación de las condiciones de uso exclusivo en investigación. La revisión tarda un día hábil, por lo que rara vez retrasa un primer pedido."
+      },
+      {
+        "q": "Do you ship to Missoula, Bozeman and Billings?",
+        "a": "Yes, and to every other Montana address on identical terms. Missoula, Bozeman, Billings, Great Falls and Helena all run on the same lane, with the same minimum and the same volume bands. Remote addresses take longer within the published range rather than costing more. There is no Montana office, warehouse or local stock, and we would rather say so than imply a presence we do not have.",
+        "qEs": "¿Envían a Missoula, Bozeman y Billings?",
+        "aEs": "Sí, y a cualquier otra dirección de Montana en condiciones idénticas. Missoula, Bozeman, Billings, Great Falls y Helena se encaminan todas por la misma ruta, con el mismo mínimo y los mismos tramos de volumen. Las direcciones remotas tardan más dentro del rango publicado, no cuestan más. No hay oficina, almacén ni stock local en Montana, y preferimos decirlo antes que insinuar una presencia que no tenemos."
+      },
+      {
+        "q": "What is the difference between wholesale peptides and research compounds?",
+        "a": "Research compounds is the wider category, covering reagents, industrial chemicals and laboratory consumables as well as peptides. That is why the broader phrase returns chemical suppliers and tools catalogues. Everything on this page is a research peptide supplied in bulk for in vitro work. If you need reagents outside these six groups, we are not the right supplier and will say so.",
+        "qEs": "¿Cuál es la diferencia entre péptidos al por mayor y compuestos de investigación?",
+        "aEs": "Compuestos de investigación es la categoría más amplia y abarca reactivos, productos químicos industriales y consumibles de laboratorio además de péptidos. Por eso la expresión más amplia devuelve proveedores químicos y catálogos de material. Todo lo de esta página es un péptido de investigación suministrado a granel para trabajo in vitro. Si necesita reactivos fuera de estos seis grupos, no somos el proveedor adecuado y se lo diremos."
+      },
+      {
+        "q": "How do I tell a legitimate peptide supplier from a storefront?",
+        "a": "Work this list, which runs on any supplier, us included. Ask for a certificate covering the exact lot you are quoted, not a sample document. Check it names the testing laboratory rather than just the word independent. Check it states the method, and that purity and identity were measured separately. Check it carries a lot number, and that the number matches the vial on arrival. Ask what the purity figure does not establish. Ask for the minimum and its basis. Ask for dispatch time and transit time as two separate numbers. Ask which payment methods are accepted and what terms apply before discussing price. Ask what the research-use restriction means, then check the supplier’s own pages agree. Finally, click the supplier’s documentation links and confirm they reach a real document.",
+        "qEs": "¿Cómo distingo un proveedor de péptidos legítimo de una simple tienda?",
+        "aEs": "Siga esta lista, que se aplica a cualquier proveedor, nosotros incluidos. Pida un certificado que cubra el lote exacto que le cotizan, no un documento de muestra. Compruebe que nombra el laboratorio de ensayo y no solo la palabra independiente. Compruebe que indica el método y que la pureza y la identidad se midieron por separado. Compruebe que lleva un número de lote y que coincide con el vial al llegar. Pregunte qué no acredita la cifra de pureza. Pida el mínimo y su base. Pida el plazo de despacho y el de tránsito como dos cifras separadas. Pregunte qué métodos de pago se aceptan y qué condiciones aplican antes de hablar de precio. Pregunte qué implica la restricción de uso en investigación y luego compruebe que las páginas del proveedor coinciden. Por último, haga clic en los enlaces de documentación del proveedor y confirme que llevan a un documento real."
       }
     ],
-    "researchInstitutions": "leading state universities in Bozeman has developed a growing biotechnology and agricultural-research presence in recent years, complemented by the leading state universities's biomedical and pharmaceutical-sciences programs in Missoula.",
-    "universities": "leading state universities and the leading state universities lead the state's academic research output, with growing programs in biotechnology, agricultural science, and pharmaceutical sciences.",
-    "biotechOverview": "Montana's life-sciences sector remains small relative to national hubs but has grown meaningfully around Bozeman in recent years, alongside a well-established ranching and veterinary-science economy that supports demand for animal-model peptide research.",
-    "industriesWeSupply": "We supply independent research laboratories, veterinary and agricultural research organizations, and wellness clinics across Montana, with shipping timelines that account for the state's rural and widely distributed population centers. Compounds frequently sourced by our Montana accounts include TB-500 and Semax."
+    "researchInstitutions": "Montana research work concentrates in a short list of places. Missoula and Bozeman carry the state’s university research weight, and Great Falls and Billings add biomedical and clinical research of their own. That is geography rather than a statement about who holds an account with us.",
+    "universities": "Montana’s universities run funded research across biomolecular science, mass spectrometry, biofilm engineering and biotechnology. Laboratory groups attached to those programs buy research compounds the way any other verified business does, through an approved wholesale account. No institution is named on this page, because naming one beside a supplier’s logo implies a relationship that would need evidence we do not have.",
+    "biotechOverview": "Montana’s research sector is smaller than most states and spread across long distances, and one consequence shapes how a wholesale supplier should behave here. A Montana buyer is more likely to want a modest order of one or two compounds than a large order across many. A low per-product minimum and a fast account review are worth more here than a deep discount band a small laboratory would never reach.",
+    "industriesWeSupply": "As a B2B peptide supplier in Montana, accounts are open to verified U.S.-based businesses holding valid business registration that buy research compounds for in vitro work. That covers laboratories running in vitro and analytical work, academic and institutional research buyers, analytical testing facilities, and independent research organizations. Every account holder agrees to research-use-only terms, nothing supplied may be resold to end consumers or the general public, and an application that cannot confirm in vitro use will not be approved.",
+    "metaDescEs": "Péptidos al por mayor en Montana para empresas de investigación. Síntesis en EE. UU., ensayo HPLC independiente, solo para investigación in vitro.",
+    "bodyP1Es": "El trabajo de investigación de Montana se concentra en una lista corta de lugares. Missoula y Bozeman concentran el peso de la investigación universitaria del estado. Great Falls y Billings añaden investigación biomédica y clínica propia. Eso es geografía, y explica por qué existen compradores en Montana. No dice nada sobre quién tiene una cuenta con nosotros, y esta página no insinuará lo contrario.",
+    "bodyP2Es": "Cada lote se analiza en un laboratorio independiente de Estados Unidos antes de entrar en inventario, y se realizan dos ensayos porque responden preguntas distintas. El HPLC en fase reversa separa la muestra en sus componentes e informa la pureza como proporción del área total de pico, conforme a una especificación del 99%. La espectrometría de masas mide la masa molecular y confirma la identidad, porque una muestra puede ser muy pura y seguir siendo la molécula equivocada. Ninguno de los dos ensayos acredita esterilidad, niveles de endotoxinas, contenido neto de péptido ni idoneidad para ningún uso en una persona. Pureza, identidad y contenido son tres medidas distintas, y una cifra de pureza es una medida y no una conclusión de seguridad.",
+    "bodyP3Es": "La compra mayorista de péptidos en Montana se desarrolla en cuatro pasos. Solicite la cuenta con su EIN o equivalente internacional, prueba de registro empresarial válido en EE. UU. y una breve descripción escrita del uso en investigación in vitro previsto. Una vez aprobada, revise el catálogo y pida precio para los volúmenes que prevea, porque los precios no se publican y cuatro tramos de volumen muestran dónde están los saltos. Los péptidos de investigación a granel en Montana salen de 1 a 2 días hábiles tras la confirmación del pago y después tardan de 2 a 4 días hábiles en tránsito por transportista nacional prioritario. Dos plazos, indicados por separado, y la documentación del lote suministrado viaja con el envío.",
+    "whyUsEs": [
+      "Pregunte dónde se fabricó. Los nuestros se construyen por síntesis de péptidos en fase sólida en una instalación nacional. Nada se importa y reetiqueta, por lo que su pedido no cruza una frontera antes de llegar a Montana.",
+      "Pregunte quién midió la pureza. Cada lote pasa por un laboratorio independiente de Estados Unidos antes de su liberación. Un proveedor que califica su propio trabajo no es ninguna comprobación.",
+      "Pida un certificado antes de comprar. El certificado de análisis está disponible a petición antes de un pedido. No debería tener que realizar uno para ver cómo es la documentación.",
+      "Pregunte qué cuenta el mínimo. Diez unidades, que es un kit, por producto. Por producto, no por pedido ni contra un total mensual, así que una prueba de un solo compuesto es una opción real. Eso importa más en un mercado pequeño, donde un comprador puede querer un compuesto y no un palé.",
+      "Pregunte cómo se construye el precio por volumen. Cuatro tramos: de uno a nueve kits, de diez a diecinueve, de veinte a treinta y nueve, y cuarenta o más. Las tarifas llegan con la aprobación de la cuenta, porque una cotización ajustada al volumen real supera a un precio de lista que luego hay que negociar a la baja.",
+      "Pregunte cuánto tarda la aprobación. Un día hábil."
+    ],
+    "researchInstitutionsEs": "El trabajo de investigación de Montana se concentra en una lista corta de lugares. Missoula y Bozeman concentran el peso de la investigación universitaria del estado, y Great Falls y Billings añaden investigación biomédica y clínica propia. Eso es geografía y no una afirmación sobre quién tiene una cuenta con nosotros.",
+    "universitiesEs": "Las universidades de Montana desarrollan investigación financiada en ciencia biomolecular, espectrometría de masas, ingeniería de biopelículas y biotecnología. Los grupos de laboratorio vinculados a esos programas compran compuestos de investigación igual que cualquier otra empresa verificada, mediante una cuenta mayorista aprobada. En esta página no se nombra ninguna institución, porque nombrar una junto al logotipo de un proveedor insinúa una relación que requeriría pruebas que no tenemos.",
+    "biotechOverviewEs": "El sector investigador de Montana es más pequeño que en la mayoría de los estados y está repartido a lo largo de grandes distancias, y una consecuencia define cómo debe comportarse aquí un proveedor mayorista. Un comprador de Montana es más propenso a querer un pedido modesto de uno o dos compuestos que un pedido grande de muchos. Un mínimo bajo por producto y una revisión rápida de la cuenta valen más aquí que un tramo de descuento profundo que un laboratorio pequeño nunca alcanzaría.",
+    "industriesWeSupplyEs": "Como proveedor mayorista B2B de péptidos en Montana, las cuentas están abiertas a empresas verificadas con sede en EE. UU. y registro empresarial válido que compran compuestos de investigación para trabajo in vitro. Eso incluye laboratorios que realizan trabajo in vitro y analítico, compradores académicos e institucionales, instalaciones de ensayo analítico y organizaciones de investigación independientes. Cada titular de cuenta acepta las condiciones de uso exclusivo en investigación, nada de lo suministrado puede revenderse a consumidores finales ni al público general, y una solicitud que no pueda confirmar el uso in vitro no será aprobada.",
+    "logisticsDetailsEs": "Todas las direcciones de Montana se encaminan por la misma ruta, con un tránsito de 2 a 4 días hábiles tras el despacho. Missoula, Bozeman, Billings, Great Falls y Helena se cotizan en condiciones idénticas, con el mismo mínimo y los mismos tramos de volumen. Conviene ser claros sobre la distancia. Montana es uno de los estados más extensos y menos densamente poblados, por lo que una dirección rural puede quedar muy lejos del centro de clasificación más próximo, y la cifra de tránsito es el rango publicado para la entrega nacional y no una garantía para cada dirección del estado. No hay oficina en Montana, ni almacén en el estado, ni stock local. Los compradores suponen que el invierno de Montana es la parte difícil y, para el material liofilizado, es más bien lo contrario. Las dos cosas que degradan un péptido seco en tránsito son la humedad y el calor sostenido, y Montana es fría y seca, así que solo por la química un envío de enero a Montana preocupa menos que uno de julio a un estado húmedo."
   },
   {
     "slug": "nebraska",
