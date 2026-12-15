@@ -20,10 +20,10 @@ async function send(t: InvoiceEmailTarget, kind: 'issued' | 'reminder', orderId?
   const balance = formatCents(t.total_cents - t.paid_cents);
   // the order behind this invoice, when there is one (setup and funding invoices have none)
   const order = await orderMail(t.organization_id, orderId ?? (await orderIdOf(t.invoice_id)), t);
-  const builtIn = invoiceNotice({ kind, company: t.organization_name, number: t.invoice_number, total, balance, due, overdue: due < new Date().toISOString().slice(0, 10) }, url, order);
+  const builtIn = invoiceNotice({ kind, company: t.organization_name, number: t.invoice_number, total, balance, due, overdue: due < new Date().toISOString().slice(0, 10), zelle: ZELLE_NUMBER }, url, order);
   // reminders keep the built-in wording; there is no editable template for them
   const mail = kind === 'issued'
-    ? await withTemplate('invoice_issued', { invoice_number: t.invoice_number, total, due_date: due }, { label: 'View invoice', url }, builtIn, [['Invoice', t.invoice_number], ['Invoice total', total], ['Balance due', balance], ['Due date', due]], order)
+    ? await withTemplate('invoice_issued', { invoice_number: t.invoice_number, total, due_date: due }, { label: 'View invoice', url }, builtIn, [['Invoice', t.invoice_number], ['Invoice total', total], ['Balance due', balance], ['Due date', due], ['Pay by Zelle to', ZELLE_NUMBER], ['Zelle memo', order?.number ?? t.invoice_number]], order)
     : builtIn;
   // one message per person, so recipients do not see each other's addresses
   const sent = (await Promise.all(to.map((x) => sendMail(x, mail, undefined, 'billing')))).filter(Boolean).length;

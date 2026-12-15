@@ -158,16 +158,16 @@ export function applicationRejected(d: { contactName: string; company: string; n
 }
 
 /** To the customer: a new invoice, or a reminder about an unpaid one. */
-export function invoiceNotice(d: { kind: 'issued' | 'reminder'; company: string; number: string; total: string; balance: string; due: string; overdue: boolean }, url: string, order?: MailOrder): MailContent {
+export function invoiceNotice(d: { kind: 'issued' | 'reminder'; company: string; number: string; total: string; balance: string; due: string; overdue: boolean; zelle?: string }, url: string, order?: MailOrder): MailContent {
   const reminder = d.kind === 'reminder';
   const title = reminder ? (d.overdue ? 'Your invoice is overdue' : 'Payment reminder') : 'You have a new invoice';
   const l = layout({
     preheader: `Invoice ${oneLine(d.number, 40)}: ${d.balance} due ${d.due}.`,
     title,
     intro: reminder ? `This is a reminder that invoice ${oneLine(d.number, 40)} for ${oneLine(d.company, 100)} has a balance to pay.` : `A new invoice has been issued to ${oneLine(d.company, 100)}.`,
-    rows: [['Invoice', d.number], ['Invoice total', d.total], ['Balance due', d.balance], ['Due date', d.due]],
+    rows: [['Invoice', d.number], ['Invoice total', d.total], ['Balance due', d.balance], ['Due date', d.due], ...(d.zelle ? [['Pay by Zelle to', d.zelle], ['Zelle memo', order?.number ?? d.number]] as Row[] : [])],
     order,
-    paragraphs: ['Sign in to see the invoice and how to pay. After you send payment, report it on the same page.'],
+    paragraphs: [d.zelle ? `Send ${d.balance} by Zelle to ${d.zelle} and write ${order?.number ?? d.number} in the memo. After you send payment, report it on the invoice page.` : 'Sign in to see the invoice and how to pay. After you send payment, report it on the same page.'],
     button: { label: 'View invoice', url },
     footnote: reminder ? 'If you have already paid, report the payment on the invoice page or reply to this email.' : '',
   });
