@@ -1,5 +1,6 @@
 'use server';
 
+import { cancelShipStationOrderById } from '@/lib/portal/shipstation-sync';
 import { notifyCatalogUpdated, notifyMemberAdded, notifyOrderStatus } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
@@ -121,6 +122,7 @@ export async function setOrderStatusAction(f: FormData): Promise<void> {
   if (!parsed.success) redirect(back('/hq-x7k4/orders', {}, { ok: false, code: 'invalid_response' }));
   const r = await adminOrderSetStatus(parsed.data.orderId, parsed.data.to, parsed.data.note);
   if (r.ok) await notifyOrderStatus(parsed.data.orderId, parsed.data.to);
+  if (r.ok && parsed.data.to === 'cancelled') await cancelShipStationOrderById(parsed.data.orderId);
   redirect(back(`/hq-x7k4/orders/${parsed.data.orderId}`, {}, r.ok ? { ok: true } : r));
 }
 

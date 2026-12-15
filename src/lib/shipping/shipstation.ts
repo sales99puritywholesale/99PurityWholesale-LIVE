@@ -62,3 +62,29 @@ export async function sendOrderToShipStation(order: ShipStationOrder): Promise<S
     return { ok: false, reason: 'shipstation_unreachable' };
   }
 }
+
+export type ShipStationCancelResult = { ok: true; found: boolean } | { ok: false; reason: string };
+
+/**
+ * An order cancelled on the site is cancelled in ShipStation too. Not sent there (never paid) is fine. Already shipped or labelled in ShipStation: the order is left alone
+ * and the reason says so, because a label has to be voided in ShipStation itself.
+ */
+export async function cancelOrderInShipStation(orderNumber: string): Promise<ShipStationCancelResult> {
+  const key = process.env.SHIPSTATION_API_KEY;
+  const secret = process.env.SHIPSTATION_API_SECRET;
+  if (!key || !secret) return { ok: false, reason: 'not_configured' };
+  const headers = { 'content-type': 'application/json', authorization: `Basic ${Buffer.from(`${key}:${secret}`).toString('base64')}` };
+  const store = Number(process.env.SHIPSTATION_STORE_ID) || DEFAULT_STORE;
+  try {
+    const list = await fetch(`${BASE}/orders?storeId=${store}&orderNumber=${encodeURIComponent(orderNumber)}`, { headers, cache: 'no-store' });
+    if (!list.ok) return { ok: false, reason: `shipstation_${list.status}` };
+    const found = ((await list.json()) as { orders?: Record<string, unknown>[] }).orders?.find((o) => o.orderNumber === orderNumber);
+    if (!found) return { ok: true, found: false };
+    if (found.orderStatus === 'cancelled') return { ok: true, found: true };
+    if (found.orderStatus !== 'awaiting_shipment' && found.orderStatus !== 'awaiting_payment' && found.orderStatus !== 'on_hold') return { ok: false, reason: `already_${String(found.orderStatus)}` };
+    const res = await fetch(`${BASE}/orders/createorder`, { method: 'POST', headers, body: JSON.stringify({ ...found, orderStatus: 'cancelled' }), cache: 'no-store' });
+    return res.ok ? { ok: true, found: true } : { ok: false, reason: `shipstation_${res.status}` };
+  } catch {
+    return { ok: false, reason: 'shipstation_unreachable' };
+  }
+}
