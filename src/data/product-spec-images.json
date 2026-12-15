@@ -357,7 +357,7 @@
     "10mg": "ss-31-10mg-research-vial-99-purity-peptides.webp"
   },
   "ahk-cu-50mg-100mg": {
-    "10mg": "AHK-CU 50mg-1.webp"
+    "50mg": "AHK-CU 50mg-1.webp"
   },
   "pt-141-bremelanotide": {
     "10mg": "PT-141 10mg.webp"
@@ -457,5 +457,14 @@
   },
   "tesamorelin-ipamorelin-research-peptide": {
     "15mg": "TESA IPA 10mg 5mg.webp"
+  },
+  "pinealon": {
+    "10mg": "pinealon-10mg-research-vial-99-purity-peptides.webp"
+  },
+  "melanotan-1": {
+    "10mg": "MT-1 10mg.webp"
+  },
+  "oxytocin": {
+    "5mg": "oxytocin-5mg-research-vial-99-purity-peptides.webp"
   }
 }

@@ -1176,14 +1176,15 @@
     "description": "Buy Ss 31 Elamipretide wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
-    "name": "Ahk Cu 50mg 100mg",
+    "name": "AHK-Cu",
     "slug": "ahk-cu-50mg-100mg",
     "category": "metabolic-research",
     "specs": [
-      "10mg×10"
+      "50mg×10",
+      "100mg×10"
     ],
     "cas": "N/A",
-    "description": "Buy Ahk Cu 50mg 100mg wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
+    "description": "Buy AHK-Cu wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
     "name": "AHK-Cu Spray",
@@ -1197,14 +1198,14 @@
     "description": "Pre-dissolved AHK-Cu spray, a copper tripeptide for dermal papilla research. ≥99.0% HPLC verified. Laboratory use only."
   },
   {
-    "name": "Pt 141 Bremelanotide",
+    "name": "PT-141",
     "slug": "pt-141-bremelanotide",
     "category": "metabolic-research",
     "specs": [
       "10mg×10"
     ],
     "cas": "N/A",
-    "description": "Buy Pt 141 Bremelanotide wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
+    "description": "Buy PT-141 wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
     "name": "Kisspeptin",
@@ -1367,14 +1368,14 @@
     "description": "Buy Klow wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
-    "name": "Ara 290 10mg",
+    "name": "ARA-290",
     "slug": "ara-290-10mg",
     "category": "metabolic-research",
     "specs": [
       "10mg×10"
     ],
     "cas": "N/A",
-    "description": "Buy Ara 290 10mg wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
+    "description": "Buy ARA-290 wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
     "name": "ARA-290 Spray",
@@ -1468,14 +1469,14 @@
     "description": "Pre-dissolved HCG spray for luteinizing hormone receptor signaling research. ≥99.0% purity verified. Laboratory use only."
   },
   {
-    "name": "Mt 2 Melanotan Ii",
+    "name": "Melanotan II",
     "slug": "mt-2-melanotan-ii",
     "category": "metabolic-research",
     "specs": [
       "10mg×10"
     ],
     "cas": "N/A",
-    "description": "Buy Mt 2 Melanotan Ii wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
+    "description": "Buy Melanotan II wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
     "name": "Vip Vasoactive Intestinal Peptide",
@@ -1578,14 +1579,14 @@
     "description": "Buy Hcg 10000 IU wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
-    "name": "Tesamorelin Ipamorelin Research Peptide",
+    "name": "Tesamorelin + Ipamorelin",
     "slug": "tesamorelin-ipamorelin-research-peptide",
     "category": "metabolic-research",
     "specs": [
       "15mg×10"
     ],
     "cas": "N/A",
-    "description": "Buy Tesamorelin Ipamorelin Research Peptide wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
+    "description": "Buy Tesamorelin + Ipamorelin wholesale. High-quality research compound. Independently tested for >99% purity. Laboratory use only."
   },
   {
     "name": "Tesamorelin + Ipamorelin Spray",
@@ -1596,5 +1597,36 @@
     ],
     "cas": "N/A",
     "description": "Pre-dissolved Tesamorelin and Ipamorelin blend spray pairing GHRH and ghrelin receptor pathways. ≥99.0% HPLC verified. Laboratory use only."
+  },
+  {
+    "name": "Pinealon",
+    "slug": "pinealon",
+    "category": "cognitive-function",
+    "specs": [
+      "10mg×10"
+    ],
+    "cas": "N/A",
+    "description": "Research-grade Pinealon supplied for controlled scientific and analytical applications only."
+  },
+  {
+    "name": "Melanotan 1",
+    "slug": "melanotan-1",
+    "category": "metabolic-research",
+    "specs": [
+      "10mg×10"
+    ],
+    "cas": "75921-69-6",
+    "description": "Research-grade Melanotan 1 supplied for controlled scientific and analytical applications only."
+  },
+  {
+    "name": "Oxytocin",
+    "slug": "oxytocin",
+    "category": "cognitive-function",
+    "specs": [
+      "5mg×10",
+      "10mg×10"
+    ],
+    "cas": "50-56-6",
+    "description": "Research-grade Oxytocin supplied for controlled scientific and analytical applications only."
   }
 ]

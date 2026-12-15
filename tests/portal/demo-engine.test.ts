@@ -19,7 +19,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe('demo seed', () => {
   const { state } = memory();
   it('is the full public catalog with a price and a floor on every variant, and valid UUIDs everywhere', () => {
-    expect(state.products).toHaveLength(153); expect(state.variants).toHaveLength(221);
+    expect(state.products).toHaveLength(156); expect(state.variants).toHaveLength(226);
     expect(state.variants.every((v) => (v.baseCents ?? 0) > 0 && (v.floorCents ?? 0) > (v.baseCents ?? 0))).toBe(true);
     const uuid = z.string().uuid();
     const ids = [...state.products, ...state.variants, ...state.orgs, ...state.users, ...state.rules, ...state.orders].map((x) => x.id);
@@ -41,7 +41,7 @@ describe('demo seed', () => {
 describe('workflow 1: customer browses at the organization price, carts and orders', () => {
   it('the catalog price is the shared pricing model applied to the organization rules (the browser never supplies a price)', () => {
     const { state, store } = memory(); const alex = as(store, 'alex@northwind.demo');
-    const items = data(alex.catalogList(NW)).items; expect(items.length).toBe(153);
+    const items = data(alex.catalogList(NW)).items; expect(items.length).toBe(156);
     const item = items[0]!; const v = item.variants[0]!; const sv = state.variants.find((x) => x.id === v.variant_id)!;
     const rules: MarkupRule[] = [{ kind: 'organization', productId: null, type: 'percent', valueE4: 250000, isActive: true }, { kind: 'representative', productId: null, type: 'percent', valueE4: 50000, isActive: true }];
     const expected = composePrice({ baseCents: sv.baseCents, floorCents: sv.floorCents, org: { type: 'percent', valueE4: 250000 }, rep: { type: 'percent', valueE4: 50000 } })!.unit;

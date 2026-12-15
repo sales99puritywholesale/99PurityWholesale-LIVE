@@ -6,7 +6,7 @@ import { DemoCommerce } from './engine';
 import type { DemoMember, DemoOrg, DemoProduct, DemoRule, DemoState, DemoStore, DemoUser, DemoVariant } from './types';
 
 /**
- * Seed for the demo database: the public catalog (153 products, 221 variants) with deterministic wholesale prices, three organizations with different markup models,
+ * Seed for the demo database: the public catalog (156 products, 226 variants) with deterministic wholesale prices, three organizations with different markup models,
  * customers, one administrator and a few orders in different states. Deterministic: the same code always produces the same ids and prices. NOT real data; no real customer exists here.
  */
 export const DEMO_STATE_VERSION = 1;
