@@ -9,6 +9,7 @@ import { AddButton } from './shop-grid';
 import { CARD } from './kit';
 import { Vial } from './vial';
 import { useCartAction, type CartAction } from './use-cart-action';
+import { packLabel, sizeChip } from '@/lib/portal/pack-label';
 
 const BADGES = [['HPLC Purity Verified', CircleCheck], ['LC-MS Mass Checked', BarChart3], ['Nitrogen Purged Stability', ShieldCheck]] as const;
 
@@ -44,7 +45,7 @@ export function ProductView({ product: p, organizationId, images, cart, action, 
         )}
       </div>
       <div className="min-w-0 lg:pt-1">
-        {v && <span className="inline-block rounded-lg bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">{p.name} {v.spec}</span>}
+        {v && <span className="inline-block rounded-lg bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">{p.name} {sizeChip(v.spec)}</span>}
         <h1 className="mt-3 break-words font-portal-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{p.name}</h1>
         <p className="mt-1 break-words text-sm text-slate-500">{[v?.sku, p.cas ? `CAS ${p.cas}` : null].filter(Boolean).join(' · ')}</p>
         {p.description && <p className="mt-4 text-sm leading-relaxed text-slate-600">{p.description}</p>}
@@ -53,11 +54,12 @@ export function ProductView({ product: p, organizationId, images, cart, action, 
           {p.variants.map((x) => (
             <button key={x.variant_id} type="button" aria-pressed={x.variant_id === v?.variant_id} onClick={() => { setChosen(x.variant_id); setQty(null); }}
               className={cn('min-w-28 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all', x.variant_id === v?.variant_id ? 'border-cyan-500 bg-cyan-50 text-cyan-800 ring-1 ring-cyan-500' : 'border-slate-200 bg-white text-slate-600 hover:border-cyan-300')}>
-              {x.spec}{x.unit_cents === null ? ' · Price on request' : ''}
+              {sizeChip(x.spec)}{x.unit_cents === null ? ' · Price on request' : ''}
             </button>
           ))}
         </div>
         <p className="mt-5 font-portal-heading text-3xl font-extrabold text-slate-900">{!v || v.unit_cents === null ? 'Price on request' : formatUsd(v.unit_cents)}</p>
+        <p className="mt-1 text-sm font-semibold text-slate-500">{v && v.unit_cents !== null ? packLabel(v.spec) : ''}</p>
         {sellable ? (
           <form action={submit} className="mt-3 flex flex-wrap items-center gap-3">
             <input type="hidden" name="organizationId" value={organizationId} />

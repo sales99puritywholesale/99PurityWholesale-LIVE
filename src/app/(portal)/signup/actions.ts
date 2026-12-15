@@ -27,11 +27,11 @@ export async function signUpAction(formData: FormData): Promise<void> {
   if (String(formData.get('company_site') ?? '').trim() !== '') redirect(`${PORTAL_LOGIN}?notice=check_email`);
 
   const parsed = signupSchema.safeParse({
-    fullName: formData.get('fullName'), email: formData.get('email'), password: formData.get('password'), confirm: formData.get('confirm'),
+    fullName: formData.get('fullName'), phone: String(formData.get('phone') ?? ''), email: formData.get('email'), password: formData.get('password'), confirm: formData.get('confirm'),
   });
   if (!parsed.success) {
     const paths = parsed.error.issues.map((i) => i.path[0]);
-    back(paths.includes('confirm') ? 'password_mismatch' : paths.includes('password') ? 'password_weak' : 'invalid_input');
+    back(paths.includes('confirm') ? 'password_mismatch' : paths.includes('password') ? 'password_weak' : paths.includes('phone') ? 'phone_invalid' : 'invalid_input');
   }
 
   const origin = siteOrigin();
@@ -39,7 +39,7 @@ export async function signUpAction(formData: FormData): Promise<void> {
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.fullName }, ...(origin ? { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(PORTAL_HOME)}` } : {}) },
+    options: { data: { full_name: parsed.data.fullName, phone: parsed.data.phone }, ...(origin ? { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(PORTAL_HOME)}` } : {}) },
   });
   if (error) {
     if (error.status === 429) back('rate_limited');

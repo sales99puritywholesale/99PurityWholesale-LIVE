@@ -54,8 +54,9 @@ export const portalCopy = {
   signup: {
     title: 'Create your account',
     eyebrow: 'Wholesale portal',
-    description: 'Create a login so you can apply for a wholesale account. We will email you a link to confirm your address.',
+    description: 'Create a login to order wholesale. We will email you a link to confirm your address.',
     fullName: 'Full name',
+    phone: 'Mobile number',
     email: 'Email address',
     password: 'Password',
     passwordHint: 'At least 10 characters.',
@@ -64,6 +65,7 @@ export const portalCopy = {
     haveAccount: 'Already have an account? Sign in',
     errors: {
       invalid_input: 'Check your details: enter your name and a valid email address.',
+      phone_invalid: 'Enter a complete mobile number.',
       password_weak: 'The password must be at least 10 characters.',
       password_mismatch: 'The two passwords do not match.',
       rate_limited: 'Too many attempts. Please wait a few minutes and try again.',

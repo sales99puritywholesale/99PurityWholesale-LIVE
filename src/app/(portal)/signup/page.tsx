@@ -8,6 +8,7 @@ import { PASSWORD_MIN } from '@/lib/portal/applications/schemas';
 import { PORTAL_HOME, PORTAL_LOGIN } from '@/lib/portal/paths';
 import { AUTH_FIELD, AUTH_LABEL, AuthShell } from '@/components/portal/auth/auth-shell';
 import { PasswordInput, SubmitButton } from '@/components/portal/auth/auth-controls';
+import { PhoneField } from '@/components/portal/phone-field';
 import { GoogleButton } from '@/components/portal/auth/google-button';
 import { googleSignInAction } from '../login/actions';
 import { signUpAction } from './actions';
@@ -38,6 +39,10 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
         <div>
           <label htmlFor="fullName" className={AUTH_LABEL}>{t.fullName}</label>
           <input id="fullName" name="fullName" type="text" autoComplete="name" required maxLength={120} className={AUTH_FIELD} />
+        </div>
+        <div>
+          <label htmlFor="phone" className={AUTH_LABEL}>{t.phone}</label>
+          <PhoneField id="phone" className="h-[52px]" />
         </div>
         <div>
           <label htmlFor="email" className={AUTH_LABEL}>{t.email}</label>

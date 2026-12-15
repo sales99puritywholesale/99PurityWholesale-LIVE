@@ -17,6 +17,9 @@ import { GrowBar } from '@/components/portal/admin/grow-bar';
 import { PrintButton } from '@/components/portal/print-button';
 import { ProductThumb } from '@/components/portal/client/product-thumb';
 import { reorderAction } from '../../dashboard-actions';
+import { ZelleBox } from '@/components/portal/client/zelle-box';
+import { shipEntries } from '@/lib/portal/ship-to';
+import { packLabel } from '@/lib/portal/pack-label';
 
 export const metadata: Metadata = { title: 'Order' };
 
@@ -43,7 +46,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
   const cancelled = order.status === 'cancelled';
   const reached = STEPS.reduce((n, [, statuses], i) => ((statuses as readonly string[]).includes(order.status) ? i : n), 0);
   const at = (statuses: readonly string[]) => events.find((e) => statuses.includes(e.to_status))?.at;
-  const ship = ['name', 'line1', 'line2', 'city', 'region', 'postal', 'country'].flatMap((k) => (order.ship_to[k] ? [[k, order.ship_to[k]!] as const] : []));
+  const ship = shipEntries(order.ship_to);
   return (
     <div className="space-y-5">
       <Flash sp={searchParams} />
@@ -65,6 +68,12 @@ export default async function Page({ params, searchParams }: { params: { id: str
           </form>
         </div>
       </Reveal>
+
+      {!cancelled && (invoice ? invoice.status === 'open' || invoice.status === 'partially_paid' : order.status === 'placed') && (
+        <Reveal delay={0.04} className="print:hidden">
+          <ZelleBox amount={formatCents(invoice ? invoice.total_cents - invoice.paid_cents : order.total_cents)} reference={order.order_number} />
+        </Reveal>
+      )}
 
       <Reveal delay={0.05} className={CARD}>
         {cancelled ? <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">This order was cancelled.</p> : (
@@ -94,7 +103,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
                   <ProductThumb name={i.product_name} image={slug ? productImage(slug) : undefined} />
                   <div className="min-w-[10rem] flex-1">
                     <p className="font-semibold text-slate-900">{i.product_name}</p>
-                    <p className="text-xs text-slate-500">{i.spec} · {i.sku}</p>
+                    <p className="text-xs text-slate-500">{packLabel(i.spec)} · {i.sku}</p>
                   </div>
                   <p className="text-sm text-slate-600">{`${i.quantity} x ${formatUsd(i.unit_price_cents)}`}</p>
                   <p className="w-28 text-right font-semibold text-slate-900">{formatUsd(i.line_total_cents)}</p>

@@ -11,6 +11,7 @@ import { CountUp, Reveal } from '@/components/portal/admin/motion';
 import { CartQuantity } from '@/components/portal/client/cart-quantity';
 import { ProductThumb } from '@/components/portal/client/product-thumb';
 import { emptyCartAction, putCartItemAction } from '../shop/actions';
+import { packLabel } from '@/lib/portal/pack-label';
 
 export const metadata: Metadata = { title: 'Cart' };
 
@@ -62,7 +63,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
                     <ProductThumb name={l.product_name} image={slug ? productImage(slug) : undefined} className="h-20 w-20" />
                     <div className="min-w-[10rem] flex-1">
                       <p className="font-semibold text-slate-900">{l.product_name}</p>
-                      <p className="text-xs text-slate-500">{l.spec} · {l.sku}</p>
+                      <p className="text-xs text-slate-500">{packLabel(l.spec)} · {l.sku}</p>
                       <p className="mt-1 text-sm text-slate-600">{l.unit_cents === null ? '—' : `${formatUsd(l.unit_cents)} each`}</p>
                       {!l.purchasable && <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-rose-600"><AlertTriangle aria-hidden="true" className="h-3.5 w-3.5" />No longer available or no price set: remove it to continue.</p>}
                     </div>

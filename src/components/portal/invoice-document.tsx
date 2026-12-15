@@ -1,4 +1,5 @@
 import { formatCents } from '@/lib/portal/billing/invoices';
+import { packLabel } from '@/lib/portal/pack-label';
 
 type Props = {
   invoice: { invoice_number: string; issued_at: string; due_at: string; order_number: string | null; currency: string; total_cents: number; paid_cents: number; status: string };
@@ -31,7 +32,7 @@ export function InvoiceDocument({ invoice, company, lines, howToPay, footer }: P
         <thead><tr className="border-b border-slate-400"><th className="py-2">Item</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Unit price</th><th className="py-2 text-right">Amount</th></tr></thead>
         <tbody>
           {lines.map((l, i) => (
-            <tr key={i} className="border-b border-slate-200"><td className="py-2 pr-3">{l.description}</td><td className="py-2 text-right">{l.quantity}</td><td className="py-2 text-right">{formatCents(l.unit_price_cents)}</td><td className="py-2 text-right">{formatCents(l.line_total_cents)}</td></tr>
+            <tr key={i} className="border-b border-slate-200"><td className="py-2 pr-3">{packLabel(l.description)}</td><td className="py-2 text-right">{l.quantity}</td><td className="py-2 text-right">{formatCents(l.unit_price_cents)}</td><td className="py-2 text-right">{formatCents(l.line_total_cents)}</td></tr>
           ))}
         </tbody>
       </table>

@@ -15,6 +15,8 @@ import { DateRangeControls } from '../admin/date-range';
 import { CountUp, Reveal } from '../admin/motion';
 import { downloadCsv, useListNav } from './use-list-nav';
 import { Vial } from './vial';
+import { shipEntries } from '@/lib/portal/ship-to';
+import { packLabel } from '@/lib/portal/pack-label';
 
 const PER = 10;
 const CARD = 'rounded-2xl border border-white/70 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.05)]';
@@ -89,7 +91,7 @@ function Detail({ order, detailed, organizationId, images }: { order: CustomerOr
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {images[i.slug] ? <img src={`/product-images/${encodeURI(images[i.slug]!)}`} alt="" loading="lazy" className="h-full w-full object-contain" /> : <Vial name={i.name} className="h-full w-auto" />}
               </span>
-              <span className="min-w-0 flex-1"><span className="block truncate font-medium text-slate-900">{i.name}</span><span className="text-xs text-slate-500">{i.spec} · {i.quantity} x {formatUsd(i.unit_cents)}</span></span>
+              <span className="min-w-0 flex-1"><span className="block truncate font-medium text-slate-900">{i.name}</span><span className="text-xs text-slate-500">{packLabel(i.spec)} · {i.quantity} x {formatUsd(i.unit_cents)}</span></span>
               <span className="font-semibold text-slate-900">{formatUsd(i.line_cents)}</span>
             </li>
           ))}
@@ -98,7 +100,7 @@ function Detail({ order, detailed, organizationId, images }: { order: CustomerOr
       <div className="mt-3 grid gap-4 border-t border-slate-100 pt-4 text-sm sm:grid-cols-2">
         <div>
           <p className="text-xs text-slate-500">Ship to</p>
-          <address className="not-italic text-slate-800">{Object.keys(order.ship_to).length ? ['name', 'line1', 'line2', 'city', 'region', 'postal', 'country'].flatMap((k) => (order.ship_to[k] ? [<span key={k} className="block">{order.ship_to[k]}</span>] : [])) : '—'}</address>
+          <address className="not-italic text-slate-800">{Object.keys(order.ship_to).length ? shipEntries(order.ship_to).flatMap(([k]) => (order.ship_to[k] ? [<span key={k} className="block">{order.ship_to[k]}</span>] : [])) : '—'}</address>
         </div>
         <div className="self-start rounded-xl bg-cyan-50 px-4 py-3">
           <p className="flex justify-between font-semibold text-slate-900"><span>Order total</span><span>{formatUsd(order.total_cents)}</span></p>

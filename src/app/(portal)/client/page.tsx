@@ -18,6 +18,7 @@ import { CountUp, Reveal } from '@/components/portal/admin/motion';
 import { SpendChart } from '@/components/portal/client/spend-chart';
 import { QuickOrder } from '@/components/portal/client/quick-order';
 import { reorderAction } from './dashboard-actions';
+import { packLabel } from '@/lib/portal/pack-label';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
@@ -154,7 +155,7 @@ export default async function Page({ searchParams }: { searchParams: { days?: st
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {image(p.slug) ? <img src={`/product-images/${encodeURI(image(p.slug)!)}`} alt="" loading="lazy" className="h-full w-full object-contain" /> : <FlaskConical aria-hidden="true" className="h-5 w-5 text-slate-300" />}
                   </span>
-                  <span className="min-w-0 flex-1 truncate font-medium text-slate-900">{p.name} {p.spec}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium text-slate-900">{p.name} {packLabel(p.spec)}</span>
                   <span className="text-slate-500">{p.units} units</span>
                   <span className="w-24 text-right font-semibold text-slate-900">{formatCents(p.cents)}</span>
                 </li>
@@ -188,7 +189,7 @@ export default async function Page({ searchParams }: { searchParams: { days?: st
                 <ul className="min-w-0 flex-1 divide-y divide-slate-100 text-sm">
                   {[...items].sort((a, b) => b.available - a.available).slice(0, 4).map((i) => (
                     <li key={i.sku_mapping_id} className="flex items-center justify-between gap-3 py-2.5">
-                      <span className="truncate text-slate-700">{i.product_name} {i.spec}</span>
+                      <span className="truncate text-slate-700">{i.product_name} {packLabel(i.spec ?? '')}</span>
                       <span className={`shrink-0 rounded-lg px-2.5 py-0.5 text-sm font-bold ${i.available > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{i.available}</span>
                     </li>
                   ))}

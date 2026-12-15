@@ -11,6 +11,7 @@ import { cn } from '@/lib/portal/utils';
 import { Select } from '../ui/select';
 import { Vial } from './vial';
 import { useCartAction, type CartAction } from './use-cart-action';
+import { packLabel, sizeChip } from '@/lib/portal/pack-label';
 
 const PAGE = 24;
 type Sort = 'name' | 'low' | 'high';
@@ -63,13 +64,14 @@ function Card({ product: p, organizationId, image, cart, action, index, list }: 
           {p.variants.map((x) => (
             <button key={x.variant_id} type="button" aria-pressed={x.variant_id === v?.variant_id} onClick={() => { setChosen(x.variant_id); setQty(null); }}
               className={cn('rounded-full border px-2 py-1 text-[11px] font-semibold transition-all sm:px-3 sm:text-xs', x.variant_id === v?.variant_id ? 'border-cyan-500 bg-cyan-50 text-cyan-800' : 'border-slate-200 text-slate-600 hover:border-cyan-300')}>
-              {x.spec}{x.unit_cents === null ? ' · Price on request' : ''}
+              {sizeChip(x.spec)}{x.unit_cents === null ? ' · Price on request' : ''}
             </button>
           ))}
         </div>
         </div>
         <div className={cn('mt-auto pt-4', list && 'lg:mt-0 lg:w-72 lg:shrink-0 lg:pt-0')}>
           <p className={cn('font-portal-heading font-extrabold text-slate-900 sm:text-2xl', list ? 'text-2xl' : 'text-xl')}>{!v || v.unit_cents === null ? 'Price on request' : formatUsd(v.unit_cents)}</p>
+          <p className="text-xs font-semibold text-slate-500">{v && v.unit_cents !== null ? packLabel(v.spec) : ''}</p>
           {sellable ? (
             <form action={submit} className="mt-3 flex items-center gap-1.5 sm:gap-2">
               <input type="hidden" name="organizationId" value={organizationId} />

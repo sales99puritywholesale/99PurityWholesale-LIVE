@@ -1,3 +1,4 @@
+import { parsePhone } from '../phone';
 import { z } from 'zod';
 
 /** Pure module (no server imports): input rules for sign-up and for the self-service wholesale application. The database enforces the same limits again. */
@@ -20,6 +21,7 @@ export const PASSWORD_MAX = 128;
 export const signupSchema = z
   .object({
     fullName: z.string().trim().min(1).max(120),
+    phone: z.string().refine((v) => parsePhone(v) !== null).transform((v) => parsePhone(v)!),
     email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
     password: z.string().min(PASSWORD_MIN).max(PASSWORD_MAX),
     confirm: z.string().max(PASSWORD_MAX),

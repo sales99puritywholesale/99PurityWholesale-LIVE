@@ -7,6 +7,7 @@ import { adminCustomersList } from '@/lib/portal/admin-ops/server';
 import { adminCommissionOverview } from '@/lib/portal/aftersales/server';
 import { formatRate } from '@/lib/portal/aftersales/model';
 import { adminOrgsList } from '@/lib/portal/commerce/server';
+import { orderMail } from '@/lib/portal/billing/order-mail';
 import { adminCertificatesList } from '@/lib/portal/aftersales/server';
 import { adminReceiptGet, adminStockList } from '@/lib/portal/inventory/server';
 import { stepDef } from '@/lib/portal/onboarding/steps';
@@ -59,14 +60,16 @@ const money = (n: number | null) => (n === null ? '' : formatCents(n));
 const stepTitle = (no: number) => stepDef(no)?.title ?? `Step ${no}`;
 const client = (c: Context, path: string) => `${path}?org=${c.organization_id}`;
 
-export const notifyOrderPlaced = (orderId: string) => run('orders', { orderId }, async (c, send) => {
+/** `customer: false` when the buyer already got the payment e-mail, so only the team hears about the order. */
+export const notifyOrderPlaced = (orderId: string, { customer = true }: { customer?: boolean } = {}) => run('orders', { orderId }, async (c, send) => {
   const d = { company: c.organization_name, number: c.order_number ?? '', total: money(c.order_total_cents) };
-  await Promise.all([send.customer(t.orderPlacedCustomer(d, send.url(client(c, `/client/orders/${orderId}`)))), send.team(t.orderPlacedTeam(d, send.url(`/hq-x7k4/orders/${orderId}`)))]);
+  const order = customer ? await orderMail(c.organization_id, orderId) : undefined;
+  await Promise.all([customer ? send.customer(t.orderPlacedCustomer(d, send.url(client(c, `/client/orders/${orderId}`)), order)) : null, send.team(t.orderPlacedTeam(d, send.url(`/hq-x7k4/orders/${orderId}`)))]);
 });
 
 export const notifyOrderStatus = (orderId: string, status: string) => run('orders', { orderId }, async (c, send) => {
   if (status === 'placed') return;
-  await send.customer(t.orderStatusCustomer({ number: c.order_number ?? '', status: status as t.OrderMailStatus }, send.url(client(c, `/client/orders/${orderId}`))));
+  await send.customer(t.orderStatusCustomer({ number: c.order_number ?? '', status: status as t.OrderMailStatus }, send.url(client(c, `/client/orders/${orderId}`)), await orderMail(c.organization_id, orderId)));
 });
 
 const invoiceUrl = (c: Context, send: Send) => send.url(client(c, `/client/purchases/${c.invoice_id}`));
@@ -81,8 +84,9 @@ async function paymentReceived(c: Context, send: Send, amount: string): Promise<
   const number = c.invoice_number ?? '';
   const balance = money(c.balance_cents);
   const url = invoiceUrl(c, send);
+  const order = await orderMail(c.organization_id, c.order_id);
   return send.customer(await withTemplate('payment_confirmed', { invoice_number: number, amount }, { label: 'View invoice', url },
-    t.paymentReceivedCustomer({ number, amount, balance }, url), [['Balance remaining', balance]]));
+    t.paymentReceivedCustomer({ number, amount, balance }, url, order), [['Invoice', number], ['Amount received', amount], ['Balance remaining', balance]], order));
 }
 
 export const notifyPaymentConfirmed = (paymentId: string) => run('billing', { paymentId }, (c, send) => paymentReceived(c, send, money(c.payment_cents)));

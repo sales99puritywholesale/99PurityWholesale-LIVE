@@ -90,7 +90,7 @@ export default function SpecSelector({
           </div>
           <div>
             <p className="font-dm-sans text-[14px] font-medium text-[#0B0F14] mb-0.5">
-              Commercial Order
+              {t('perKit', { spec: selectedSpec ?? '', count: selectedKitSize ?? 10 })}
             </p>
             <p className="font-dm-mono text-[10px] text-[#0B0F14]/50 uppercase tracking-[0.16em]">
               {t('moqLabel', { count: 10 })}

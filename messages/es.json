@@ -2066,6 +2066,7 @@
   },
   "Components": {
     "SpecSelector": {
+      "perKit": "{spec} × {count} viales por kit",
       "selectSpec": "Seleccionar Especificación:",
       "kitSize": "Tamaño del Kit:",
       "vials": "viales",

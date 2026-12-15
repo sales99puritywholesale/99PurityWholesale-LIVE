@@ -17,6 +17,7 @@ export const shipToSchema = z
     region: text(80),
     postal: text(20),
     country: z.string().trim().regex(/^[A-Z]{2}$/),
+    phone: z.string().trim().min(1).max(40).optional(),
   })
   .strict();
 

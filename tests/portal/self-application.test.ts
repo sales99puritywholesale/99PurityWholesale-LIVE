@@ -10,7 +10,7 @@ const goodApp = {
 };
 
 describe('self-service sign-up input', () => {
-  const ok = { fullName: ' Dr A ', email: ' A@Example.com ', password: 'correct-horse-9', confirm: 'correct-horse-9' };
+  const ok = { phone: '(727) 251-3874', fullName: ' Dr A ', email: ' A@Example.com ', password: 'correct-horse-9', confirm: 'correct-horse-9' };
   it('normalises name and e-mail', () => {
     const r = signupSchema.safeParse(ok);
     expect(r.success && r.data.email).toBe('a@example.com');

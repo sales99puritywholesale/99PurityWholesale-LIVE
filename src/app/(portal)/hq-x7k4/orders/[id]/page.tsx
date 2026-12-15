@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Boxes, Calendar, ChevronLeft, ChevronRight, ClipboardList, CreditCard, FileText, Flag, History, MapPin, Package, ShoppingCart, Truck, Wallet } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, ClipboardList, CreditCard, FileText, Flag, History, MapPin, Package, ShoppingCart, Truck, Wallet } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { adminInvoicesList } from '@/lib/portal/billing/server';
@@ -11,7 +11,7 @@ import { evaluateCapability } from '@/lib/portal/permissions/evaluate';
 import { adminOrderGet, adminOrdersList } from '@/lib/portal/commerce/server';
 import { adminOrgsOverview } from '@/lib/portal/admin-ops/server';
 import { formatE4, formatUsd } from '@/lib/portal/commerce/pricing';
-import { ORDER_TRANSITIONS, STATUS_LABELS, isOrderStatus } from '@/lib/portal/commerce/orders';
+import { ORDER_STATUSES, ORDER_TRANSITIONS, STATUS_LABELS, isOrderStatus } from '@/lib/portal/commerce/orders';
 import { uuid } from '@/lib/portal/commerce/schemas';
 import { Flash, type Sp } from '@/components/portal/commerce-ui';
 import { initials, tone } from '@/components/portal/admin/avatar';
@@ -21,6 +21,10 @@ import { OrderMoreActions } from '@/components/portal/admin/order-more-actions';
 import { OrgDetailTabs, type OrgTab } from '@/components/portal/admin/org-detail-tabs';
 import { setOrderStatusAction } from '../../commerce-actions';
 import { Select } from '@/components/portal/ui/select';
+import { ProductThumb } from '@/components/portal/client/product-thumb';
+import { skuImage } from '@/lib/portal/billing/email-image';
+import { shipEntries } from '@/lib/portal/ship-to';
+import { packLabel } from '@/lib/portal/pack-label';
 
 export const metadata: Metadata = { title: 'Order' };
 
@@ -73,7 +77,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
     : invoice.status === 'void' ? { label: 'Void', cls: 'bg-slate-100 text-slate-600' } : { label: 'Waiting for Payment', cls: 'bg-amber-100 text-amber-700' };
   const ful = onboarding === undefined ? null : onboarding === 'live' ? { label: 'Live', cls: 'text-emerald-600' } : onboarding ? { label: 'In Setup', cls: 'text-sky-600' } : { label: 'Not Started', cls: 'text-slate-600' };
   const paidPct = invoice && invoice.total_cents > 0 ? Math.min(100, Math.round((invoice.paid_cents / invoice.total_cents) * 100)) : 0;
-  const shipTo = Object.entries(order.ship_to);
+  const shipTo = shipEntries(order.ship_to);
 
   const itemsCard = (
     <section className={card}>
@@ -81,10 +85,10 @@ export default async function Page({ params, searchParams }: { params: { id: str
       <ul className="mt-3 divide-y divide-slate-100">
         {items.map((i) => (
           <li key={i.sku} className="flex gap-4 py-4">
-            <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><Boxes className="h-5 w-5" /></span>
+            <ProductThumb name={i.product_name} image={skuImage(i.sku, i.spec)} />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <p className="font-semibold text-slate-900">{i.product_name} {i.spec}</p>
+                <p className="font-semibold text-slate-900">{i.product_name} {packLabel(i.spec)}</p>
                 <p className="text-sm tabular-nums text-slate-600">{i.quantity.toLocaleString('en-US')} × {formatUsd(i.unit_price_cents)}</p>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -130,7 +134,8 @@ export default async function Page({ params, searchParams }: { params: { id: str
         <form action={setOrderStatusAction} className="mt-4 space-y-3">
           <input type="hidden" name="orderId" value={order.order_id} />
           <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Change Status To</span>
-            <Select name="to" className={input} defaultValue={next[0]}>{next.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}</Select>
+            <Select name="to" className={input} defaultValue={next[0]}>{ORDER_STATUSES.map((s) => <option key={s} value={s} disabled={!next.includes(s)}>{STATUS_LABELS[s]}{s === order.status ? ' (current)' : ''}</option>)}</Select>
+            <span className="mt-1.5 block text-xs text-slate-500">Orders move one step at a time, so greyed-out statuses cannot be picked from {stLabel}.</span>
           </label>
           <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Note (optional, visible to staff)</span>
             <textarea name="note" maxLength={300} rows={3} placeholder="Add a note about this status change..." className={`${input} resize-y`} />

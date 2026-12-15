@@ -21,6 +21,8 @@ import { Select } from '@/components/portal/ui/select';
 import { lineProduct, productImage } from '@/lib/portal/product-image';
 import { ProductThumb } from '@/components/portal/client/product-thumb';
 import { reportPaymentAction } from '../actions';
+import { ZelleBox } from '@/components/portal/client/zelle-box';
+import { packLabel } from '@/lib/portal/pack-label';
 
 export const metadata: Metadata = { title: 'Invoice' };
 
@@ -101,7 +103,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
                     const product = lineProduct(l.description, products);
                     return (
                     <tr key={idx} className="border-b border-slate-100 last:border-0">
-                      <td className="px-3 py-3"><span className="flex items-center gap-3">{product ? <ProductThumb name={product.name} image={productImage(product.slug)} className="h-14 w-14" /> : <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><Boxes className="h-4 w-4" /></span>}<span className="font-semibold text-slate-900">{l.description}</span></span></td>
+                      <td className="px-3 py-3"><span className="flex items-center gap-3">{product ? <ProductThumb name={product.name} image={productImage(product.slug)} className="h-14 w-14" /> : <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><Boxes className="h-4 w-4" /></span>}<span className="font-semibold text-slate-900">{packLabel(l.description)}</span></span></td>
                       <td className="px-3 py-3 text-right tabular-nums text-slate-900">{l.quantity.toLocaleString('en-US')}</td>
                       <td className="px-3 py-3 text-right tabular-nums text-slate-900">{formatCents(l.unit_price_cents)}</td>
                       <td className="px-3 py-3 text-right font-semibold tabular-nums text-slate-900">{formatCents(l.line_total_cents)}</td>
@@ -177,11 +179,9 @@ export default async function Page({ params, searchParams }: { params: { id: str
 
           <section className={card}>
             <h2 className={h2}>How to pay</h2>
-            <div className="mt-3 flex flex-wrap gap-2">{['wire', 'zelle', 'ach'].map((m) => <MethodPill key={m} method={m} />)}</div>
+            {payable && <div className="mt-3"><ZelleBox amount={formatCents(balance)} reference={invoice.order_number ?? invoice.invoice_number} /></div>}
             {howToPay && <p className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-sm text-slate-800">{howToPay}</p>}
-            <p className="mt-3 text-sm text-slate-500">
-              Send the amount due and quote <span className="portal-id">{invoice.invoice_number}</span> as the reference. {howToPay ? '' : 'Your account manager provides the payment details. '}Then report it here.
-            </p>
+            <p className="mt-3 text-sm text-slate-500">After sending it, report the payment here so we can confirm it.</p>
           </section>
         </div>
       </Reveal>

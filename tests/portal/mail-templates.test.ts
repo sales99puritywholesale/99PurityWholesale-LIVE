@@ -38,3 +38,21 @@ describe('staff-edited wording', () => {
     expect(m.text).toContain('File: <b>x</b>');
   });
 });
+
+describe('order e-mails', () => {
+  it('show the items, payment details and both addresses, escaped, in light and dark', async () => {
+    const { zellePaymentCustomer } = await import('@/lib/mail/templates');
+    const m = zellePaymentCustomer({
+      order: 'ORD-1', amount: '$150.00', zelle: '+1 (555) 010-0000',
+      details: {
+        number: 'ORD-1', date: 'Dec 15, 2026', invoice: 'INV-1', status: { label: 'Awaiting payment', tone: 'wait' }, method: 'Zelle',
+        lines: [{ name: 'BPC-157', pack: '10mg × 10 vials per kit', quantity: 2, unit: '$75.00', total: '$150.00', image: 'https://example.test/a.jpg' }],
+        subtotal: '$150.00', total: '$150.00', balance: '$150.00', billing: '<b>Lab</b>\n1 Main St', billingNote: 'Same as shipping address', shipping: '<b>Lab</b>\n1 Main St', from: '99 Purity Wholesale\nsales@example.test',
+      },
+    }, 'https://example.test/o');
+    for (const part of ['BPC-157', '10mg × 10 vials per kit', 'Qty 2', 'Awaiting payment', 'Zelle', 'Billing address', 'Shipping address', 'https://example.test/a.jpg', 'prefers-color-scheme:dark']) expect(m.html).toContain(part);
+    expect(m.html).not.toContain('<b>Lab</b>');
+    expect(m.text).toContain('- BPC-157 (10mg × 10 vials per kit): 2 x $75.00 = $150.00');
+    expect(m.text).toContain('Payment status: Awaiting payment');
+  });
+});
