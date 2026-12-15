@@ -6,7 +6,7 @@ import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { markupRuleSchema, orderStatusSchema, orgProductSchema, setVariantPriceSchema, addVariantSchema, bulkPriceSchema, bulkStatusSchema, createProductSchema, uuid } from '@/lib/portal/commerce/schemas';
 import { parseMarkupValue, parseUsdToCents } from '@/lib/portal/commerce/pricing';
 import {
-  adminMarkupRuleSet, adminOrderSetStatus, adminOrgCreate, adminOrgMemberAdd, adminOrgProductSet, adminProductSetStatus, adminVariantSetPrice,
+  adminMarkupRuleSet, adminOrderSetStatus, adminOrgCreate, adminOrgMemberAdd, adminOrgProductSet, adminProductSetStatus, adminShippingSet, adminVariantSetPrice,
 } from '@/lib/portal/commerce/server';
 import { adminProductCreate, adminVariantAdd } from '@/lib/portal/commerce/catalog-admin';
 import { back } from '@/components/portal/commerce-ui';
@@ -102,6 +102,16 @@ export async function setOrgProductAction(f: FormData): Promise<void> {
   if (!parsed.success || !['assign', 'unassign', 'hide'].includes(mode)) redirect(back('/hq-x7k4/pricing', {}, { ok: false, code: 'invalid_response' }));
   const r = await adminOrgProductSet(parsed.data.organizationId, parsed.data.productId, parsed.data.assigned, parsed.data.available);
   redirect(back(`/hq-x7k4/pricing/${parsed.data.organizationId}`, { q }, r.ok ? { ok: true } : r));
+}
+
+export async function setShippingAction(f: FormData): Promise<void> {
+  await requireStaffCapability('/hq-x7k4/products', 'org.manage');
+  const text = str(f, 'shipping').replace(/^\$/, '').trim();
+  // 0 is allowed (free shipping); an empty or unreadable amount is not
+  const cents = text === '' ? undefined : /^0+(\.0{1,2})?$/.test(text) ? 0 : parseUsdToCents(text) ?? undefined;
+  if (cents === undefined) redirect(back('/hq-x7k4/products', {}, { ok: false, code: 'invalid_response' }));
+  const r = await adminShippingSet(cents);
+  redirect(back('/hq-x7k4/products', {}, r.ok ? { ok: true } : r));
 }
 
 export async function setOrderStatusAction(f: FormData): Promise<void> {

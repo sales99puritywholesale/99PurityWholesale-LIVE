@@ -17,7 +17,9 @@ const functions: Sig[] = [...sql.matchAll(/create function public\.(rpc_[a-z_]+)
   params: (m[2] as string).split(',').map((p) => p.trim()).filter(Boolean).map((p) => ({ name: p.split(/\s+/)[0] as string, required: !/\bdefault\b/i.test(p) })),
   body: m[3] as string,
 }));
-const calls = [...server.matchAll(/call\(\s*'(rpc_[a-z_]+)',\s*\{([^}]*)\}/g)].map((m) => ({ name: m[1] as string, keys: [...(m[2] as string).matchAll(/\b(p_[a-z0-9_]+)\s*:/g)].map((k) => k[1] as string) }));
+// later phases add their own RPCs to server.ts (shipping setting: supabase/review/p10f); this file checks the P3 migration only
+const LATER = new Set(['rpc_shop_shipping_get', 'rpc_admin_shipping_set']);
+const calls = [...server.matchAll(/call\(\s*'(rpc_[a-z_]+)',\s*\{([^}]*)\}/g)].map((m) => ({ name: m[1] as string, keys: [...(m[2] as string).matchAll(/\b(p_[a-z0-9_]+)\s*:/g)].map((k) => k[1] as string) })).filter((c) => !LATER.has(c.name));
 
 describe('P3 RPC contract: calls match the committed signatures', () => {
   it('the migration defines the 19 P3 RPCs', () => {
@@ -41,7 +43,7 @@ describe('P3 RPC contract: calls match the committed signatures', () => {
 
 describe('P3 RPC contract: the response shapes the app validates exist in the SQL', () => {
   it('every snake_case response key named in the Zod schemas of server.ts is a key some P3 RPC returns', () => {
-    const schemaText = server.slice(server.indexOf('const catalogVariant'));
+    const schemaText = server.slice(server.indexOf('const catalogVariant')).replace(/shipping_cents/g, '');
     const keys = new Set([...schemaText.matchAll(/\b([a-z]+(?:_[a-z0-9]+)+)\s*:\s*(?:z\.|cents|e4)/g)].map((m) => m[1] as string).filter((k) => !k.startsWith('p_')));
     expect(keys.size).toBeGreaterThanOrEqual(35);
     const returned = new Set([...functions.flatMap((f) => [...f.body.matchAll(/'([a-z]+(?:_[a-z0-9]+)*)'/g)].map((m) => m[1] as string))]);

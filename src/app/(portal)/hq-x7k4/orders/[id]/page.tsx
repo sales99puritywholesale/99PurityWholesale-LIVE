@@ -119,6 +119,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
       <Head icon={<ClipboardList aria-hidden="true" className="h-[18px] w-[18px]" />} title="Order Summary" />
       <dl className="mt-3 text-sm">
         <div className="flex justify-between py-2"><dt className="text-slate-500">Subtotal</dt><dd className="font-medium tabular-nums text-slate-900">{formatUsd(order.subtotal_cents)}</dd></div>
+        <div className="flex justify-between py-2"><dt className="text-slate-500">Shipping</dt><dd className="font-medium tabular-nums text-slate-900">{formatUsd(order.total_cents - order.subtotal_cents)}</dd></div>
         <div className="mt-1 flex justify-between rounded-xl bg-slate-50 px-3 py-2.5"><dt className="font-semibold text-slate-900">Total ({order.currency})</dt><dd className="font-bold tabular-nums text-slate-900">{formatUsd(order.total_cents)}</dd></div>
       </dl>
     </section>

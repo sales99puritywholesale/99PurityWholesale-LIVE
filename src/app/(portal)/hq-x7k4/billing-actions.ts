@@ -1,6 +1,6 @@
 'use server';
 
-import { notifyInvoiceVoided, notifyPaymentConfirmed, notifyPaymentRecorded, notifyPaymentRejected } from '@/lib/portal/notify';
+import { notifyInvoiceVoided, notifyOrderConfirmedByPayment, notifyPaymentConfirmed, notifyPaymentRecorded, notifyPaymentRejected } from '@/lib/portal/notify';
 import { redirect } from 'next/navigation';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
 import { confirmPaymentSchema, parseDollarsToCents, recordPaymentSchema, rejectPaymentSchema, voidInvoiceSchema } from '@/lib/portal/billing/schemas';
@@ -34,7 +34,7 @@ export async function confirmPaymentAction(f: FormData): Promise<void> {
   });
   if (!parsed.success || cents === null) redirect(back(to, {}, { ok: false, code: 'invalid_response' }));
   const r = await adminPaymentConfirm(parsed.data.paymentId, parsed.data.confirmedCents, parsed.data.receivedOn, parsed.data.bankReference, parsed.data.note);
-  if (r.ok) await notifyPaymentConfirmed(parsed.data.paymentId);
+  if (r.ok) { await notifyPaymentConfirmed(parsed.data.paymentId); await notifyOrderConfirmedByPayment({ paymentId: parsed.data.paymentId }); }
   redirect(back(to, {}, r.ok ? { ok: true } : r));
 }
 
@@ -75,7 +75,7 @@ export async function recordPaymentAction(f: FormData): Promise<void> {
   });
   if (!parsed.success || cents === null) redirect(back(to, {}, { ok: false, code: 'invalid_response' }));
   const r = await adminPaymentRecord(parsed.data);
-  if (r.ok && !(r.data as { replay?: boolean }).replay) await notifyPaymentRecorded(parsed.data.invoiceId, parsed.data.amountCents);
+  if (r.ok && !(r.data as { replay?: boolean }).replay) { await notifyPaymentRecorded(parsed.data.invoiceId, parsed.data.amountCents); await notifyOrderConfirmedByPayment({ invoiceId: parsed.data.invoiceId }); }
   redirect(back(to, {}, r.ok ? { ok: true } : r));
 }
 

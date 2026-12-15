@@ -59,9 +59,10 @@ export async function orderMail(organizationId: string, orderId: string | null |
         name: i.product_name, pack: packLabel(i.spec), quantity: i.quantity, unit: formatCents(i.unit_price_cents), total: formatCents(i.line_total_cents), image: emailImage(origin, i.sku, i.spec),
       })),
       subtotal: formatCents(order.subtotal_cents),
+      shippingFee: order.total_cents > order.subtotal_cents ? formatCents(order.total_cents - order.subtotal_cents) : undefined,
       total: formatCents(order.total_cents),
       paid: inv && inv.paid_cents > 0 ? formatCents(inv.paid_cents) : undefined,
-      balance: inv && inv.status !== 'void' ? formatCents(inv.total_cents - inv.paid_cents) : undefined,
+      balance: inv && inv.status !== 'void' && inv.total_cents > inv.paid_cents ? formatCents(inv.total_cents - inv.paid_cents) : undefined,
       // no separate billing address is collected, so the bill goes to the delivery address under the account's name
       billing: company && company !== order.ship_to.name ? `${company}\n${shipping}` : shipping,
       billingNote: 'Same as shipping address',

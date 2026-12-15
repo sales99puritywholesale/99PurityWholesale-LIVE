@@ -17,7 +17,7 @@ export type MailLine = { name: string; pack: string; quantity: number; unit: str
 /** Everything about one order that a buyer's e-mail shows. Every amount and date is already formatted. */
 export type MailOrder = {
   number: string; date: string; invoice?: string | undefined; status?: { label: string; tone: 'wait' | 'ok' | 'off' } | undefined; method: string;
-  lines: readonly MailLine[]; subtotal: string; total: string; paid?: string | undefined; balance?: string | undefined;
+  lines: readonly MailLine[]; subtotal: string; shippingFee?: string | undefined; total: string; paid?: string | undefined; balance?: string | undefined;
   billing: string; billingNote?: string | undefined; shipping: string; from: string;
 };
 type Layout = { preheader: string; title: string; intro: string; order?: MailOrder | undefined; rows?: readonly Row[]; paragraphs?: readonly string[]; button?: { label: string; url: string }; footnote?: string };
@@ -58,7 +58,7 @@ function orderHtml(o: MailOrder): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;"><tr><td class="m-panel" style="background:#F8F9FC;border:1px solid #E6EAF1;border-radius:12px;padding:16px 16px 4px;${FONT}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${pairs}</table></td></tr></table>
 <div class="m-title" style="font-size:15px;font-weight:bold;color:#0B0F14;margin:0 0 4px;">Items ordered</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px;">${lines}</table>
-<table role="presentation" align="right" cellpadding="0" cellspacing="0" style="margin:0 0 18px;">${sum('Subtotal', o.subtotal)}${sum('Order total', o.total, true)}${o.paid ? sum('Paid', o.paid) : ''}${o.balance ? sum('Balance due', o.balance, true) : ''}</table>
+<table role="presentation" align="right" cellpadding="0" cellspacing="0" style="margin:0 0 18px;">${sum('Subtotal', o.subtotal)}${o.shippingFee ? sum('Shipping', o.shippingFee) : ''}${sum('Order total', o.total, true)}${o.paid ? sum('Paid', o.paid) : ''}${o.balance ? sum('Balance due', o.balance, true) : ''}</table>
 <div style="clear:both;font-size:0;line-height:0;">&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;"><tr><td style="padding:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${address('Billing address', o.billing, o.billingNote)}${address('Shipping address', o.shipping)}</tr></table></td></tr></table>
 <p class="m-muted" style="margin:0 0 16px;font-size:12px;line-height:1.6;color:#667085;white-space:pre-line;">Sold by ${esc(o.from.split('\n').join(', '))}</p>`;
@@ -68,7 +68,7 @@ function orderText(o: MailOrder): string[] {
   return [
     `Order number: ${o.number}`, `Order date: ${o.date}`, ...(o.status ? [`Payment status: ${o.status.label}`] : []), `Payment method: ${o.method}`, ...(o.invoice ? [`Invoice: ${o.invoice}`] : []), '',
     'Items ordered:', ...o.lines.map((i) => `- ${i.name} (${i.pack}): ${i.quantity} x ${i.unit} = ${i.total}`), '',
-    `Subtotal: ${o.subtotal}`, `Order total: ${o.total}`, ...(o.paid ? [`Paid: ${o.paid}`] : []), ...(o.balance ? [`Balance due: ${o.balance}`] : []), '',
+    `Subtotal: ${o.subtotal}`, ...(o.shippingFee ? [`Shipping: ${o.shippingFee}`] : []), `Order total: ${o.total}`, ...(o.paid ? [`Paid: ${o.paid}`] : []), ...(o.balance ? [`Balance due: ${o.balance}`] : []), '',
     'Billing address:', o.billing, ...(o.billingNote ? [`(${o.billingNote})`] : []), '', 'Shipping address:', o.shipping, '', `Sold by ${o.from.split('\n').join(', ')}`, '',
   ];
 }
@@ -182,9 +182,9 @@ const view = (label: string, url: string) => ({ button: { label, url } });
 export const orderPlacedCustomer = (d: { company: string; number: string; total: string }, url: string, order?: MailOrder) =>
   notice({ subject: `We received your order ${d.number}`, preheader: `Order ${d.number} received.`, title: 'We received your order', intro: `Thank you. We received an order for ${oneLine(d.company, 100)}.`,
     rows: order ? [] : [['Order', d.number], ['Total', d.total]], order, paragraphs: ['The invoice is sent in a separate email. We will let you know as your order moves forward.'], ...view('View order', url) });
-export const orderPlacedTeam = (d: { company: string; number: string; total: string }, url: string) =>
-  notice({ subject: `New order ${d.number} from ${d.company}`, preheader: 'A new order was placed.', title: 'New order', intro: 'A customer placed an order.',
-    rows: [['Company', d.company], ['Order', d.number], ['Total', d.total]], ...view('Open order', url) });
+export const orderPlacedTeam = (d: { company: string; number: string; total: string; contact?: string }, url: string, order?: MailOrder) =>
+  notice({ subject: `New order ${d.number} from ${d.company}: ${d.total}`, preheader: `${d.company} placed order ${d.number} for ${d.total}.`, title: 'New order', intro: 'A customer placed an order. The details are below.',
+    rows: [['Company', d.company], ['Customer', d.contact ?? ''], ['Order', d.number], ['Total', d.total]], order, ...view('Open order', url) });
 const ORDER_COPY = {
   confirmed: ['Your order is confirmed', 'We confirmed your order.'],
   processing: ['Your order is being prepared', 'We are preparing your order.'],
@@ -197,13 +197,13 @@ export const orderStatusCustomer = (d: { number: string; status: OrderMailStatus
   notice({ subject: `${ORDER_COPY[d.status][0]}: ${d.number}`, preheader: ORDER_COPY[d.status][1], title: ORDER_COPY[d.status][0], intro: ORDER_COPY[d.status][1], rows: order ? [] : [['Order', d.number]], order, ...view('View order', url) });
 
 // ---- billing
-export const paymentReportedTeam = (d: { company: string; number: string; amount: string }, url: string) =>
-  notice({ subject: `Payment to review: ${d.number}`, preheader: `${d.company} reported a payment.`, title: 'A payment needs review', intro: 'A customer says they sent a payment. Check your bank before confirming it.',
-    rows: [['Company', d.company], ['Invoice', d.number], ['Amount reported', d.amount]], ...view('Review payment', url) });
-export const paymentReportedCustomer = (d: { number: string; amount: string }, url: string) =>
+export const paymentReportedTeam = (d: { company: string; number: string; amount: string; contact?: string }, url: string, order?: MailOrder) =>
+  notice({ subject: `Payment to review: ${d.number} from ${d.company}`, preheader: `${d.company} reported a payment of ${d.amount}.`, title: 'A payment needs review', intro: 'A customer says they sent a payment. Check your bank before confirming it.',
+    rows: [['Company', d.company], ['Customer', d.contact ?? ''], ['Invoice', d.number], ['Amount reported', d.amount]], order, ...view('Review payment', url) });
+export const paymentReportedCustomer = (d: { number: string; amount: string }, url: string, order?: MailOrder) =>
   notice({ subject: `We are checking your payment for ${d.number}`, preheader: 'Your payment report was received.', title: 'We received your payment report',
     intro: 'Thank you. We will check that the money has arrived and email you once it is confirmed. The invoice stays open until then.',
-    rows: [['Invoice', d.number], ['Amount reported', d.amount]], ...view('View invoice', url) });
+    rows: [['Invoice', d.number], ['Amount reported', d.amount]], order, ...view('View invoice', url) });
 /** To the buyer right after checkout: what to pay, where to send it, and what was ordered. */
 export const zellePaymentCustomer = (d: { order: string; amount: string; zelle: string; details: MailOrder }, url: string) =>
   notice({ subject: `Order ${d.order} confirmation: complete your Zelle payment`, preheader: `Send ${d.amount} by Zelle to ${d.zelle}.`, title: 'Order received: complete your payment via Zelle',

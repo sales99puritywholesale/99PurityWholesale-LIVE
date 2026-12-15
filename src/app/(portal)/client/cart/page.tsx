@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, ArrowRight, ShoppingCart } from 'lucide-react';
 import { requireUser } from '@/lib/portal/auth';
-import { cartGet, catalogList, getMyOrganizations, messageFor } from '@/lib/portal/commerce/server';
+import { cartGet, catalogList, getMyOrganizations, messageFor, shippingChargeCents } from '@/lib/portal/commerce/server';
 import { formatUsd, priceCart } from '@/lib/portal/commerce/pricing';
 import { productImage } from '@/lib/portal/product-image';
 import { PortalPageHeader } from '@/components/portal/portal-page-header';
@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
       </>
     );
   }
-  const [res, catalog] = await Promise.all([cartGet(org.id), catalogList(org.id)]);
+  const [res, catalog, shipping] = await Promise.all([cartGet(org.id), catalogList(org.id), shippingChargeCents()]);
   const lines = res.ok ? res.data.lines : [];
   const slugs = new Map(catalog.ok ? catalog.data.items.flatMap((p) => p.variants.map((v) => [v.sku, p.slug] as const)) : []);
   const totals = priceCart(lines.map((l) => ({ variantId: l.variant_id, quantity: l.quantity, unitCents: l.purchasable ? l.unit_cents : null })));
@@ -83,10 +83,12 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             <dl className="mt-3 space-y-2 text-sm text-slate-600">
               <div className="flex justify-between"><dt>Products</dt><dd className="font-semibold text-slate-900">{lines.length}</dd></div>
               <div className="flex justify-between"><dt>Units</dt><dd className="font-semibold text-slate-900">{units}</dd></div>
+              <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold tabular-nums text-slate-900">{totals.ok ? formatUsd(totals.subtotalCents) : '—'}</dd></div>
+              <div className="flex justify-between"><dt>Shipping</dt><dd className="font-semibold tabular-nums text-slate-900">{shipping > 0 ? formatUsd(shipping) : 'Free'}</dd></div>
             </dl>
             <p className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
-              <span className="text-sm text-slate-600">Subtotal</span>
-              <span className="font-portal-heading text-3xl font-extrabold text-slate-900">{totals.ok ? <><span className="sr-only">{formatUsd(totals.subtotalCents)}</span><span aria-hidden="true"><CountUp key={totals.subtotalCents} value={totals.subtotalCents} kind="money" /></span></> : '—'}</span>
+              <span className="text-sm text-slate-600">Total</span>
+              <span className="font-portal-heading text-3xl font-extrabold text-slate-900">{totals.ok ? <><span className="sr-only">{formatUsd(totals.subtotalCents + shipping)}</span><span aria-hidden="true"><CountUp key={totals.subtotalCents + shipping} value={totals.subtotalCents + shipping} kind="money" /></span></> : '—'}</span>
             </p>
             {blocked || !totals.ok ? (
               <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-700">Resolve the flagged lines to check out.</p>

@@ -6,7 +6,7 @@ import { adminApiKeysList, adminIntegrationsList } from '@/lib/portal/integratio
 import { adminCustomersList } from '@/lib/portal/admin-ops/server';
 import { adminCommissionOverview } from '@/lib/portal/aftersales/server';
 import { formatRate } from '@/lib/portal/aftersales/model';
-import { adminOrgsList } from '@/lib/portal/commerce/server';
+import { adminOrderGet, adminOrgsList } from '@/lib/portal/commerce/server';
 import { orderMail } from '@/lib/portal/billing/order-mail';
 import { adminCertificatesList } from '@/lib/portal/aftersales/server';
 import { adminReceiptGet, adminStockList } from '@/lib/portal/inventory/server';
@@ -63,8 +63,9 @@ const client = (c: Context, path: string) => `${path}?org=${c.organization_id}`;
 /** `customer: false` when the buyer already got the payment e-mail, so only the team hears about the order. */
 export const notifyOrderPlaced = (orderId: string, { customer = true }: { customer?: boolean } = {}) => run('orders', { orderId }, async (c, send) => {
   const d = { company: c.organization_name, number: c.order_number ?? '', total: money(c.order_total_cents) };
-  const order = customer ? await orderMail(c.organization_id, orderId) : undefined;
-  await Promise.all([customer ? send.customer(t.orderPlacedCustomer(d, send.url(client(c, `/client/orders/${orderId}`)), order)) : null, send.team(t.orderPlacedTeam(d, send.url(`/hq-x7k4/orders/${orderId}`)))]);
+  const order = await orderMail(c.organization_id, orderId);
+  await Promise.all([customer ? send.customer(t.orderPlacedCustomer(d, send.url(client(c, `/client/orders/${orderId}`)), order)) : null,
+    send.team(t.orderPlacedTeam({ ...d, contact: c.recipients.join(', ') }, send.url(`/hq-x7k4/orders/${orderId}`), order))]);
 });
 
 export const notifyOrderStatus = (orderId: string, status: string) => run('orders', { orderId }, async (c, send) => {
@@ -74,9 +75,10 @@ export const notifyOrderStatus = (orderId: string, status: string) => run('order
 
 const invoiceUrl = (c: Context, send: Send) => send.url(client(c, `/client/purchases/${c.invoice_id}`));
 
-export const notifyPaymentReported = (invoiceId: string, amountCents: number) => run('billing', { invoiceId }, (c, send) => {
+export const notifyPaymentReported = (invoiceId: string, amountCents: number) => run('billing', { invoiceId }, async (c, send) => {
   const d = { company: c.organization_name, number: c.invoice_number ?? '', amount: money(amountCents) };
-  return Promise.all([send.team(t.paymentReportedTeam(d, send.url('/hq-x7k4/invoices/payments'))), send.customer(t.paymentReportedCustomer(d, invoiceUrl(c, send)))]);
+  const order = await orderMail(c.organization_id, c.order_id);
+  return Promise.all([send.team(t.paymentReportedTeam({ ...d, contact: c.recipients.join(', ') }, send.url('/hq-x7k4/invoices/payments'), order)), send.customer(t.paymentReportedCustomer(d, invoiceUrl(c, send), order))]);
 });
 
 /** Confirmed and externally recorded payments use the same saved wording; the balance left is always shown. */
@@ -88,6 +90,19 @@ async function paymentReceived(c: Context, send: Send, amount: string): Promise<
   return send.customer(await withTemplate('payment_confirmed', { invoice_number: number, amount }, { label: 'View invoice', url },
     t.paymentReceivedCustomer({ number, amount, balance }, url, order), [['Invoice', number], ['Amount received', amount], ['Balance remaining', balance]], order));
 }
+
+/**
+ * After a payment was confirmed or recorded: when it paid the invoice in full, the database has already moved the order from "placed" to "confirmed" (recorded as the system).
+ * The buyer then gets the order confirmation, with the order details, after the payment e-mail. Nothing is sent if the order was confirmed some other way earlier.
+ */
+export const notifyOrderConfirmedByPayment = (s: { paymentId: string } | { invoiceId: string }) => run('orders', s, async (c, send) => {
+  if (!c.order_id || c.balance_cents === null || c.balance_cents > 0) return;
+  const staff = await adminOrderGet(c.order_id);
+  if (!staff.ok) return;
+  const last = [...staff.data.events].sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+  if (staff.data.order.status !== 'confirmed' || last?.to_status !== 'confirmed' || last.actor_kind !== 'system') return;
+  await send.customer(t.orderStatusCustomer({ number: c.order_number ?? '', status: 'confirmed' }, send.url(client(c, `/client/orders/${c.order_id}`)), await orderMail(c.organization_id, c.order_id)));
+});
 
 export const notifyPaymentConfirmed = (paymentId: string) => run('billing', { paymentId }, (c, send) => paymentReceived(c, send, money(c.payment_cents)));
 

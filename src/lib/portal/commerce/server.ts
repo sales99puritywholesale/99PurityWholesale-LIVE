@@ -161,6 +161,8 @@ const adminOrderDetail = z.object({
 });
 export type AdminOrderDetail = z.infer<typeof adminOrderDetail>;
 const real_adminOrderGet = (orderId: string) => call('rpc_admin_order_get', { p_order_id: orderId }, adminOrderDetail);
+const real_shippingGet = () => call('rpc_shop_shipping_get', {}, z.object({ shipping_cents: cents }));
+const real_adminShippingSet = (shippingCents: number) => call('rpc_admin_shipping_set', { p_cents: shippingCents }, done);
 const real_adminOrderSetStatus = (orderId: string, to: string, note: string | undefined) =>
   call('rpc_admin_order_set_status', { p_order_id: orderId, p_to_status: to, p_note: note ?? null }, done);
 
@@ -240,6 +242,20 @@ export const adminOrderGet = async (...a: Parameters<typeof real_adminOrderGet>)
 export const adminOrderSetStatus = async (...a: Parameters<typeof real_adminOrderSetStatus>): Promise<Awaited<ReturnType<typeof real_adminOrderSetStatus>>> => {
   const d = await demo();
   return d ? d.adminOrderSetStatus(...a) : real_adminOrderSetStatus(...a);
+};
+
+export const shippingGet = async (): Promise<Awaited<ReturnType<typeof real_shippingGet>>> => {
+  const d = await demo();
+  return d ? d.shippingGet() : real_shippingGet();
+};
+/** The shipping charge on a new order. 0 when it cannot be read (for example the database change is not applied yet), so a failure never blocks ordering. */
+export const shippingChargeCents = async (): Promise<number> => {
+  const r = await shippingGet();
+  return r.ok ? r.data.shipping_cents : 0;
+};
+export const adminShippingSet = async (shippingCents: number): Promise<Awaited<ReturnType<typeof real_adminShippingSet>>> => {
+  const d = await demo();
+  return d ? d.adminShippingSet(shippingCents) : real_adminShippingSet(shippingCents);
 };
 
 export { COMMERCE_MESSAGES, messageFor } from './messages';

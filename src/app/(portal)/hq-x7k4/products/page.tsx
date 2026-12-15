@@ -3,7 +3,8 @@ import { CheckCircle2, Package, Tag, AlertTriangle } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { portalCopy } from '@/lib/portal/copy';
 import { requireStaffCapability } from '@/lib/portal/staff-gate';
-import { adminCatalogList, messageFor } from '@/lib/portal/commerce/server';
+import { adminCatalogList, messageFor, shippingGet } from '@/lib/portal/commerce/server';
+import { setShippingAction } from '../commerce-actions';
 import { Flash, type Sp } from '@/components/portal/commerce-ui';
 import { ProductsBoard } from '@/components/portal/admin/products-board';
 import { Reveal } from '@/components/portal/admin/motion';
@@ -24,7 +25,7 @@ function Stat({ icon, tone, value, label }: { icon: ReactNode; tone: string; val
 export default async function Page({ searchParams }: { searchParams: Sp }) {
   await requireStaffCapability('/hq-x7k4/products', 'org.manage');
   const t = portalCopy.admin.modules.products;
-  const res = await adminCatalogList();
+  const [res, ship] = await Promise.all([adminCatalogList(), shippingGet()]);
   // sizes taken off sale are kept for past orders but not listed here; an archived product still shows all of its own
   const all = (res.ok ? res.data.products : []).map((p) => (p.status === 'active' ? { ...p, variants: p.variants.filter((v) => v.status === 'active') } : p));
   // a variant needs both a base and a floor price before it can be sold
@@ -44,6 +45,23 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
             </div>
           )}
         </div>
+      </Reveal>
+      <Reveal delay={0.03}>
+        <form action={setShippingAction} className="flex flex-wrap items-end gap-4 rounded-2xl bg-white px-5 py-4 shadow-sm">
+          <div className="mr-auto">
+            <h2 className="font-portal-heading text-base font-bold text-slate-900">Shipping charge</h2>
+            <p className="text-sm text-slate-500">{ship.ok ? 'Added once to every new order and shown on its invoice. Orders already placed keep the charge they were placed with. Enter 0 for free shipping.' : 'Not available yet: run the shipping SQL (p10f) on this database first.'}</p>
+          </div>
+          {ship.ok && (
+            <>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-600">Per order (USD)</span>
+                <span className="flex items-center rounded-xl border border-slate-200 bg-white focus-within:border-cyan-400 focus-within:ring-4 focus-within:ring-cyan-100"><span className="pl-3 text-sm text-slate-500">$</span><input name="shipping" inputMode="decimal" required defaultValue={(ship.data.shipping_cents / 100).toFixed(2)} className="h-10 w-28 bg-transparent px-2 text-sm text-slate-900 outline-none" /></span>
+              </label>
+              <button type="submit" className="h-10 rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 px-6 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(6,182,212,0.30)] transition-all hover:-translate-y-0.5">Save shipping charge</button>
+            </>
+          )}
+        </form>
       </Reveal>
       {!res.ok && <p role="alert" className="text-sm text-rose-600">{messageFor(res.code)}</p>}
       <Reveal delay={0.05}><ProductsBoard products={all} thumbs={thumbs as Record<string, string>} /></Reveal>

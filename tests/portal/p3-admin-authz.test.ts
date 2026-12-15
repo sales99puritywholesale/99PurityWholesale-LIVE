@@ -21,6 +21,7 @@ const h = vi.hoisted(() => ({
     adminMarkupRuleSet: vi.fn(async () => ({ ok: true, data: {} })),
     adminOrgProductSet: vi.fn(async () => ({ ok: true, data: {} })),
     adminOrderSetStatus: vi.fn(async () => ({ ok: true, data: {} })),
+    adminShippingSet: vi.fn(async () => ({ ok: true, data: {} })),
   },
 }));
 
@@ -84,6 +85,7 @@ const ACTIONS: { name: string; cap: 'org.manage' | 'members.manage' | 'fulfillme
   { name: 'addMemberAction', cap: 'members.manage', allowed: ['admin (everything)'], form: { organizationId: ID, email: 'a@example.test', role: 'member' }, rpc: 'adminOrgMemberAdd' },
   { name: 'setMarkupRuleAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { organizationId: ID, kind: 'organization', productId: '', type: 'percent', value: '10', active: 'on' }, rpc: 'adminMarkupRuleSet' },
   { name: 'setOrgProductAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { organizationId: ID, productId: ID2, mode: 'assign' }, rpc: 'adminOrgProductSet' },
+  { name: 'setShippingAction', cap: 'org.manage', allowed: ['admin (everything)'], form: { shipping: '30.00' }, rpc: 'adminShippingSet' },
   { name: 'setOrderStatusAction', cap: 'fulfillment.process', allowed: ['operations (org.read + fulfillment.process)', 'admin (everything)'], form: { orderId: ID, to: 'confirmed' }, rpc: 'adminOrderSetStatus' },
 ];
 const fd = (o: Record<string, string>) => {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, FlaskConical, Lock, MapPin, ShoppingCart, Truck, Wallet } from 'lucide-react';
 import { requireUser } from '@/lib/portal/auth';
-import { cartGet, catalogList, getMyOrganizations } from '@/lib/portal/commerce/server';
+import { cartGet, catalogList, getMyOrganizations, shippingChargeCents } from '@/lib/portal/commerce/server';
 import { formatUsd, priceCart } from '@/lib/portal/commerce/pricing';
 import { PortalPageHeader } from '@/components/portal/portal-page-header';
 import { Flash, NoOrganization, one, type Sp } from '@/components/portal/commerce-ui';
@@ -60,7 +60,7 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   }
   // one key per rendered form: submitting the same form twice (double click, refresh, retry) returns the SAME order instead of creating a second one
   const idempotencyKey = crypto.randomUUID();
-  const [res, catalog] = await Promise.all([cartGet(org.id), catalogList(org.id)]);
+  const [res, catalog, shipping] = await Promise.all([cartGet(org.id), catalogList(org.id), shippingChargeCents()]);
   const lines = res.ok ? res.data.lines : [];
   const slugs = new Map(catalog.ok ? catalog.data.items.flatMap((p) => p.variants.map((v) => [v.sku, p.slug] as const)) : []);
   const totals = priceCart(lines.map((l) => ({ variantId: l.variant_id, quantity: l.quantity, unitCents: l.purchasable ? l.unit_cents : null })));
@@ -137,8 +137,12 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
                     );
                   })}
                 </ul>
+                <dl className="space-y-1.5 px-1 pb-3 text-sm text-slate-600">
+                  <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold tabular-nums text-slate-900">{formatUsd(totals.subtotalCents)}</dd></div>
+                  <div className="flex justify-between"><dt>Shipping</dt><dd className="font-semibold tabular-nums text-slate-900">{shipping > 0 ? formatUsd(shipping) : 'Free'}</dd></div>
+                </dl>
                 <div className="rounded-xl bg-gradient-to-r from-slate-50 to-sky-50 px-4 py-4">
-                  <p className="flex items-baseline justify-between"><span className="font-semibold text-slate-900">Total</span><span className="font-portal-heading text-3xl font-extrabold tabular-nums text-slate-900">{formatUsd(totals.subtotalCents)}</span></p>
+                  <p className="flex items-baseline justify-between"><span className="font-semibold text-slate-900">Total</span><span className="font-portal-heading text-3xl font-extrabold tabular-nums text-slate-900">{formatUsd(totals.subtotalCents + shipping)}</span></p>
                 </div>
                 <button type="submit" form="checkout" className={`${PRIMARY} mt-4 h-12 w-full text-base`}><Lock aria-hidden="true" className="h-4 w-4" />Place order<ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
                 <p className="mt-3 text-center text-xs text-slate-500">The final amount is recalculated by the server when the order is placed.</p>

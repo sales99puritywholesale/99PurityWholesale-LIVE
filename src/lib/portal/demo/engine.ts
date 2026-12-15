@@ -128,16 +128,17 @@ export class DemoCommerce {
       });
     }
     const total = items.reduce((a, i) => a + i.lineCents, 0); if (total > MAX_ORDER_TOTAL_CENTS) return fail('order_too_large');
+    const shipping = this.s.shippingCents ?? 0;
     items.sort((a, b) => cmp(a.productName, b.productName) || cmp(a.spec, b.spec));
     const at = now(); this.s.orderSeq += 1;
     const ship: Record<string, string> = {}; for (const [k, v] of Object.entries(shipTo)) if (typeof v === 'string' && v !== '') ship[k] = v;
     const order: DemoOrder = {
-      id: randomUUID(), number: `ORD-${String(this.s.orderSeq).padStart(8, '0')}`, orgId, placedBy: this.actor.userId, status: 'placed', paymentStatus: 'unpaid', subtotalCents: total, totalCents: total, currency: 'USD',
+      id: randomUUID(), number: `ORD-${String(this.s.orderSeq).padStart(8, '0')}`, orgId, placedBy: this.actor.userId, status: 'placed', paymentStatus: 'unpaid', subtotalCents: total, totalCents: total + shipping, currency: 'USD',
       shipTo: ship, notes: notes?.trim() ? notes.trim() : null, createdAt: at, items, events: [{ from: null, to: 'placed', actor: 'customer', note: null, at }],
     };
     this.s.orders.push(order); this.s.idempotency.push({ key: idemKey, orderId: order.id }); cart.lines = [];
     this.audit('order.place', order.number); this.store.save();
-    return ok({ order_id: order.id, order_number: order.number, total_cents: total, replay: false });
+    return ok({ order_id: order.id, order_number: order.number, total_cents: total + shipping, replay: false });
   }
 
   ordersList(orgId: string): R<{ orders: OrderSummary[] }> {
@@ -259,6 +260,12 @@ export class DemoCommerce {
       })),
       events: o.events.map((e) => ({ from_status: e.from, to_status: e.to, actor_kind: e.actor, note: e.note, at: e.at })),
     });
+  }
+  shippingGet(): R<{ shipping_cents: number }> { return ok({ shipping_cents: this.s.shippingCents ?? 0 }); }
+  adminShippingSet(cents: number): R<Done> {
+    const d = this.requireAdmin(); if (d) return d;
+    if (!Number.isInteger(cents) || cents < 0 || cents > 100_000_000) return fail('invalid_response');
+    this.s.shippingCents = cents; this.audit('shipping.set', String(cents)); this.store.save(); return done('updated');
   }
   adminOrderSetStatus(orderId: string, to: string, note: string | undefined): R<Done> {
     const d = this.requireAdmin(); if (d) return d;

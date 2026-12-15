@@ -25,7 +25,7 @@ export type DemoOrder = {
 export type DemoAudit = { at: string; actor: string; action: string; detail: string };
 
 export type DemoState = {
-  version: number; orderSeq: number;
+  version: number; orderSeq: number; shippingCents?: number;
   users: DemoUser[]; orgs: DemoOrg[]; members: DemoMember[]; products: DemoProduct[]; variants: DemoVariant[]; assignments: DemoAssignment[]; rules: DemoRule[];
   carts: DemoCart[]; orders: DemoOrder[]; idempotency: { key: string; orderId: string }[]; audit: DemoAudit[];
 };

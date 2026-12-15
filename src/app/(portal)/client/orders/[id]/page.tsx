@@ -111,6 +111,12 @@ export default async function Page({ params, searchParams }: { params: { id: str
               );
             })}
           </ul>
+          {order.total_cents > order.subtotal_cents && (
+            <dl className="mt-2 space-y-1 px-4 text-sm text-slate-600">
+              <div className="flex justify-between"><dt>Subtotal</dt><dd className="tabular-nums text-slate-900">{formatUsd(order.subtotal_cents)}</dd></div>
+              <div className="flex justify-between"><dt>Shipping</dt><dd className="tabular-nums text-slate-900">{formatUsd(order.total_cents - order.subtotal_cents)}</dd></div>
+            </dl>
+          )}
           <p className="mt-2 flex items-center justify-between rounded-xl bg-cyan-50 px-4 py-3">
             <span className="font-semibold text-slate-900">Order total ({order.currency})</span>
             <span className="font-portal-heading text-2xl font-extrabold text-slate-900">{formatUsd(order.total_cents)}</span>
