@@ -76,6 +76,12 @@ const nextConfig = {
         destination: '/compliance',
         permanent: true,
       },
+      // Hidden product (owner, 2026-12-15): the Tesamorelin + Ipamorelin spray forwards to the 10mg + 5mg blend. Temporary, so it can be brought back.
+      ...['', '/es'].map((lang) => ({
+        source: `${lang}/products/tesamorelin-ipamorelin-spray/:rest*`,
+        destination: `${lang}/products/tesamorelin-ipamorelin-research-peptide`,
+        permanent: false,
+      })),
       // Bare /en needs its own rule: the catch-all below matches it with an empty
       // :path*, which renders an empty Location header rather than '/'.
       {

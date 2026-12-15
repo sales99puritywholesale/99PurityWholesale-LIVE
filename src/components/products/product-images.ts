@@ -143,7 +143,7 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "cjc-1295-dac-5mg": "cjc-1295-dac-5mg-research-vial-99-purity-peptides.webp",
   "semax-selank-blend": "SEMAX SELANK 10 10.webp",
   "hcg-10000-iu": "HCG  10000 IU.webp",
-  "tesamorelin-ipamorelin-research-peptide": "TESA IPA 6mg 3mg.webp"
+  "tesamorelin-ipamorelin-research-peptide": "TESA IPA 10mg 5mg.webp"
 };
 
 export const productImageSrc = (slug: string): string | null => (PRODUCT_IMAGES[slug] ? `/product-images/${PRODUCT_IMAGES[slug]}` : null);

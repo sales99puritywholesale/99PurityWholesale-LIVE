@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Products (+ research pages)
-  for (const product of productsData) {
+  for (const product of productsData.filter((p) => p.slug !== 'tesamorelin-ipamorelin-spray')) {
     addRoute(sitemapEntries, `/products/${product.slug}`, { changeFrequency: 'weekly', priority: 0.9 });
     addRoute(sitemapEntries, `/products/${product.slug}/research`, { changeFrequency: 'monthly', priority: 0.7 });
   }

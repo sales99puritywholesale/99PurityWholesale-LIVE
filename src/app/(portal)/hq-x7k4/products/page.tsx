@@ -25,7 +25,8 @@ export default async function Page({ searchParams }: { searchParams: Sp }) {
   await requireStaffCapability('/hq-x7k4/products', 'org.manage');
   const t = portalCopy.admin.modules.products;
   const res = await adminCatalogList();
-  const all = res.ok ? res.data.products : [];
+  // sizes taken off sale are kept for past orders but not listed here; an archived product still shows all of its own
+  const all = (res.ok ? res.data.products : []).map((p) => (p.status === 'active' ? { ...p, variants: p.variants.filter((v) => v.status === 'active') } : p));
   // a variant needs both a base and a floor price before it can be sold
   const noPrice = all.filter((p) => p.status === 'active').reduce((n, p) => n + p.variants.filter((v) => v.base_price_cents === null || v.min_price_cents === null).length, 0);
   const ic = 'h-5 w-5';
