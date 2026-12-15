@@ -6,6 +6,8 @@ import { adminApiKeysList, adminIntegrationsList } from '@/lib/portal/integratio
 import { adminCustomersList } from '@/lib/portal/admin-ops/server';
 import { adminCommissionOverview } from '@/lib/portal/aftersales/server';
 import { formatRate } from '@/lib/portal/aftersales/model';
+import { packLabel } from '@/lib/portal/pack-label';
+import { sendOrderToShipStation } from '@/lib/shipping/shipstation';
 import { adminOrderGet, adminOrgsList } from '@/lib/portal/commerce/server';
 import { orderMail } from '@/lib/portal/billing/order-mail';
 import { adminCertificatesList } from '@/lib/portal/aftersales/server';
@@ -102,6 +104,12 @@ export const notifyOrderConfirmedByPayment = (s: { paymentId: string } | { invoi
   const last = [...staff.data.events].sort((a, b) => a.at.localeCompare(b.at)).at(-1);
   if (staff.data.order.status !== 'confirmed' || last?.to_status !== 'confirmed' || last.actor_kind !== 'system') return;
   await send.customer(t.orderStatusCustomer({ number: c.order_number ?? '', status: 'confirmed' }, send.url(client(c, `/client/orders/${c.order_id}`)), await orderMail(c.organization_id, c.order_id)));
+  // paid and confirmed: hand the order to ShipStation (never blocks or fails the payment)
+  const o = staff.data;
+  await sendOrderToShipStation({
+    orderNumber: o.order.order_number, createdAt: o.order.created_at, shipTo: o.order.ship_to, totalCents: o.order.total_cents, shippingCents: o.order.total_cents - o.order.subtotal_cents,
+    items: o.items.map((i) => ({ sku: i.sku, name: `${i.product_name} ${packLabel(i.spec)}`.trim(), quantity: i.quantity, unitCents: i.unit_price_cents })),
+  }).catch(() => undefined);
 });
 
 export const notifyPaymentConfirmed = (paymentId: string) => run('billing', { paymentId }, (c, send) => paymentReceived(c, send, money(c.payment_cents)));
