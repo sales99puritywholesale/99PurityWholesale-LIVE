@@ -80,6 +80,9 @@ export async function generateMetadata(props: any) {
 
 export default async function HomePage({ params }: { params: { locale: string } }) {
   const t = await getTranslations({ locale: params.locale, namespace: 'Index' });
+  // localePrefix is 'as-needed': a server component that passes no locale leaves a
+  // Spanish page linking at the English URL, and locale="en" would 308-redirect.
+  const linkLocale = params.locale === 'es' ? params.locale : undefined;
   const pt = await getTranslations({ locale: params.locale, namespace: 'ProductsIndex' });
 
   const bestSellers = (t.raw('BestSellers.items') as BestSellerItem[]).slice(0, 8);
@@ -127,7 +130,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </div>
             <div className="max-w-sm">
               <p className="mb-6 text-[13px] leading-relaxed text-[#0B0F14]/60">{t('Services.description')}</p>
-              <PillButton href="/services">{t('Services.cta')}</PillButton>
+              <PillButton href="/services" locale={linkLocale}>{t('Services.cta')}</PillButton>
             </div>
           </div>
 
@@ -161,8 +164,8 @@ export default async function HomePage({ params }: { params: { locale: string } 
                 <p className="max-w-md text-[13px] leading-relaxed text-[#0B0F14]/60">{t('Services.scaleSubtitle')}</p>
               </div>
               <div className="flex flex-wrap gap-3 lg:justify-end">
-                <PillButton href="/services">{t('Services.guide')}</PillButton>
-                <PillButton href="/wholesale-application" variant="outline">{t('Services.wholesaleApp')}</PillButton>
+                <PillButton href="/services" locale={linkLocale}>{t('Services.guide')}</PillButton>
+                <PillButton href="/wholesale-application" locale={linkLocale} variant="outline">{t('Services.wholesaleApp')}</PillButton>
               </div>
             </div>
           </RevealGroup>
@@ -181,7 +184,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             <Eyebrow className="mb-6 justify-center">{t('Differentiators.institutionalStandard')}</Eyebrow>
             <SplitHeading text={t('Differentiators.lab.title')} className={`${h2} mb-6`} />
             <p className="mx-auto mb-8 max-w-xl text-[15px] leading-relaxed text-[#0B0F14]/60">{t('Differentiators.lab.description')}</p>
-            <PillButton href="/products">{t('Hero.secondaryCta')}</PillButton>
+            <PillButton href="/products" locale={linkLocale}>{t('Hero.secondaryCta')}</PillButton>
           </div>
 
           <RevealGroup className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-10 sm:grid-cols-3 md:mt-24">
@@ -260,7 +263,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </div>
             <div className="max-w-sm">
               <p className="mb-6 text-[13px] leading-relaxed text-[#0B0F14]/60">{t('BestSellers.subtitle')}</p>
-              <PillButton href="/products">{t('BestSellers.browseAll', { count: listedProducts.length })}</PillButton>
+              <PillButton href="/products" locale={linkLocale}>{t('BestSellers.browseAll', { count: listedProducts.length })}</PillButton>
             </div>
           </div>
 
@@ -268,7 +271,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             {bestSellers.map((p, i) => {
               const slug = BEST_SELLER_SLUGS[i];
               return (
-                <Link key={slug} data-reveal href={`/products/${slug}`} className={`${card} group overflow-hidden p-2 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(11,15,20,0.08)]`}>
+                <Link key={slug} data-reveal href={`/products/${slug}`} locale={linkLocale as never} className={`${card} group overflow-hidden p-2 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(11,15,20,0.08)]`}>
                   <div className="relative aspect-[4/4.6] overflow-hidden rounded-[0.9rem] bg-[#e6eaf0]">
                     <div className="absolute inset-0 transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]">
                       <Photo src={BEST_SELLER_IMAGES[slug]} alt={`${p.name} research peptide, wholesale`} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" position="50% 60%" />
@@ -358,7 +361,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
                   </li>
                 ))}
               </ul>
-              <PillButton href="/certificates-of-analysis">{t('Quality.cta')}</PillButton>
+              <PillButton href="/certificates-of-analysis" locale={linkLocale}>{t('Quality.cta')}</PillButton>
             </div>
           </RevealGroup>
         </div>
@@ -374,12 +377,12 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </div>
             <div className="max-w-sm">
               <p className="mb-6 text-[13px] leading-relaxed text-[#0B0F14]/60">{t('Categories.subtitle')}</p>
-              <PillButton href="/products">{t('Categories.cta')}</PillButton>
+              <PillButton href="/products" locale={linkLocale}>{t('Categories.cta')}</PillButton>
             </div>
           </div>
           <RevealGroup className={`${card} divide-y divide-[#E6EAF1] px-2 md:px-4`}>
             {CATEGORY_IDS.map((id, i) => (
-              <Link key={id} data-reveal href={`/products#${id}`} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-1 px-2 py-5 transition-colors hover:bg-[#F3F5FA] md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.4fr)_auto] md:gap-x-8 md:px-3">
+              <Link key={id} data-reveal href={`/products#${id}`} locale={linkLocale as never} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-1 px-2 py-5 transition-colors hover:bg-[#F3F5FA] md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.4fr)_auto] md:gap-x-8 md:px-3">
                 <span className="font-dm-mono text-[10px] tracking-[0.2em] text-[#0B0F14]/40">0{i + 1}</span>
                 <span className="text-lg font-normal tracking-[-0.03em] md:text-xl">{pt(`categories.${id}.name`)}</span>
                 <span className="col-span-2 col-start-2 line-clamp-2 text-[13px] leading-relaxed text-[#0B0F14]/55 md:col-span-1 md:col-start-auto">{pt(`categories.${id}.desc`)}</span>
@@ -431,11 +434,11 @@ export default async function HomePage({ params }: { params: { locale: string } 
               <Eyebrow className="mb-5">{t('Blog.badge')}</Eyebrow>
               <SplitHeading text={t('Blog.title')} className={`${h2} max-w-3xl`} />
             </div>
-            <PillButton href="/blog">{t('Blog.cta')}</PillButton>
+            <PillButton href="/blog" locale={linkLocale}>{t('Blog.cta')}</PillButton>
           </div>
           <RevealGroup className={`${card} divide-y divide-[#E6EAF1] px-2 md:px-4`}>
             {blogItems.map((post, i) => (
-              <Link key={post.slug} data-reveal href={`/blog/${post.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 px-2 py-6 transition-colors hover:bg-[#F3F5FA] md:grid-cols-[3rem_minmax(0,1fr)_auto_auto] md:gap-x-8 md:px-3">
+              <Link key={post.slug} data-reveal href={`/blog/${post.slug}`} locale={linkLocale as never} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 px-2 py-6 transition-colors hover:bg-[#F3F5FA] md:grid-cols-[3rem_minmax(0,1fr)_auto_auto] md:gap-x-8 md:px-3">
                 <span className="font-dm-mono text-[10px] tracking-[0.2em] text-[#0B0F14]/40">0{i + 1}</span>
                 <div>
                   <h3 className="mb-1 text-lg font-normal leading-snug tracking-[-0.03em] md:text-xl">{post.title}</h3>

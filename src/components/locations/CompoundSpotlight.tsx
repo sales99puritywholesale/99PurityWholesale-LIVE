@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link, routing } from '@/i18n/routing';
 import { FadeIn } from '@/components/shared/Motion';
 import { useLocale } from 'next-intl';
 
@@ -68,6 +68,9 @@ const compoundsEs = [
 export default function CompoundSpotlight({ heading, intro }: CompoundSpotlightProps) {
   const locale = useLocale();
   const isEs = locale === 'es';
+  // localePrefix is 'as-needed': passing locale="en" would emit /en/... and
+  // force a 308 redirect, so the prop is only set for non-default locales.
+  const linkLocale = locale !== routing.defaultLocale ? locale : undefined;
   const compounds = isEs ? compoundsEs : compoundsEn;
 
   return (
@@ -86,6 +89,7 @@ export default function CompoundSpotlight({ heading, intro }: CompoundSpotlightP
           <Link
             key={c.slug}
             href={`/products/${c.slug}`}
+            locale={linkLocale as never}
             className="group block bg-[#F3F5FA] border border-black/5 p-8 rounded-[1.25rem] hover:bg-black hover:text-white transition-all duration-500"
           >
             <div className="flex justify-between items-start mb-6">

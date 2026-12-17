@@ -20,20 +20,33 @@ export function PillButton({
   variant = 'dark',
   external = false,
   className = '',
+  locale,
 }: {
   href: string;
   children: ReactNode;
-  variant?: 'dark' | 'teal' | 'light' | 'outline';
+  variant?: 'dark' | 'teal' | 'light' | 'outline' | 'outlineLight';
   external?: boolean;
   className?: string;
+  /**
+   * Locale for the internal <Link>. localePrefix is 'as-needed', so a server
+   * component that does not pass this leaves a Spanish page linking at the English
+   * URL. Pass the locale for non-default locales only; leaving it undefined keeps
+   * the previous behaviour, which is correct for English and for client components
+   * that read the locale from context.
+   */
+  locale?: string;
 }) {
   const styles = {
     dark: 'bg-[#0B0F14] text-white hover:bg-[#1b232d]',
     teal: 'bg-[#4FC3D0] text-[#0B0F14] hover:bg-[#6fd2dd]',
     light: 'bg-white text-[#0B0F14] hover:bg-white/90',
     outline: 'border border-[#0B0F14]/15 text-[#0B0F14] hover:bg-[#0B0F14] hover:text-white',
+    // outline is light-background only: its text is near-black, so on a dark panel the
+    // label disappears and only the dot stays visible. This is the same button for a
+    // dark background, matching CtaBand's secondary chrome (border-white/25).
+    outlineLight: 'border border-white/25 text-white hover:bg-white hover:text-[#0B0F14]',
   }[variant];
-  const dot = variant === 'dark' ? 'bg-[#4FC3D0] text-[#0B0F14]' : variant === 'outline' ? 'bg-[#4FC3D0] text-[#0B0F14]' : 'bg-[#0B0F14] text-white';
+  const dot = variant === 'dark' || variant === 'outline' || variant === 'outlineLight' ? 'bg-[#4FC3D0] text-[#0B0F14]' : 'bg-[#0B0F14] text-white';
   const cls = `group inline-flex items-center gap-3 rounded-full py-2 pl-5 pr-2 font-dm-sans text-[13px] font-medium tracking-[-0.01em] transition-colors duration-300 ${styles} ${className}`;
   const inner = (
     <>
@@ -48,7 +61,7 @@ export function PillButton({
       {inner}
     </a>
   ) : (
-    <Link href={href} className={cls}>
+    <Link href={href} locale={locale as never} className={cls}>
       {inner}
     </Link>
   );

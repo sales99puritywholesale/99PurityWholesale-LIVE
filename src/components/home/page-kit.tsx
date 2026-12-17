@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Eyebrow, PillButton, h2, card } from './ui';
 import { RevealGroup, SplitHeading } from './Reveal';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { Link } from '@/i18n/routing';
 
 /**
  * Shared building blocks for the public (non-portal) pages, matching the homepage:
@@ -149,18 +151,31 @@ export function Panel({ children, className = '' }: { children: ReactNode; class
 }
 
 /** Closing dark rounded panel, same as the homepage final CTA. */
+const ctaSecondary = 'inline-flex items-center rounded-full border border-white/25 px-5 py-[0.9rem] text-[13px] font-medium transition-colors hover:bg-white hover:text-[#0B0F14]';
+
 export function CtaBand({
   eyebrow,
   title,
   description,
   primary,
   secondary,
+  locale,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
-  primary?: { label: string; href: string; external?: boolean };
+  /**
+   * `event` opts the primary button into GA4 click reporting. Omitted, the button
+   * renders exactly as before, so existing callers are unaffected.
+   */
+  primary?: { label: string; href: string; external?: boolean; event?: { name: string; linkType: string } };
   secondary?: { label: string; href: string };
+  /**
+   * Locale for the internal links in this band. localePrefix is 'as-needed', so a
+   * server component that omits it leaves a Spanish page linking at the English URL.
+   * Pass it for non-default locales only.
+   */
+  locale?: string;
 }) {
   return (
     <section className="px-3 pb-3 pt-6 md:px-4 md:pb-4">
@@ -169,11 +184,26 @@ export function CtaBand({
         <h2 className={`${h2} mx-auto mb-6 max-w-4xl !text-white`}>{title}</h2>
         {description && <p className="mx-auto mb-9 max-w-xl text-[14px] leading-relaxed text-white/55">{description}</p>}
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {primary && <PillButton href={primary.href} external={primary.external} variant="teal">{primary.label}</PillButton>}
+          {primary &&
+            (primary.event ? (
+              <TrackedLink href={primary.href} eventName={primary.event.name} linkType={primary.event.linkType}>
+                <PillButton href={primary.href} external={primary.external} locale={primary.external ? undefined : locale} variant="teal">{primary.label}</PillButton>
+              </TrackedLink>
+            ) : (
+              <PillButton href={primary.href} external={primary.external} locale={primary.external ? undefined : locale} variant="teal">{primary.label}</PillButton>
+            ))}
           {secondary && (
-            <a href={secondary.href} className="inline-flex items-center rounded-full border border-white/25 px-5 py-[0.9rem] text-[13px] font-medium transition-colors hover:bg-white hover:text-[#0B0F14]">
-              {secondary.label}
-            </a>
+            secondary.href.startsWith('/') ? (
+              // Internal: next-intl's Link so the locale prefix is applied.
+              <Link href={secondary.href as never} locale={locale as never} className={ctaSecondary}>
+                {secondary.label}
+              </Link>
+            ) : (
+              // mailto:, tel: and absolute URLs are not routes; keep a plain anchor.
+              <a href={secondary.href} className={ctaSecondary}>
+                {secondary.label}
+              </a>
+            )
           )}
         </div>
       </div>

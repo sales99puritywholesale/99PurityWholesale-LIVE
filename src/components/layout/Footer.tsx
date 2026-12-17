@@ -42,6 +42,10 @@ export default function Footer() {
         { label: t('footer.salesDist'), href: '/services#sales-distribution' },
         { label: t('footer.privateLabel'), href: '/services#private-label' },
         { label: t('footer.fulfillmentConsulting'), href: '/services#fulfillment-consulting' },
+        { label: t('footer.paymentProcessing'), href: '/services#payment-processing' },
+        { label: t('footer.peptideAdvertising'), href: '/services/peptide-advertising' },
+        { label: t('footer.seoGeoAeo'), href: '/services/seo-geo-aeo' },
+        { label: t('footer.labelDesign'), href: '/services/label-design' },
       ],
     },
     {

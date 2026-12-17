@@ -67,8 +67,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     addRoute(sitemapEntries, `/products/${category}`, { changeFrequency: 'weekly', priority: 0.8 });
   }
 
-  // Service pages
+  // Service pages driven by the shared [slug] template, bilingual.
   for (const service of Object.keys(servicesRegistry)) {
+    addRoute(sitemapEntries, `/services/${service}`, { changeFrequency: 'monthly', priority: 0.8 });
+  }
+
+  // Service pages with their own dedicated route, which the registry does not list.
+  // All three ship bilingual copy, so each gets both locales with hreflang.
+  for (const service of ['peptide-advertising', 'seo-geo-aeo', 'label-design']) {
     addRoute(sitemapEntries, `/services/${service}`, { changeFrequency: 'monthly', priority: 0.8 });
   }
 

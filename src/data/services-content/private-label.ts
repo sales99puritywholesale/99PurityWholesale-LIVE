@@ -69,7 +69,9 @@ const privateLabel: ServiceContent = {
     {
       number: '03',
       title: 'Label Artwork and Documentation Design',
-      description: 'You or your designer build the artwork to our specification sheet, which covers dimensions, compliance text, mandatory data fields and accepted file formats. Every label is approved before anything goes into production. Without a designer, we can point you to people who already know the specification.',
+      // Approved replacement wording. The previous final sentence referred design
+      // work out to third parties, which contradicts /services/label-design.
+      description: 'Artwork is built to our specification sheet, which covers dimensions, compliance text, mandatory data fields and accepted file formats. You can supply finished artwork, or we can design it for you. Every label is approved before anything goes into production.',
     },
     {
       number: '04',

@@ -8,12 +8,18 @@ export default function ProductsCta({
   description,
   primary,
   secondary,
+  locale,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   primary: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href: string; external?: boolean };
+  /**
+   * localePrefix is 'as-needed', so a server component that omits this leaves a
+   * Spanish page linking at the English URL. Pass it for non-default locales only.
+   */
+  locale?: string;
 }) {
   const secCls = 'inline-flex items-center rounded-full border border-white/25 px-5 py-[0.9rem] text-[13px] font-medium transition-colors hover:bg-white hover:text-[#0B0F14]';
   return (
@@ -23,12 +29,12 @@ export default function ProductsCta({
         <h2 className={`${h2} mx-auto mb-6 max-w-4xl !text-white`}>{title}</h2>
         {description && <p className="mx-auto mb-9 max-w-xl text-[14px] leading-relaxed text-white/55">{description}</p>}
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <PillButton href={primary.href} external={primary.external} variant="teal">{primary.label}</PillButton>
+          <PillButton href={primary.href} external={primary.external} locale={primary.external ? undefined : locale} variant="teal">{primary.label}</PillButton>
           {secondary &&
             (secondary.external ? (
               <a href={secondary.href} className={secCls}>{secondary.label}</a>
             ) : (
-              <Link href={secondary.href} className={secCls}>{secondary.label}</Link>
+              <Link href={secondary.href} locale={locale as never} className={secCls}>{secondary.label}</Link>
             ))}
         </div>
       </div>

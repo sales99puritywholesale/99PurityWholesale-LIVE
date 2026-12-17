@@ -4,11 +4,12 @@ import {
   Package, Rocket, MonitorSmartphone, TrendingUp, Tag, Settings,
   CheckCircle2, XCircle, ArrowRight, ChevronRight,
   ShieldCheck, Award, Zap, BarChart3, Globe, Users, Map, Handshake,
-  ClipboardCheck, Truck, FlaskConical, Code, Search
-} from 'lucide-react';
+  ClipboardCheck, Truck, FlaskConical, Code, Search, CreditCard } from 'lucide-react';
 import { PageShell, PageHero, Section, CardGrid, InfoCard, CtaBand, PillButton, Eyebrow, RevealGroup, SplitHeading, WRAP, SECTION, h2, card } from '@/components/home/page-kit';
 import FaqSection from '@/components/shared/FaqSection';
+import { renderInlineLinks } from '@/lib/renderInlineLinks';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import TrackedLink from '@/components/analytics/TrackedLink';
 import servicesRegistry, { getServiceByLocale } from '@/data/services-content/index';
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -25,6 +26,7 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   'sales-distribution': TrendingUp,
   'private-label': Tag,
   'fulfillment-consulting': Settings,
+  'payment-processing': CreditCard,
 };
 
 // Pinned to the 1 hour this route had before the layout was raised to 2 days.
@@ -79,6 +81,10 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://99puritywholesale.com';
   const localePrefix = params.locale === 'en' ? '' : `${params.locale}/`;
+  // localePrefix above builds absolute schema URLs. This one is for next-intl's <Link>:
+  // localePrefix is 'as-needed', so locale="en" would emit /en/... and 308-redirect,
+  // while passing nothing leaves a Spanish page linking at the English URL.
+  const linkLocale = isEs ? params.locale : undefined;
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -97,6 +103,8 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
 
   // FAQ JSON-LD is emitted by the <FaqSection> below (which renders this same faqItems array) — no separate script here.
   const faqItems = service.faqs.map((f) => ({ q: f.q, a: f.a }));
+  // Shared across every inline-link render on this page so no destination is linked twice.
+  const linkedOnce = new Set<string>();
 
   return (
     <PageShell>
@@ -110,7 +118,7 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
       {/* Breadcrumb nav */}
       <div className={`${WRAP} pt-4 md:pt-6`}>
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B0F14]/45">
-          <Link href="/services" className="transition-colors hover:text-[#0B0F14]">{isEs ? 'Servicios' : 'Services'}</Link>
+          <Link href="/services" locale={linkLocale as never} className="transition-colors hover:text-[#0B0F14]">{isEs ? 'Servicios' : 'Services'}</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-[#0B0F14]/70">{service.hero.eyebrow}</span>
         </nav>
@@ -122,10 +130,16 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
         intro={service.hero.subtitle}
         actions={
           <>
-            <PillButton href={`https://wa.me/18433307365?text=${encodeURIComponent(service.hero.ctaMsg)}`} external>
-              {service.hero.ctaText}
-            </PillButton>
-            <PillButton href="/services" variant="outline">
+            <TrackedLink
+              href={`https://wa.me/18433307365?text=${encodeURIComponent(service.hero.ctaMsg)}`}
+              eventName="whatsapp_click"
+              linkType="whatsapp"
+            >
+              <PillButton href={`https://wa.me/18433307365?text=${encodeURIComponent(service.hero.ctaMsg)}`} external>
+                {service.hero.ctaText}
+              </PillButton>
+            </TrackedLink>
+            <PillButton href="/services" locale={linkLocale} variant="outline">
               {isEs ? 'Todos los Servicios' : 'All Services'}
             </PillButton>
           </>
@@ -149,7 +163,7 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
             <RevealGroup className="space-y-5 lg:col-span-7">
               {service.intro.body.map((paragraph, i) => (
                 <p key={i} data-reveal className="text-[15px] leading-[1.75] text-[#0B0F14]/65 md:text-[16px]">
-                  {paragraph}
+                  {renderInlineLinks(paragraph, { seen: linkedOnce, locale: params.locale })}
                 </p>
               ))}
             </RevealGroup>
@@ -243,7 +257,7 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
               <div className="space-y-5">
                 {service.technicalDeepDive.body.map((para, i) => (
-                  <p key={i} className="text-[15px] leading-relaxed text-white/65">{para}</p>
+                  <p key={i} className="text-[15px] leading-relaxed text-white/65">{renderInlineLinks(para, { seen: linkedOnce, locale: params.locale, className: 'text-[#4FC3D0] underline underline-offset-2' })}</p>
                 ))}
               </div>
               {service.technicalDeepDive.statsTable && (
@@ -263,6 +277,59 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
           </div>
         </div>
       </section>
+
+      {/* Data table (optional) */}
+      {service.dataTable && (
+        <Section eyebrow={isEs ? 'Opciones' : 'Options'} title={service.dataTable.heading} className="pt-0 md:pt-0">
+          {service.dataTable.intro && (
+            <p data-reveal className="mb-8 max-w-3xl text-[15px] leading-[1.75] text-[#0B0F14]/65">{service.dataTable.intro}</p>
+          )}
+          <div className={`${card} overflow-hidden`}>
+            <div className="hidden gap-4 border-b border-[#E6EAF1] bg-[#F3F5FA] px-6 py-3 md:grid md:grid-cols-12">
+              {service.dataTable.header.map((h, i) => (
+                <div key={i} className={`${i === 0 ? 'md:col-span-3' : 'md:col-span-4'} font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B0F14]/50`}>{h}</div>
+              ))}
+            </div>
+            {service.dataTable.rows.map((row, i) => (
+              <div key={i} className="grid grid-cols-1 gap-y-2 border-b border-[#E6EAF1] px-5 py-5 last:border-b-0 md:grid-cols-12 md:gap-4 md:px-6">
+                {row.map((cell, j) => (
+                  <div key={j} className={`${j === 0 ? 'md:col-span-3 font-medium text-[#0B0F14]' : 'md:col-span-4 text-[#0B0F14]/65'} text-[13.5px] leading-relaxed`}>{cell}</div>
+                ))}
+              </div>
+            ))}
+          </div>
+          {service.dataTable.footer?.map((para, i) => (
+            <p key={i} data-reveal className="mt-6 max-w-3xl text-[14px] leading-relaxed text-[#0B0F14]/60">{para}</p>
+          ))}
+        </Section>
+      )}
+
+      {/* Checklist (optional) */}
+      {service.checklist && (
+        <Section eyebrow={isEs ? 'Lista de Verificación' : 'Checklist'} title={service.checklist.heading} className="pt-0 md:pt-0">
+          {service.checklist.intro && (
+            <p data-reveal className="mb-10 max-w-3xl text-[15px] leading-[1.75] text-[#0B0F14]/65">{service.checklist.intro}</p>
+          )}
+          <CardGrid cols={2}>
+            {service.checklist.groups.map((group, i) => (
+              <div key={i} data-reveal className={`${card} p-7 md:p-8`}>
+                <h3 className="mb-5 text-[1.05rem] font-medium leading-snug tracking-[-0.02em]">{group.leadIn}</h3>
+                <ul className="space-y-3">
+                  {group.items.map((item, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6F7B]" />
+                      <span className="text-[13.5px] leading-relaxed text-[#0B0F14]/65">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </CardGrid>
+          {service.checklist.footer?.map((para, i) => (
+            <p key={i} data-reveal className="mt-8 max-w-3xl text-[14px] leading-relaxed text-[#0B0F14]/60">{para}</p>
+          ))}
+        </Section>
+      )}
 
       {/* Trust */}
       <Section eyebrow={isEs ? 'Confianza' : 'Trust'} title={service.trustSection.heading}>
@@ -292,7 +359,7 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
           {service.relatedServices.map((rel) => {
             const RelIcon = SERVICE_ICONS[rel.slug] || Package;
             return (
-              <Link key={rel.slug} href={`/services/${rel.slug}` as any} data-reveal className={`${card} group flex flex-col gap-5 p-7 transition-colors duration-300 hover:border-[#4FC3D0]`}>
+              <Link key={rel.slug} href={`/services/${rel.slug}` as any} locale={linkLocale as never} data-reveal className={`${card} group flex flex-col gap-5 p-7 transition-colors duration-300 hover:border-[#4FC3D0]`}>
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F5FA] text-[#0B6F7B]">
                   <RelIcon className="h-5 w-5" />
                 </div>
@@ -313,7 +380,7 @@ export default function ServiceDetailPage({ params }: { params: { locale: string
         eyebrow={isEs ? 'Servicios B2B' : 'B2B Services'}
         title={isEs ? '¿Listo para Comenzar?' : 'Ready to Get Started?'}
         description={isEs ? 'Póngase en contacto con nuestro equipo B2B a través de WhatsApp o correo electrónico para analizar sus requisitos. Respondemos a todas las consultas en 1 día hábil.' : 'Contact our B2B team via WhatsApp or email to discuss your requirements. We respond to all qualified inquiries within 1 business day.'}
-        primary={{ label: service.hero.ctaText, href: `https://wa.me/18433307365?text=${encodeURIComponent(service.hero.ctaMsg)}`, external: true }}
+        primary={{ label: service.hero.ctaText, href: `https://wa.me/18433307365?text=${encodeURIComponent(service.hero.ctaMsg)}`, external: true, event: { name: 'whatsapp_click', linkType: 'whatsapp_band' } }}
       />
     </PageShell>
   );

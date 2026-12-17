@@ -26,7 +26,7 @@ const launchSupport: ServiceContent = {
   intro: {
     heading: 'What Launch Support Actually Includes',
     body: [
-      'Launch support is advisory work, not a done-for-you build. We do not create your brand, build your website, or run your marketing. What we do is help you make the decisions that are expensive to get wrong, and then set up the supply relationship that everything else depends on.',
+      'Launch support is advisory work, not a done-for-you build. We do not create your brand, build your website, or run your advertising as part of this program. Those are separate services. What we do is help you make the decisions that are expensive to get wrong, and then set up the supply relationship that everything else depends on.',
       'The engagement covers five areas. Market entry strategy, where we look at your business type, location, existing client base and available capital, then recommend direct wholesale, dropship-first, or a hybrid. Product selection, identifying the compounds most likely to move in your specific segment, typically an opening catalog of 5 to 15 compounds. Pricing architecture, working through your real cost structure including product cost, logistics and documentation overhead.',
       'Compliance framework setup puts the research-use documentation, chain-of-custody process and client attestation steps in place before your first order ships, not after. Client acquisition planning identifies the B2B segments worth your time, builds the positioning for outreach, and sets a 90-day target. You run the outreach; we give you the strategy and the materials.',
       'You finish the program with a verified wholesale account, a pricing tier, and product you can sell. The program is available to licensed professionals and qualified research entities, including medical spas, wellness clinics, compounding pharmacies, licensed distributors, functional medicine practices and anti-aging practices. It is not available to unlicensed individuals or to general entrepreneurs without a qualifying professional operating entity.',
@@ -221,7 +221,7 @@ const launchSupport: ServiceContent = {
     },
     {
       q: 'Do you help with marketing or digital presence?',
-      a: 'Launch support covers positioning strategy and the client acquisition framework. For website build, SEO, and digital infrastructure, our website development service is the right program. Many operators run the two together.',
+      a: 'Launch support covers positioning strategy and the client acquisition framework. For website build and digital infrastructure, our website development service is the right program. For ongoing search and AI visibility work, our [peptide SEO, GEO and AEO service](/services/seo-geo-aeo) is the right one. For paid advertising on Meta, Google and TikTok, our peptide advertising service is the right one. Many operators run two of these together.',
     },
     {
       q: 'What is the difference between launch support and fulfillment consulting?',

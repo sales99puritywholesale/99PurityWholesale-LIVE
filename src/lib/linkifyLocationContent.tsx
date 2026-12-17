@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@/i18n/routing';
+import { Link, routing } from '@/i18n/routing';
 import productsData from '@/data/products.json';
 import locationsData from '@/data/locations.json';
 import citiesData from '@/data/cities.json';
@@ -44,6 +44,8 @@ interface LinkifyOptions {
   excludeTerms?: string[];
   /** Max number of links to insert into this block of text. */
   maxLinks?: number;
+  /** Current locale. Passed to next-intl's Link so Spanish pages link to Spanish destinations. */
+  locale?: string;
   /**
    * Hrefs already linked elsewhere on this page (product cards, "Cities We Serve"
    * grid, "Nearby Areas" grid, an earlier paragraph, etc). Shared and mutated across
@@ -60,7 +62,11 @@ interface LinkifyOptions {
  * already linked elsewhere on the page (via usedHrefs) to avoid duplicate on-page links.
  */
 export function linkifyText(text: string, opts: LinkifyOptions = {}): React.ReactNode {
-  const { excludeTerms = [], maxLinks = 5, usedHrefs } = opts;
+  const { excludeTerms = [], maxLinks = 5, usedHrefs, locale } = opts;
+  // localePrefix is 'as-needed', so the default locale's URLs carry no prefix.
+  // Passing locale="en" explicitly would emit /en/... and force a 308 redirect
+  // on every English link, so the prop is only set for non-default locales.
+  const linkLocale = locale && locale !== routing.defaultLocale ? locale : undefined;
   if (!text) return text;
 
   // Handle explicit markdown links [label](url) first
@@ -74,10 +80,19 @@ export function linkifyText(text: string, opts: LinkifyOptions = {}): React.Reac
             const [, label, rawHref] = match;
             const href = rawHref.replace(/^https?:\/\/99puritywholesale\.com/, '');
             const isExternal = href.startsWith('http');
+            // Already linked elsewhere on this page: keep the words, drop the duplicate
+            // link, so one page never points at the same destination twice.
+            if (!isExternal && usedHrefs?.has(href)) {
+              return <React.Fragment key={i}>{label}</React.Fragment>;
+            }
+            // Register explicit links too, so the automatic pass below never links the
+            // same destination a second time elsewhere on the page.
+            if (!isExternal) usedHrefs?.add(href);
             return (
               <Link
                 key={i}
                 href={href}
+                locale={linkLocale as never}
                 {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="text-[#13a7b7] hover:underline font-semibold"
               >
@@ -127,7 +142,7 @@ export function linkifyText(text: string, opts: LinkifyOptions = {}): React.Reac
   matches.forEach((m, i) => {
     if (m.start > cursor) nodes.push(text.slice(cursor, m.start));
     nodes.push(
-      <Link key={`${m.href}-${i}`} href={m.href} className="text-[#13a7b7] hover:underline font-semibold">
+      <Link key={`${m.href}-${i}`} href={m.href} locale={linkLocale as never} className="text-[#13a7b7] hover:underline font-semibold">
         {m.term}
       </Link>
     );

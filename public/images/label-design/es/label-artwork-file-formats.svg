@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t4 d4" width="960" height="440">
+  <title id="t4">Tabla de formatos de archivo de arte de etiqueta y sus usos</title>
+  <desc id="d4">Cuatro filas. AI, EPS y SVG son formatos vectoriales editables que se usan para cambiar el arte más adelante. PDF es el formato listo para imprenta que abre una imprenta. Cada fila indica para qué sirve el formato y quién lo usa normalmente.</desc>
+  <rect width="960" height="440" fill="#FFFFFF"/>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+    <text x="60" y="52" font-size="17" font-weight="600">Para qué sirve cada formato</text>
+
+    <g font-size="11" opacity="0.5" letter-spacing="1.2">
+      <text x="60" y="94">FORMATO</text>
+      <text x="200" y="94">TIPO</text>
+      <text x="400" y="94">SE USA PARA</text>
+      <text x="740" y="94">LO ABRE</text>
+    </g>
+    <line x1="60" y1="106" x2="900" y2="106" stroke="#0B0F14" stroke-width="1.4" opacity="0.35"/>
+
+    <g font-size="13.5">
+      <text x="60" y="146" font-weight="600">AI</text>
+      <text x="200" y="146" opacity="0.7">Vectorial editable</text>
+      <text x="400" y="146" opacity="0.7">Archivo maestro de trabajo del arte</text>
+      <text x="740" y="146" opacity="0.7">Usted o un diseñador</text>
+      <line x1="60" y1="170" x2="900" y2="170" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="206" font-weight="600">EPS</text>
+      <text x="200" y="206" opacity="0.7">Vectorial editable</text>
+      <text x="400" y="206" opacity="0.7">Intercambio con software de impresión antiguo</text>
+      <text x="740" y="206" opacity="0.7">Una imprenta o diseñador</text>
+      <line x1="60" y1="230" x2="900" y2="230" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="266" font-weight="600">SVG</text>
+      <text x="200" y="266" opacity="0.7">Vectorial editable</text>
+      <text x="400" y="266" opacity="0.7">Uso del mismo arte en web y pantalla</text>
+      <text x="740" y="266" opacity="0.7">Usted o un desarrollador</text>
+      <line x1="60" y1="290" x2="900" y2="290" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="326" font-weight="600" fill="#0B6F7B">PDF</text>
+      <text x="200" y="326" opacity="0.7">Listo para imprenta</text>
+      <text x="400" y="326" opacity="0.7">Producción, con troquel, sangrado y corte</text>
+      <text x="740" y="326" opacity="0.7">Su imprenta</text>
+      <line x1="60" y1="350" x2="900" y2="350" stroke="#0B0F14" stroke-width="1.4" opacity="0.35"/>
+    </g>
+
+    <text x="60" y="384" font-size="12.5" opacity="0.6">El arte vectorial se construye con formas en lugar de píxeles, así que se escala a cualquier tamaño sin perder nitidez.</text>
+    <text x="60" y="406" font-size="12.5" opacity="0.6">Las imprentas difieren, así que la suya todavía puede pedir algo concreto. Preguntárselo pronto sale más barato que tarde.</text>
+  </g>
+</svg>

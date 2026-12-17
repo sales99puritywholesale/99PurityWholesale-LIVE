@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t1 d1" width="960" height="520">
+  <title id="t1">Diagrama de una etiqueta de vial de péptidos que muestra la línea de corte, el área de sangrado y el margen seguro</title>
+  <desc id="d1">Una etiqueta de vial rectangular genérica. Un contorno discontinuo exterior marca el sangrado, donde el arte del fondo se extiende más allá del corte. Una línea continua interior marca el corte, donde se supone que cae la cuchilla. Una línea punteada más interior marca el margen seguro, dentro del cual se mantiene todo el contenido importante.</desc>
+  <rect width="960" height="520" fill="#FFFFFF"/>
+
+  <rect x="150" y="96" width="520" height="300" fill="#0B6F7B" opacity="0.10"/>
+  <rect x="150" y="96" width="520" height="300" fill="none" stroke="#0B6F7B" stroke-width="1.5" stroke-dasharray="7 5"/>
+
+  <rect x="174" y="120" width="472" height="252" fill="#0B6F7B" opacity="0.16"/>
+  <rect x="174" y="120" width="472" height="252" fill="none" stroke="#0B0F14" stroke-width="2"/>
+
+  <rect x="210" y="156" width="400" height="180" fill="none" stroke="#0B0F14" stroke-width="1.2" stroke-dasharray="2 5" opacity="0.6"/>
+
+  <rect x="234" y="180" width="150" height="11" rx="2" fill="#0B0F14" opacity="0.75"/>
+  <rect x="234" y="202" width="96" height="8" rx="2" fill="#0B0F14" opacity="0.35"/>
+  <rect x="234" y="236" width="210" height="7" rx="2" fill="#0B0F14" opacity="0.25"/>
+  <rect x="234" y="252" width="176" height="7" rx="2" fill="#0B0F14" opacity="0.25"/>
+  <rect x="234" y="290" width="128" height="7" rx="2" fill="#0B0F14" opacity="0.2"/>
+  <rect x="470" y="180" width="118" height="62" rx="3" fill="none" stroke="#0B0F14" stroke-width="1.2" opacity="0.4"/>
+  <g fill="#0B0F14" opacity="0.5">
+    <rect x="482" y="192" width="3" height="38"/><rect x="489" y="192" width="2" height="38"/>
+    <rect x="495" y="192" width="4" height="38"/><rect x="503" y="192" width="2" height="38"/>
+    <rect x="509" y="192" width="3" height="38"/><rect x="516" y="192" width="5" height="38"/>
+    <rect x="525" y="192" width="2" height="38"/><rect x="531" y="192" width="3" height="38"/>
+    <rect x="538" y="192" width="2" height="38"/><rect x="544" y="192" width="4" height="38"/>
+    <rect x="552" y="192" width="2" height="38"/><rect x="558" y="192" width="3" height="38"/>
+    <rect x="565" y="192" width="4" height="38"/><rect x="573" y="192" width="2" height="38"/>
+  </g>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <g stroke="#0B0F14" stroke-width="1" opacity="0.45">
+      <line x1="150" y1="96" x2="700" y2="72"/>
+      <line x1="174" y1="372" x2="700" y2="420"/>
+      <line x1="210" y1="336" x2="700" y2="320"/>
+    </g>
+    <g fill="#0B0F14">
+      <text x="712" y="68" font-size="17" font-weight="600">Sangrado</text>
+      <text x="712" y="90" font-size="12.5" opacity="0.6">El arte del fondo se extiende</text>
+      <text x="712" y="107" font-size="12.5" opacity="0.6">más allá del corte, para que una</text>
+      <text x="712" y="124" font-size="12.5" opacity="0.6">desviación corte sobre color.</text>
+
+      <text x="712" y="316" font-size="17" font-weight="600">Margen seguro</text>
+      <text x="712" y="338" font-size="12.5" opacity="0.6">El contenido importante queda</text>
+      <text x="712" y="355" font-size="12.5" opacity="0.6">dentro, y nada se cercena.</text>
+
+      <text x="712" y="416" font-size="17" font-weight="600">Corte</text>
+      <text x="712" y="438" font-size="12.5" opacity="0.6">La línea donde se supone que</text>
+      <text x="712" y="455" font-size="12.5" opacity="0.6">cae la cuchilla.</text>
+    </g>
+    <text x="150" y="440" font-size="12" fill="#0B0F14" opacity="0.45">Ejemplo genérico. No es la etiqueta de un cliente.</text>
+  </g>
+</svg>

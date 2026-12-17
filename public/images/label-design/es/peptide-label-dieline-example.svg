@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t2 d2" width="960" height="520">
+  <title id="t2">Ejemplo de troquel para una etiqueta de vial de péptidos</title>
+  <desc id="d2">Dos formas de etiqueta genéricas dibujadas como trayectorias de corte en su propia capa. La primera es una etiqueta envolvente con esquinas redondeadas. La segunda lleva una pestaña para un sello de seguridad. Ambas muestran la trayectoria de corte por separado del arte al que se aplicará.</desc>
+  <rect width="960" height="520" fill="#FFFFFF"/>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+    <text x="60" y="56" font-size="17" font-weight="600">Capa de troquel</text>
+    <text x="60" y="78" font-size="13" opacity="0.6">La trayectoria de corte, dibujada al tamaño y la forma finales, en una capa propia.</text>
+  </g>
+
+  <g>
+    <rect x="60" y="130" width="360" height="190" rx="18" fill="#0B6F7B" opacity="0.08"/>
+    <rect x="60" y="130" width="360" height="190" rx="18" fill="none" stroke="#0B6F7B" stroke-width="2.2"/>
+    <line x1="366" y1="130" x2="366" y2="320" stroke="#0B6F7B" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+    <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+      <text x="60" y="352" font-size="14" font-weight="600">Etiqueta envolvente, esquinas redondeadas</text>
+      <text x="60" y="372" font-size="12.5" opacity="0.6">La línea discontinua es el solape, donde la</text>
+      <text x="60" y="390" font-size="12.5" opacity="0.6">etiqueta se encuentra consigo misma en el vial.</text>
+    </g>
+  </g>
+
+  <g>
+    <path d="M 540 130 H 840 A 18 18 0 0 1 858 148 V 302 A 18 18 0 0 1 840 320 H 540 A 18 18 0 0 1 522 302 V 254 H 498 A 10 10 0 0 1 488 244 V 206 A 10 10 0 0 1 498 196 H 522 V 148 A 18 18 0 0 1 540 130 Z" fill="#0B6F7B" opacity="0.08"/>
+    <path d="M 540 130 H 840 A 18 18 0 0 1 858 148 V 302 A 18 18 0 0 1 840 320 H 540 A 18 18 0 0 1 522 302 V 254 H 498 A 10 10 0 0 1 488 244 V 206 A 10 10 0 0 1 498 196 H 522 V 148 A 18 18 0 0 1 540 130 Z" fill="none" stroke="#0B6F7B" stroke-width="2.2"/>
+    <line x1="522" y1="196" x2="522" y2="254" stroke="#0B0F14" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/>
+    <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+      <text x="488" y="352" font-size="14" font-weight="600">Etiqueta con pestaña de sello de seguridad</text>
+      <text x="488" y="372" font-size="12.5" opacity="0.6">La pestaña forma parte de la trayectoria de corte, así</text>
+      <text x="488" y="390" font-size="12.5" opacity="0.6">que la forma queda fijada antes de imprimir nada.</text>
+    </g>
+  </g>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+    <text x="60" y="446" font-size="12.5" opacity="0.6">Sin troquel la imprenta resuelve la forma por su cuenta. Con él, el corte coincide con lo que usted aprobó.</text>
+    <text x="60" y="470" font-size="12" opacity="0.45">Ejemplos genéricos. No es arte de clientes.</text>
+  </g>
+</svg>

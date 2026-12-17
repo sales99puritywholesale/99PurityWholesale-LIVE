@@ -201,7 +201,7 @@ const websiteDevelopment: ServiceContent = {
     },
     {
       q: 'Do you handle SEO as part of the development?',
-      a: 'Yes. SEO is implemented alongside development rather than afterward. That includes technical SEO covering site structure, metadata, canonical URLs, sitemap and robots configuration, schema markup, Core Web Vitals work, and on-page SEO for your target keyword set. Post-launch, ongoing SEO is available as a separate engagement.',
+      a: 'Yes. SEO is implemented alongside development rather than afterward. That includes technical SEO covering site structure, metadata, canonical URLs, sitemap and robots configuration, schema markup, Core Web Vitals work, and on-page SEO for your target keyword set. Post-launch, ongoing SEO is available as a separate engagement, covered by our [peptide SEO, GEO and AEO service](/services/seo-geo-aeo).',
     },
     {
       q: 'Will the site be compliant with research-use-only requirements?',

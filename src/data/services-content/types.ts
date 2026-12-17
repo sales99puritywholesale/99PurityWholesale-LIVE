@@ -33,6 +33,26 @@ export interface ServiceTableRow {
   value: string;
 }
 
+export interface ServiceChecklistGroup {
+  leadIn: string;
+  items: string[];
+}
+
+export interface ServiceChecklist {
+  heading: string;
+  intro?: string;
+  groups: ServiceChecklistGroup[];
+  footer?: string[];
+}
+
+export interface ServiceDataTable {
+  heading: string;
+  intro?: string;
+  header: string[];
+  rows: string[][];
+  footer?: string[];
+}
+
 export interface ServiceContent {
   slug: string;
   meta: {
@@ -69,6 +89,8 @@ export interface ServiceContent {
     body: string[];
     statsTable?: ServiceTableRow[];
   };
+  dataTable?: ServiceDataTable;
+  checklist?: ServiceChecklist;
   trustSection: {
     heading: string;
     points: string[];

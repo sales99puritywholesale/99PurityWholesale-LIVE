@@ -4,6 +4,7 @@ import websiteDevelopment from './website-development';
 import salesDistribution from './sales-distribution';
 import privateLabel from './private-label';
 import fulfillmentConsulting from './fulfillment-consulting';
+import paymentProcessing from './payment-processing';
 import servicesRegistryEs from './es';
 import type { ServiceContent } from './types';
 
@@ -14,6 +15,7 @@ const servicesRegistry: Record<string, ServiceContent> = {
   'sales-distribution': salesDistribution,
   'private-label': privateLabel,
   'fulfillment-consulting': fulfillmentConsulting,
+  'payment-processing': paymentProcessing,
 };
 
 export function getServiceByLocale(slug: string, locale: string = 'en'): ServiceContent | undefined {

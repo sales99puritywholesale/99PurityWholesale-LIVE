@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t4 d4" width="960" height="440">
+  <title id="t4">Table of label artwork file formats and their uses</title>
+  <desc id="d4">Four rows. AI, EPS and SVG are editable vector formats used for changing artwork later. PDF is the print-ready format a printer opens. Each row states what the format is for and who normally uses it.</desc>
+  <rect width="960" height="440" fill="#FFFFFF"/>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#0B0F14">
+    <text x="60" y="52" font-size="17" font-weight="600">Which format does what</text>
+
+    <g font-size="11" opacity="0.5" letter-spacing="1.4">
+      <text x="60" y="94">FORMAT</text>
+      <text x="200" y="94">TYPE</text>
+      <text x="400" y="94">USED FOR</text>
+      <text x="720" y="94">OPENED BY</text>
+    </g>
+    <line x1="60" y1="106" x2="900" y2="106" stroke="#0B0F14" stroke-width="1.4" opacity="0.35"/>
+
+    <g font-size="14">
+      <text x="60" y="146" font-weight="600">AI</text>
+      <text x="200" y="146" opacity="0.7">Editable vector</text>
+      <text x="400" y="146" opacity="0.7">Master working file for the artwork</text>
+      <text x="720" y="146" opacity="0.7">You or a designer</text>
+      <line x1="60" y1="170" x2="900" y2="170" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="206" font-weight="600">EPS</text>
+      <text x="200" y="206" opacity="0.7">Editable vector</text>
+      <text x="400" y="206" opacity="0.7">Exchange with older print software</text>
+      <text x="720" y="206" opacity="0.7">A printer or designer</text>
+      <line x1="60" y1="230" x2="900" y2="230" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="266" font-weight="600">SVG</text>
+      <text x="200" y="266" opacity="0.7">Editable vector</text>
+      <text x="400" y="266" opacity="0.7">Web and screen use of the same artwork</text>
+      <text x="720" y="266" opacity="0.7">You or a developer</text>
+      <line x1="60" y1="290" x2="900" y2="290" stroke="#0B0F14" stroke-width="1" opacity="0.12"/>
+
+      <text x="60" y="326" font-weight="600" fill="#0B6F7B">PDF</text>
+      <text x="200" y="326" opacity="0.7">Print-ready</text>
+      <text x="400" y="326" opacity="0.7">Production, with dieline, bleed and trim</text>
+      <text x="720" y="326" opacity="0.7">Your printer</text>
+      <line x1="60" y1="350" x2="900" y2="350" stroke="#0B0F14" stroke-width="1.4" opacity="0.35"/>
+    </g>
+
+    <text x="60" y="384" font-size="12.5" opacity="0.6">Vector artwork is built from shapes rather than pixels, so it scales to any size without going blurry.</text>
+    <text x="60" y="406" font-size="12.5" opacity="0.6">Printers differ, so yours may still ask for something specific. Asking them early is cheaper than asking late.</text>
+  </g>
+</svg>

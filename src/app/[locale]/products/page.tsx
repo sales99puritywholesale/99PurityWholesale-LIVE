@@ -49,6 +49,9 @@ const getCategoryIcon = (id: string) => {
 };
 
 export default async function ProductsPage({ params: { locale } }: { params: { locale: string } }) {
+  // localePrefix is 'as-needed': a server component that passes no locale leaves a
+  // Spanish page linking at the English URL, and locale="en" would 308-redirect.
+  const linkLocale = locale === 'es' ? locale : undefined;
   const t = await getTranslations({ locale, namespace: 'ProductsIndex' });
 
   const categoryIds = [
@@ -124,7 +127,7 @@ export default async function ProductsPage({ params: { locale } }: { params: { l
       >
         <RevealGroup className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((cat) => (
-            <Link key={cat.id} data-reveal href={`/products/${cat.id}`} id={cat.id} className={`${card} group flex min-h-[320px] scroll-mt-32 flex-col justify-between p-7 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(11,15,20,0.08)] md:p-8`}>
+            <Link key={cat.id} data-reveal href={`/products/${cat.id}`} locale={linkLocale as never} id={cat.id} className={`${card} group flex min-h-[320px] scroll-mt-32 flex-col justify-between p-7 transition-shadow duration-500 hover:shadow-[0_24px_60px_rgba(11,15,20,0.08)] md:p-8`}>
               <div>
                 <div className="mb-6 flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F5FA] text-[#0B6F7B]">
@@ -159,6 +162,7 @@ export default async function ProductsPage({ params: { locale } }: { params: { l
         description="Access tiered pricing, verified purity, and priority domestic fulfillment for your research institution or clinical practice."
         primary={{ label: 'WhatsApp Sales', href: 'https://wa.me/18433307365', external: true }}
         secondary={{ label: 'Wholesale Application', href: '/wholesale-application' }}
+        locale={linkLocale}
       />
     </PageShell>
   );

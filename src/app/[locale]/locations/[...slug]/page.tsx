@@ -8,6 +8,7 @@ import { getTranslations } from 'next-intl/server';
 import FaqSection from '@/components/shared/FaqSection';
 import { PageShell, PageHero, Section, CardGrid, PillButton, WRAP, SECTION, card } from '@/components/home/page-kit';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import TrackedLink from '@/components/analytics/TrackedLink';
 import UnitedStatesHubContent from '@/components/locations/UnitedStatesHubContent';
 import DelawareContent from '@/components/locations/DelawareContent';
 import { getUsFaqs } from '@/data/usFaqs';
@@ -19,6 +20,24 @@ import { linkifyText } from '@/lib/linkifyLocationContent';
 import { getLocalizedLocation } from '@/lib/locationTranslations';
 
 // Pinned to the 1 hour this route had before the layout was raised to 2 days.
+/**
+ * Compounds named in the catalogue grid whose label does not equal any product's
+ * name exactly, mapped to the page they should open.
+ *
+ * Only unambiguous cases belong here. A compound with no entry and no exact match
+ * renders as plain text rather than linking: it previously fell back to /products,
+ * which sent a reader who clicked a compound name to the full catalogue instead.
+ *
+ * Deliberately absent, because each has more than one real product page and picking
+ * one is a merchandising decision rather than a code fix:
+ *   CJC-1295  -> cjc-1295-dac, cjc-1295-no-dac, cjc-1295-ipam and six more; DAC and
+ *                no-DAC are not interchangeable
+ *   GHRP-2    -> ghrp-2-10mg (vial) or ghrp-2-spray
+ */
+const COMPOUND_ALIASES: Record<string, string> = {
+  Thymalin: 'thymalin-thymulin',
+};
+
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
@@ -102,6 +121,10 @@ export default async function LocationTemplatePage({ params }: { params: { local
   const t = await getTranslations({ locale: params.locale, namespace: 'LocationDetail' });
   const homeT = await getTranslations({ locale: params.locale, namespace: 'Index' });
   const isEs = params.locale === 'es';
+  // localePrefix is 'as-needed': passing locale="en" emits /en/... and forces a 308,
+  // while passing nothing leaves a Spanish page linking at the English URL. So the prop
+  // is set for Spanish only, and every <Link> on this page must pass it.
+  const linkLocale = isEs ? params.locale : undefined;
   
   const isCity = params.slug.length === 3;
   const targetSlug = params.slug[params.slug.length - 1];
@@ -156,12 +179,19 @@ export default async function LocationTemplatePage({ params }: { params: { local
   const localePrefix = params.locale === 'en' ? '' : `${params.locale}/`;
   const isNationalHub = location.city === location.region;
 
+  // New Hampshire is scoped out of the shared buyer-class wording and the Offer catalog
+  // below. Both are gated for that page, and editing the shared values would change the
+  // other 50 state pages, which is an owner decision rather than a page change.
+  const isGatedSchemaState = location.slug === 'new-hampshire';
+
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: '99 Purity Wholesale',
     url: `${baseUrl}/${localePrefix}locations/${params.slug.join('/')}`,
-    description: isNationalHub
+    description: isGatedSchemaState
+      ? `Wholesale research peptide supplier serving registered US businesses in ${location.city}, United States. Supplied for in-vitro laboratory research only.`
+      : isNationalHub
       ? 'Wholesale research-grade peptide supplier serving licensed professionals nationwide across the United States.'
       : `Wholesale research-grade peptide supplier serving licensed professionals in ${location.city}, United States.`,
     areaServed: isNationalHub
@@ -172,7 +202,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
           containedInPlace: { '@type': 'Country', name: 'United States' },
         },
     knowsAbout: location.localKeywords,
-    hasOfferCatalog: {
+    ...(isGatedSchemaState ? {} : { hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `Wholesale Peptides ${location.city}`,
       itemListElement: (location.popularProducts || []).map((p: any) => {
@@ -186,10 +216,33 @@ export default async function LocationTemplatePage({ params }: { params: { local
           },
         };
       }),
-    },
+    } }),
   };
 
-  const trustBadges = location.slug === 'delaware'
+  // Page-scoped WebPage node. Added for New Hampshire only; adding it to the shared
+  // template would introduce a new node on all 51 state pages.
+  const webPageSchema = isGatedSchemaState
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${baseUrl}/${localePrefix}locations/${params.slug.join('/')}#webpage`,
+        url: `${baseUrl}/${localePrefix}locations/${params.slug.join('/')}`,
+        name: /99 Purity/i.test(locData.metaTitle) ? locData.metaTitle : `${locData.metaTitle} | 99 Purity Wholesale`,
+        description: locData.metaDesc,
+        inLanguage: params.locale === 'es' ? 'es-ES' : 'en-US',
+        isPartOf: { '@id': `${baseUrl}/#website` },
+      }
+    : null;
+
+  const trustBadges = location.slug === 'new-hampshire'
+    ? (isEs
+        ? ['🇺🇸 Sintetizado en EE. UU.', 'Solo Cuentas B2B', 'Solo Investigación', 'Envío en 1 a 2 Días, Llega en 2 a 4']
+        : ['U.S. Synthesized', 'B2B Accounts Only', 'Research Use Only', 'Ships in 1 to 2 Days, Arrives in 2 to 4'])
+    : location.slug === 'nevada'
+    ? (isEs
+        ? ['🇺🇸 Sintetizado en EE. UU.', 'Solo Cuentas B2B', 'Solo Investigación', 'Envío en 1 a 2 Días, Llega en 2 a 4']
+        : ['🇺🇸 U.S. Synthesized', 'B2B Accounts Only', 'Research Use Only', 'Ships in 1 to 2 Days, Arrives in 2 to 4'])
+    : location.slug === 'delaware'
     ? (isEs
         ? ['🇺🇸 Envíos en EE. UU.', 'COA de Lote', 'Cuentas B2B', 'Solo Investigación']
         : ['🇺🇸 U.S. Domestic Fulfillment', 'Lot-Specific COA', 'Verified B2B Accounts', 'Research Use Only'])
@@ -207,6 +260,12 @@ export default async function LocationTemplatePage({ params }: { params: { local
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
+      {webPageSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        />
+      )}
 
       <BreadcrumbSchema items={[
         { name: t('home'), item: params.locale === 'en' ? baseUrl : `${baseUrl}/${params.locale}` },
@@ -223,19 +282,19 @@ export default async function LocationTemplatePage({ params }: { params: { local
       {/* Breadcrumb */}
       <div className={`${WRAP} pt-4 md:pt-6`}>
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B0F14]/45">
-          <Link href="/" className={crumb}>{t('home')}</Link>
+          <Link href="/" locale={linkLocale as never} className={crumb}>{t('home')}</Link>
           <span>/</span>
-          <Link href="/locations" className={crumb}>{t('locations')}</Link>
+          <Link href="/locations" locale={linkLocale as never} className={crumb}>{t('locations')}</Link>
           <span>/</span>
           {location.city !== location.region ? (
             <>
-              <Link href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}`} className={crumb}>
+              <Link href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}`} locale={linkLocale as never} className={crumb}>
                 {translatedRegion}
               </Link>
               <span>/</span>
               {isCity && (
                 <>
-                  <Link href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}/${location.stateSlug}`} className={crumb}>
+                  <Link href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}/${location.stateSlug}`} locale={linkLocale as never} className={crumb}>
                     {location.state}
                   </Link>
                   <span>/</span>
@@ -259,7 +318,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
               <span>{t('requestPricing')}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4FC3D0] text-[#0B0F14] transition-transform duration-300 group-hover:-rotate-45"><ArrowRight className="h-3.5 w-3.5" /></span>
             </a>
-            <PillButton href="/products" variant="outline">{t('exploreCatalog')}</PillButton>
+            <PillButton href="/products" locale={linkLocale} variant="outline">{t('exploreCatalog')}</PillButton>
           </>
         }
       />
@@ -294,11 +353,11 @@ export default async function LocationTemplatePage({ params }: { params: { local
                   {t('contactTitle', { city: location.city })}
                 </h2>
                 <div className="space-y-4 text-[15px] leading-[1.75] text-[#0B0F14]/65">
-                  <p className="text-[#0B0F14]/85">{linkifyText(locData.bodyP1, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}</p>
-                  <p>{linkifyText(locData.bodyP2, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}</p>
-                  <p>{linkifyText(locData.bodyP3, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}</p>
-                  {locData.bodyP4 && <p>{linkifyText(locData.bodyP4, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}</p>}
-                  {locData.bodyP5 && <p>{linkifyText(locData.bodyP5, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}</p>}
+                  <p className="text-[#0B0F14]/85">{linkifyText(locData.bodyP1, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}</p>
+                  <p>{linkifyText(locData.bodyP2, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}</p>
+                  <p>{linkifyText(locData.bodyP3, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}</p>
+                  {locData.bodyP4 && <p>{linkifyText(locData.bodyP4, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}</p>}
+                  {locData.bodyP5 && <p>{linkifyText(locData.bodyP5, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}</p>}
                 </div>
               </div>
 
@@ -324,6 +383,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                         <Link
                           key={idx}
                           href={href}
+                          locale={linkLocale as never}
                           className="group flex items-center justify-between gap-3 rounded-[1rem] border border-[#E6EAF1] bg-[#F3F5FA] p-5 transition-colors duration-300 hover:border-[#4FC3D0] hover:bg-white"
                         >
                           <div>
@@ -338,7 +398,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                     })}
                   </div>
                   <div className="mt-8 border-t border-[#E6EAF1] pt-6">
-                    <Link href="/products" className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0B6F7B] transition-colors hover:text-[#0B0F14]">
+                    <Link href="/products" locale={linkLocale as never} className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0B6F7B] transition-colors hover:text-[#0B0F14]">
                       {t('viewCatalog')} <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -393,7 +453,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                           <h3 className="text-[15px] font-medium tracking-[-0.01em]">{cat.title}</h3>
                         </div>
                         <p className="text-[13.5px] leading-relaxed text-[#0B0F14]/65">
-                          {linkifyText(cat.body!, { excludeTerms: selfExcludeTerms, maxLinks: 3, usedHrefs: usedLinkHrefs })}
+                          {linkifyText(cat.body!, { excludeTerms: selfExcludeTerms, maxLinks: 3, usedHrefs: usedLinkHrefs, locale: params.locale })}
                         </p>
                       </div>
                     ))}
@@ -405,7 +465,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                     {isEs ? `Instituciones a las que Servimos en ${location.city}` : `Institutions Served in ${location.city}`}
                   </h3>
                   <p className="text-[15px] leading-[1.75] text-[#0B0F14]/70">
-                    {linkifyText(locData.institutionsServed, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs })}
+                    {linkifyText(locData.institutionsServed, { excludeTerms: selfExcludeTerms, usedHrefs: usedLinkHrefs, locale: params.locale })}
                   </p>
                 </div>
               )}
@@ -424,6 +484,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                       <Link
                         key={city.slug}
                         href={`/locations/${city.region.toLowerCase().replace(/ /g, '-')}/${city.stateSlug}/${city.slug}`}
+                        locale={linkLocale as never}
                         className="flex items-center gap-2 text-[14px] text-[#0B0F14]/65 transition-colors hover:text-[#0B6F7B]"
                       >
                         <MapPin className="h-3.5 w-3.5 text-[#4FC3D0]" />
@@ -451,7 +512,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                     {isEs ? `Logística Mayorista Prioritaria para ${location.city}` : `Priority Wholesale Logistics to ${location.city}`}
                   </h3>
                   <p className="text-[15px] leading-[1.75] text-[#0B0F14]/70">
-                    {linkifyText(locData.logisticsDetails, { excludeTerms: selfExcludeTerms, maxLinks: 3, usedHrefs: usedLinkHrefs })}
+                    {linkifyText(locData.logisticsDetails, { excludeTerms: selfExcludeTerms, maxLinks: 3, usedHrefs: usedLinkHrefs, locale: params.locale })}
                   </p>
                 </div>
               )}
@@ -520,17 +581,20 @@ export default async function LocationTemplatePage({ params }: { params: { local
                                 const matched = productsData.find(
                                   (p: any) => p.name.toLowerCase() === prodName.toLowerCase()
                                 );
+                                const aliasSlug = COMPOUND_ALIASES[prodName];
                                 const href = matched
                                   ? `/products/${matched.slug}`
-                                  : '/products';
-                                const alreadyLinkedElsewhere = usedProductGridHrefs.has(href);
-                                if (!alreadyLinkedElsewhere) usedProductGridHrefs.add(href);
+                                  : aliasSlug
+                                    ? `/products/${aliasSlug}`
+                                    : null;
+                                const alreadyLinkedElsewhere = href !== null && usedProductGridHrefs.has(href);
+                                if (href !== null && !alreadyLinkedElsewhere) usedProductGridHrefs.add(href);
                                 return (
                                   <span key={prodName} className="inline-flex items-center">
-                                    {alreadyLinkedElsewhere ? (
+                                    {href === null || alreadyLinkedElsewhere ? (
                                       <span className="font-medium">{prodName}</span>
                                     ) : (
-                                      <Link href={href} className="font-medium transition-colors hover:text-[#0B6F7B] hover:underline">
+                                      <Link href={href} locale={linkLocale as never} className="font-medium transition-colors hover:text-[#0B6F7B] hover:underline">
                                         {prodName}
                                       </Link>
                                     )}
@@ -575,14 +639,16 @@ export default async function LocationTemplatePage({ params }: { params: { local
                   </p>
 
                   <div className="space-y-3">
-                    <a
-                      href={`https://wa.me/18433307365?text=${encodeURIComponent(t('whatsappMsg', { city: location.city, state: location.state }))}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#4FC3D0] py-3.5 text-[13px] font-medium text-[#0B0F14] transition-colors hover:bg-[#6fd2dd]"
-                    >
-                      <Zap className="h-4 w-4" /> {t('whatsappCta')}
-                    </a>
+                    <TrackedLink href={`https://wa.me/18433307365?text=${encodeURIComponent(t('whatsappMsg', { city: location.city, state: location.state }))}`} eventName="whatsapp_click" linkType="whatsapp">
+                      <a
+                        href={`https://wa.me/18433307365?text=${encodeURIComponent(t('whatsappMsg', { city: location.city, state: location.state }))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#4FC3D0] py-3.5 text-[13px] font-medium text-[#0B0F14] transition-colors hover:bg-[#6fd2dd]"
+                      >
+                        <Zap className="h-4 w-4" /> {t('whatsappCta')}
+                      </a>
+                    </TrackedLink>
 
                     <div className="relative flex items-center py-1">
                       <div className="flex-grow border-t border-white/10"></div>
@@ -590,23 +656,29 @@ export default async function LocationTemplatePage({ params }: { params: { local
                       <div className="flex-grow border-t border-white/10"></div>
                     </div>
 
-                    <a
-                      href={`mailto:sales@99puritywholesale.com?subject=${encodeURIComponent(t('emailSubject', { city: location.city, state: location.state }))}`}
-                      className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/25 py-3.5 text-[13px] font-medium transition-colors hover:bg-white hover:text-[#0B0F14]"
-                    >
-                      <Mail className="h-4 w-4" /> {t('emailCta')}
-                    </a>
+                    <TrackedLink href={`mailto:sales@99puritywholesale.com?subject=${encodeURIComponent(t('emailSubject', { city: location.city, state: location.state }))}`} eventName="email_click" linkType="mailto">
+                      <a
+                        href={`mailto:sales@99puritywholesale.com?subject=${encodeURIComponent(t('emailSubject', { city: location.city, state: location.state }))}`}
+                        className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/25 py-3.5 text-[13px] font-medium transition-colors hover:bg-white hover:text-[#0B0F14]"
+                      >
+                        <Mail className="h-4 w-4" /> {t('emailCta')}
+                      </a>
+                    </TrackedLink>
                   </div>
 
                   <div className="mt-8 border-t border-white/10 pt-6 text-center">
-                    <Link href="/products" className="inline-flex items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white">
+                    <Link href="/products" locale={linkLocale as never} className="inline-flex items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white">
                       {t('viewCatalog')} <ArrowRight className="h-3.5 w-3.5 text-[#4FC3D0]" />
                     </Link>
                   </div>
                 </div>
 
                 {/* Quick info card */}
-                {location.slug !== 'delaware' && (
+                {/* New Hampshire is excluded for the same reason Delaware is: this panel
+                    publishes a purity figure, a COA claim and a payment-method list, which
+                    that page states it does not publish. Its own account-terms table carries
+                    the same fields in the approved wording. */}
+                {location.slug !== 'delaware' && location.slug !== 'new-hampshire' && (
                   <div className={`${card} p-6 md:p-8`}>
                     <h4 className="mb-5 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B0F14]/55">{t('accountDetails')}</h4>
                     <div>
@@ -630,7 +702,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                 {/* Apply CTA */}
                 <div className="rounded-[1.25rem] border border-[#4FC3D0]/30 bg-[#4FC3D0]/10 p-6 text-center">
                   <p className="mb-5 text-[13px] leading-relaxed text-[#0B0F14]/65">{t('applyMsg')}</p>
-                  <PillButton href="/wholesale-application" variant="outline" className="mx-auto">
+                  <PillButton href="/wholesale-application" locale={linkLocale} variant="outline" className="mx-auto">
                     {t('applyCta')}
                   </PillButton>
                 </div>
@@ -653,7 +725,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
             citiesData
               .filter((c) => c.stateSlug === location.stateSlug && c.slug !== location.slug)
               .map((nearbyCity, idx: number) => (
-                <Link key={idx} data-reveal href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}/${location.stateSlug}/${nearbyCity.slug}`} className="group rounded-[1.25rem] border border-[#E6EAF1] bg-[#F3F5FA] p-6 transition-colors duration-300 hover:border-[#4FC3D0] hover:bg-white">
+                <Link key={idx} data-reveal href={`/locations/${location.region.toLowerCase().replace(/ /g, '-')}/${location.stateSlug}/${nearbyCity.slug}`} locale={linkLocale as never} className="group rounded-[1.25rem] border border-[#E6EAF1] bg-[#F3F5FA] p-6 transition-colors duration-300 hover:border-[#4FC3D0] hover:bg-white">
                   <div className="mb-3 flex items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B6F7B]">
                     <MapPin className="h-3.5 w-3.5" />
                     {isEs ? 'Ciudad Cercana' : 'Nearby City'}
@@ -674,7 +746,7 @@ export default async function LocationTemplatePage({ params }: { params: { local
                 const relatedPath = isRelatedCountry ? relatedCountrySlug : `${relatedCountrySlug}/${loc.slug}`;
 
                 return (
-                  <Link key={loc.slug} data-reveal href={`/locations/${relatedPath}`} className="group rounded-[1.25rem] border border-[#E6EAF1] bg-[#F3F5FA] p-6 transition-colors duration-300 hover:border-[#4FC3D0] hover:bg-white">
+                  <Link key={loc.slug} data-reveal href={`/locations/${relatedPath}`} locale={linkLocale as never} className="group rounded-[1.25rem] border border-[#E6EAF1] bg-[#F3F5FA] p-6 transition-colors duration-300 hover:border-[#4FC3D0] hover:bg-white">
                     <div className="mb-3 flex items-center gap-2 font-dm-mono text-[10px] uppercase tracking-[0.16em] text-[#0B6F7B]">
                       <MapPin className="h-3.5 w-3.5" />
                       {isRelatedCountry ? t('nationalHub') : t('stateHub')}

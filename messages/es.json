@@ -806,7 +806,11 @@
       "servicesTitle": "Nuestros Servicios",
       "launchSupport": "Lanzamiento",
       "salesDist": "Ventas y Distribución",
-      "fulfillmentConsulting": "Consultoría de Cumplimiento"
+      "fulfillmentConsulting": "Consultoría de Cumplimiento",
+      "paymentProcessing": "Procesamiento de Pagos",
+      "peptideAdvertising": "Publicidad de Péptidos",
+      "seoGeoAeo": "SEO, GEO y AEO",
+      "labelDesign": "Diseño de Etiquetas"
     }
   },
   "NotFound": {
@@ -1610,6 +1614,74 @@
         },
         "ctaText": "Obtener Consultoría de Cumplimiento",
         "msg": "Hola, necesito Consultoría de Cumplimiento para mi operación de compuestos de investigación. Volumen actual: "
+      },
+      "payment-processing": {
+        "eyebrow": "Pagos",
+        "title": "Procesamiento de Pagos y Cuentas de Comercio para Péptidos",
+        "desc": "Aceptar pagos con tarjeta es el paso que detiene a la mayoría de las tiendas de péptidos de investigación antes de empezar. El procesamiento de pagos para péptidos necesita tres cosas distintas: una cuenta de comercio, una pasarela y un proveedor dispuesto a evaluar su categoría. Preparamos su expediente y su sitio para esa revisión, configuramos un checkout seguro con confirmación de uso para investigación y acceso restringido por cuenta, planificamos el acuerdo de respaldo que la mayoría de los operadores desearía tener, y trabajamos con usted la vía especializada. No somos un banco adquirente y no aprobamos cuentas. Esa decisión la toma su proveedor de pagos.",
+        "tags": {
+          "t1": "cuenta de comercio para péptidos",
+          "t2": "configuración de checkout seguro",
+          "t3": "procesador de pagos de respaldo"
+        },
+        "idealFor": {
+          "i1": "Tiendas RUO que no consiguen aprobación",
+          "i2": "Operadores que dependen de una sola cuenta de comercio",
+          "i3": "Lanzamientos que necesitan resolver los pagos antes de construir"
+        },
+        "ctaText": "Consultar Sobre Procesamiento de Pagos",
+        "msg": "Hola, me gustaría consultar sobre el procesamiento de pagos para mi negocio de péptidos RUO. Mi sitio web y modelo: "
+      },
+      "peptide-advertising": {
+        "eyebrow": "Publicidad",
+        "title": "Publicidad y Marketing de Péptidos",
+        "desc": "Suministramos péptidos de investigación a las empresas que los venden, y ahora también gestionamos su publicidad. Campañas en Meta, Google y TikTok conscientes de las políticas para marcas de uso exclusivo en investigación, con creatividades escritas para pasar revisión y páginas de destino alineadas con lo que las plataformas publican. Usted conserva su propia cuenta publicitaria, su píxel y sus datos. No usamos cuentas a nombre de la agencia, ni cloaking ni cambio de destino, y le diremos con franqueza cuando creamos que un canal no tiene vía para su negocio. La aprobación y la aplicación de normas siguen siendo decisiones de las plataformas.",
+        "tags": {
+          "t1": "publicidad de péptidos",
+          "t2": "anuncios en meta y google",
+          "t3": "revisión de cuentas restringidas"
+        },
+        "idealFor": {
+          "i1": "Marcas RUO cuyos anuncios son rechazados",
+          "i2": "Operadores con una cuenta publicitaria restringida",
+          "i3": "Marcas que quieren conservar sus cuentas y datos"
+        },
+        "ctaText": "Consultar Sobre Publicidad de Péptidos",
+        "msg": "Hola, me gustaría consultar sobre publicidad de péptidos para mi marca RUO. Mi sitio web y lo que vendo: "
+      },
+      "seo-geo-aeo": {
+        "eyebrow": "Búsqueda e IA",
+        "title": "SEO, GEO y AEO para Péptidos",
+        "desc": "Visibilidad en buscadores e IA para marcas de péptidos de uso exclusivo en investigación en Estados Unidos. Nos ocupamos del SEO técnico, el contenido, el schema y el trabajo de entidades, y medimos si los asistentes de IA realmente le citan. Gestionamos nuestro propio catálogo de péptidos de investigación, así que la categoría no nos es ajena. El alcance se presupuesta después de auditar su sitio. Envíenos la dirección y le diremos qué necesita trabajo y qué dejaríamos como está por ahora.",
+        "tags": {
+          "t1": "seo para péptidos",
+          "t2": "optimización para motores generativos",
+          "t3": "medición de visibilidad en ia"
+        },
+        "idealFor": {
+          "i1": "Operadores de catálogo que no logran posicionar sus páginas",
+          "i2": "Marcas que quieren ser citadas por asistentes de IA",
+          "i3": "Sitios que necesitan trabajo de schema y entidades"
+        },
+        "ctaText": "Consultar Sobre SEO, GEO y AEO",
+        "msg": "Hola, me gustaría consultar sobre SEO, GEO y AEO para mi sitio de péptidos de investigación. Mi dirección web: "
+      },
+      "label-design": {
+        "eyebrow": "Marca y Empaque",
+        "title": "Diseño de Etiquetas de Péptidos",
+        "desc": "Etiquetas de viales, diseño de cajas y estuches, logotipos y guías de marca para productos de péptidos de investigación, entregados como archivos fuente editables y PDF listos para imprenta que usted posee. Nosotros diseñamos el arte y usted gestiona la impresión con la imprenta que elija, así que no hay ningún socio de impresión de por medio. El troquel, el sangrado, el corte y la preparación en CMYK vienen incluidos. Envíenos su lista de SKU y las dimensiones de sus viales y le responderemos con el alcance y un precio.",
+        "tags": {
+          "t1": "diseño de etiquetas de viales",
+          "t2": "archivos listos para imprenta",
+          "t3": "empaque y guías de marca"
+        },
+        "idealFor": {
+          "i1": "Líneas de producto nuevas sin nada que imprimir",
+          "i2": "Marcas que han superado etiquetas hechas con prisa",
+          "i3": "Líneas que necesitan que cada SKU combine"
+        },
+        "ctaText": "Consultar sobre Diseño de Etiquetas",
+        "msg": "Hola, quisiera consultar sobre el diseño de etiquetas de péptidos. Esta es mi lista de SKU y los datos de mis viales: "
       }
     },
     "whyPartner": {
@@ -1637,7 +1709,7 @@
       "items": [
         {
           "q": "¿Necesito ser un profesional con licencia para acceder a sus servicios B2B?",
-          "a": "Sí. Todos los servicios B2B de 99 Purity Peptides, incluidos el acceso al catálogo a granel, el empaque de marca propia, el cumplimiento de dropshipping y la síntesis de laboratorio personalizada, están disponibles estrictamente para profesionales con licencia, clínicas médicas de bienestar, farmacias de formulación magistral y entidades de investigación verificadas. Se requiere la validación de credenciales comerciales durante la incorporación."
+          "a": "Para el suministro. Todos los servicios de abastecimiento de [99 Purity Wholesale](/about), incluidos el acceso al catálogo a granel, el empaque de marca blanca, el cumplimiento por dropshipping y los programas de marca propia, están disponibles estrictamente para profesionales con licencia, clínicas médicas de bienestar, farmacias de formulación magistral y entidades de investigación verificadas. Se requiere la validación de credenciales comerciales durante la [incorporación](/wholesale-application). Nuestros servicios de marketing, es decir [SEO, GEO y AEO](/services/seo-geo-aeo) y [publicidad de péptidos](/services/peptide-advertising), están abiertos a cualquier negocio legítimo de péptidos de uso exclusivo en investigación y no requieren tener una cuenta con nosotros."
         },
         {
           "q": "¿Cuál es el volumen mínimo de pedido para su programa de envío directo (dropshipping) de péptidos al por mayor?",
@@ -1649,7 +1721,7 @@
         },
         {
           "q": "¿Puedo utilizar su desarrollo de sitios web o soporte de lanzamiento si obtengo compuestos de otro proveedor?",
-          "a": "No. Nuestros servicios de infraestructura digital de alto rendimiento, como el desarrollo de portales Next.js personalizados, el enrutamiento automatizado de cumplimiento y las calculadoras de negocios, son beneficios B2B de valor agregado premium reservados exclusivamente para cuentas B2B activas de alto volumen que obtienen sus péptidos liofilizados a través de 99 Purity Wholesale."
+          "a": "El desarrollo web y el apoyo al lanzamiento están reservados a las [cuentas mayoristas](/wholesale-application) activas que obtienen sus compuestos de investigación a través de 99 Purity Wholesale. Esto garantiza que cada sitio que construimos esté respaldado por un suministro comprobable, verificado por [Freedom Diagnostic](/quality). Nuestros servicios de marketing no están restringidos de esa forma. [SEO, GEO y AEO](/services/seo-geo-aeo) y la [publicidad de péptidos](/services/peptide-advertising) están abiertos a cualquier negocio legítimo de péptidos de uso exclusivo en investigación, obtenga o no su suministro de nosotros."
         },
         {
           "q": "¿Cómo garantizan la pureza de los compuestos enviados en pedidos de dropshipping o marca propia?",

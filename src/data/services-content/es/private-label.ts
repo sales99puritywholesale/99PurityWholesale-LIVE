@@ -69,7 +69,9 @@ const privateLabelEs: ServiceContent = {
     {
       number: '03',
       title: 'Diseño de Etiqueta y Documentación',
-      description: 'Usted o su diseñador elaboran el diseño conforme a nuestra hoja de especificaciones, que cubre dimensiones, texto de cumplimiento, campos de datos obligatorios y formatos de archivo aceptados. Cada etiqueta se aprueba antes de que nada entre en producción. Si no cuenta con un diseñador, podemos remitirle a profesionales que ya conocen la especificación.',
+      // Traducción fiel de la redacción aprobada en inglés. La frase final anterior
+      // derivaba el diseño a terceros, lo que contradice /services/label-design.
+      description: 'El diseño se elabora conforme a nuestra hoja de especificaciones, que cubre dimensiones, texto de cumplimiento, campos de datos obligatorios y formatos de archivo aceptados. Usted puede aportar el diseño terminado, o podemos diseñarlo nosotros. Cada etiqueta se aprueba antes de que nada entre en producción.',
     },
     {
       number: '04',

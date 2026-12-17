@@ -806,7 +806,11 @@
       "servicesTitle": "Our Services",
       "launchSupport": "Brand Launch",
       "salesDist": "Sales & Distribution",
-      "fulfillmentConsulting": "Fulfillment Consulting"
+      "fulfillmentConsulting": "Fulfillment Consulting",
+      "paymentProcessing": "Payment Processing",
+      "peptideAdvertising": "Peptide Advertising",
+      "seoGeoAeo": "Peptide SEO, GEO & AEO",
+      "labelDesign": "Peptide Label Design"
     }
   },
   "NotFound": {
@@ -1615,6 +1619,74 @@
         },
         "ctaText": "Get Fulfillment Consulting",
         "msg": "Hi, I need Fulfillment Consulting for my research compound operation. Current volume: "
+      },
+      "payment-processing": {
+        "eyebrow": "Payments",
+        "title": "Peptide Payment Processing & Merchant Accounts",
+        "desc": "Taking card payments is the step that stops most research peptide storefronts before they start. Peptide payment processing needs three separate things: a merchant account, a gateway, and a provider willing to underwrite your category at all. We get your file and your site ready for that review, set up a secure checkout with research-use acknowledgement and account gating built in, plan the backup arrangement most operators wish they had, and work the specialist route with you. We are not an acquiring bank and we do not approve accounts. Your payment provider makes that decision.",
+        "tags": {
+          "t1": "peptide merchant account",
+          "t2": "secure checkout setup",
+          "t3": "backup payment processor"
+        },
+        "idealFor": {
+          "i1": "RUO storefronts that cannot get approved",
+          "i2": "Operators trading on a single merchant account",
+          "i3": "Launches that need payments answered before build"
+        },
+        "ctaText": "Ask About Payment Processing",
+        "msg": "Hi, I'd like to ask about payment processing for my RUO peptide business. My website and model: "
+      },
+      "peptide-advertising": {
+        "eyebrow": "Advertising",
+        "title": "Peptide Advertising & Marketing",
+        "desc": "We supply research peptides to the businesses that sell them, and now we run the advertising too. Policy-aware Meta, Google and TikTok campaigns for research-use-only brands, with creative written for review and landing pages aligned to what the platforms actually publish. You keep your own ad account, pixel and data. We do not use agency-owned accounts, cloaking or destination switching, and we will tell you honestly when we think a channel has no route for your business. Approval and enforcement remain platform decisions.",
+        "tags": {
+          "t1": "peptide advertising",
+          "t2": "meta and google ads",
+          "t3": "restricted account review"
+        },
+        "idealFor": {
+          "i1": "RUO brands getting ads rejected",
+          "i2": "Operators with a restricted advertising account",
+          "i3": "Brands that want to keep their own accounts and data"
+        },
+        "ctaText": "Ask About Peptide Advertising",
+        "msg": "Hi, I'd like to ask about peptide advertising for my RUO brand. My website and what I sell: "
+      },
+      "seo-geo-aeo": {
+        "eyebrow": "Search & AI",
+        "title": "Peptide SEO, GEO & AEO",
+        "desc": "Search and AI visibility for research-use-only peptide brands in the United States. We handle technical SEO, content, schema and entity work, and we measure whether AI assistants actually cite you. We run a research peptide catalog ourselves, so the category is not new to us. Scope is priced after we audit your site. Send us the address and we will tell you what needs work, and what we would leave alone for now.",
+        "tags": {
+          "t1": "peptide seo",
+          "t2": "generative engine optimization",
+          "t3": "ai visibility measurement"
+        },
+        "idealFor": {
+          "i1": "Catalog operators who cannot rank product pages",
+          "i2": "Brands that want to be cited by AI assistants",
+          "i3": "Sites needing schema and entity work"
+        },
+        "ctaText": "Ask About SEO, GEO and AEO",
+        "msg": "Hi, I'd like to ask about SEO, GEO and AEO for my research peptide site. My website address: "
+      },
+      "label-design": {
+        "eyebrow": "Brand & Packaging",
+        "title": "Peptide Label Design",
+        "desc": "Vial labels, box and carton artwork, logos and brand guidelines for research peptide products, delivered as editable source files and print-ready PDFs you own. We design the artwork and you arrange printing with whichever printer you choose, so there is no print partner in the middle. Dielines, bleed, trim and CMYK setup are built in. Send us your SKU list and your vial dimensions and we will come back with scope and a price.",
+        "tags": {
+          "t1": "peptide vial label design",
+          "t2": "print-ready artwork files",
+          "t3": "packaging and brand guidelines"
+        },
+        "idealFor": {
+          "i1": "New product lines with nothing to print",
+          "i2": "Brands outgrowing labels put together quickly",
+          "i3": "Lines that need every SKU to match"
+        },
+        "ctaText": "Ask About Label Design",
+        "msg": "Hi, I'd like to ask about peptide label design. Here is my SKU list and my vial details: "
       }
     },
     "whyPartner": {
@@ -1642,7 +1714,7 @@
       "items": [
         {
           "q": "Do I need to be a licensed professional to access your B2B services?",
-          "a": "Yes. All [99 Purity Wholesale](/about) B2B services — including bulk catalog access, white-label packaging, dropshipping fulfillment, and private label programs — are strictly available to licensed professionals, medical wellness clinics, compounding pharmacies, and verified research entities. Business credential validation is required during [onboarding](/wholesale-application)."
+          "a": "For supply. All [99 Purity Wholesale](/about) sourcing services — including bulk catalog access, white-label packaging, dropshipping fulfillment, and private label programs — are strictly available to licensed professionals, medical wellness clinics, compounding pharmacies, and verified research entities. Business credential validation is required during [onboarding](/wholesale-application). Our marketing services, being [SEO, GEO and AEO](/services/seo-geo-aeo) and [peptide advertising](/services/peptide-advertising), are open to any legitimate research-use-only peptide business and do not require an account with us."
         },
         {
           "q": "What is the minimum order volume for your wholesale peptide dropshipping program?",
@@ -1654,7 +1726,7 @@
         },
         {
           "q": "Can I use your website development or launch support if I source compounds elsewhere?",
-          "a": "No. Our digital infrastructure services — including custom Next.js portal development and compliance-ready storefronts — are reserved exclusively for active [wholesale accounts](/wholesale-application) that source research compounds through 99 Purity Wholesale. This ensures every site we build is backed by verifiable [Freedom Diagnostic](/quality)-verified supply."
+          "a": "Website development and launch support are reserved for active [wholesale accounts](/wholesale-application) that source research compounds through 99 Purity Wholesale. This ensures every site we build is backed by verifiable [Freedom Diagnostic](/quality)-verified supply. Our marketing services are not restricted that way. [SEO, GEO and AEO](/services/seo-geo-aeo) and [peptide advertising](/services/peptide-advertising) are open to any legitimate research-use-only peptide business, whether or not you source from us."
         },
         {
           "q": "How do you guarantee the purity of compounds shipped in dropshipping or private label orders?",

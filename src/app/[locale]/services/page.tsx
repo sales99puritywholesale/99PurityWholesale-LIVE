@@ -1,4 +1,4 @@
-import { Package, Rocket, MonitorSmartphone, TrendingUp, Tag, PhoneCall, CheckCircle2, Settings, ShieldCheck, Award, Users, Globe, Lock, FlaskConical, ClipboardCheck, Handshake, ArrowRight } from 'lucide-react';
+import { Package, Rocket, MonitorSmartphone, TrendingUp, Tag, PhoneCall, CheckCircle2, Settings, ShieldCheck, Award, Users, Globe, Lock, FlaskConical, ClipboardCheck, Handshake, ArrowRight, CreditCard, Megaphone, Search, PenTool } from 'lucide-react';
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -75,6 +75,9 @@ function stripLinks(text: string) {
 
 export default async function ServicesPage({ params }: { params: { locale: string } }) {
   const t = await getTranslations({ locale: params.locale, namespace: 'Services' });
+  // localePrefix is 'as-needed': a server component that passes no locale leaves a
+  // Spanish page linking at the English URL, and locale="en" would 308-redirect.
+  const linkLocale = params.locale === 'es' ? params.locale : undefined;
   const faqs = t.raw('faq.items') as { q: string; a: string }[];
   // Schema text needs markdown links stripped to plain text; the visual <FaqSection> below
   // needs the raw markdown to render real links, so it renders with includeSchema={false}.
@@ -194,6 +197,82 @@ export default async function ServicesPage({ params }: { params: { locale: strin
       ],
       ctaText: t('items.fulfillment-consulting.ctaText'),
       whatsappMsg: t('items.fulfillment-consulting.msg')
+    },
+    {
+      id: 'payment-processing',
+      icon: CreditCard,
+      eyebrow: t('items.payment-processing.eyebrow'),
+      title: t('items.payment-processing.title'),
+      description: t('items.payment-processing.desc'),
+      tags: [
+        t('items.payment-processing.tags.t1'),
+        t('items.payment-processing.tags.t2'),
+        t('items.payment-processing.tags.t3')
+      ],
+      idealFor: [
+        t('items.payment-processing.idealFor.i1'),
+        t('items.payment-processing.idealFor.i2'),
+        t('items.payment-processing.idealFor.i3')
+      ],
+      ctaText: t('items.payment-processing.ctaText'),
+      whatsappMsg: t('items.payment-processing.msg')
+    },
+    {
+      id: 'peptide-advertising',
+      icon: Megaphone,
+      eyebrow: t('items.peptide-advertising.eyebrow'),
+      title: t('items.peptide-advertising.title'),
+      description: t('items.peptide-advertising.desc'),
+      tags: [
+        t('items.peptide-advertising.tags.t1'),
+        t('items.peptide-advertising.tags.t2'),
+        t('items.peptide-advertising.tags.t3')
+      ],
+      idealFor: [
+        t('items.peptide-advertising.idealFor.i1'),
+        t('items.peptide-advertising.idealFor.i2'),
+        t('items.peptide-advertising.idealFor.i3')
+      ],
+      ctaText: t('items.peptide-advertising.ctaText'),
+      whatsappMsg: t('items.peptide-advertising.msg')
+    },
+    {
+      id: 'seo-geo-aeo',
+      icon: Search,
+      eyebrow: t('items.seo-geo-aeo.eyebrow'),
+      title: t('items.seo-geo-aeo.title'),
+      description: t('items.seo-geo-aeo.desc'),
+      tags: [
+        t('items.seo-geo-aeo.tags.t1'),
+        t('items.seo-geo-aeo.tags.t2'),
+        t('items.seo-geo-aeo.tags.t3')
+      ],
+      idealFor: [
+        t('items.seo-geo-aeo.idealFor.i1'),
+        t('items.seo-geo-aeo.idealFor.i2'),
+        t('items.seo-geo-aeo.idealFor.i3')
+      ],
+      ctaText: t('items.seo-geo-aeo.ctaText'),
+      whatsappMsg: t('items.seo-geo-aeo.msg')
+    },
+    {
+      id: 'label-design',
+      icon: PenTool,
+      eyebrow: t('items.label-design.eyebrow'),
+      title: t('items.label-design.title'),
+      description: t('items.label-design.desc'),
+      tags: [
+        t('items.label-design.tags.t1'),
+        t('items.label-design.tags.t2'),
+        t('items.label-design.tags.t3')
+      ],
+      idealFor: [
+        t('items.label-design.idealFor.i1'),
+        t('items.label-design.idealFor.i2'),
+        t('items.label-design.idealFor.i3')
+      ],
+      ctaText: t('items.label-design.ctaText'),
+      whatsappMsg: t('items.label-design.msg')
     }
   ];
 
@@ -211,7 +290,7 @@ export default async function ServicesPage({ params }: { params: { locale: strin
             <PillButton href={`https://wa.me/18433307365?text=${encodeURIComponent(t('heroCta.msg'))}`} external>
               {t('heroCta.primary')}
             </PillButton>
-            <PillButton href="/products" variant="outline">
+            <PillButton href="/products" locale={linkLocale} variant="outline">
               {t('heroCta.secondary')}
             </PillButton>
           </>
@@ -251,7 +330,7 @@ export default async function ServicesPage({ params }: { params: { locale: strin
           {services.map((service) => (
             <div key={service.id} data-reveal className={`${card} group relative flex flex-col p-7 transition-colors duration-300 hover:border-[#4FC3D0] md:p-9`}>
               {/* Full card overlay link */}
-              <Link href={`/services/${service.id}` as any} className="absolute inset-0 z-10 rounded-[1.25rem]">
+              <Link href={`/services/${service.id}` as any} locale={linkLocale as never} className="absolute inset-0 z-10 rounded-[1.25rem]">
                 <span className="sr-only">View Details for {service.title}</span>
               </Link>
 
